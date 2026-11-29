@@ -6,7 +6,7 @@ Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter
 
 > **Warum diese Reihenfolge?** Einige Schrauben sind später nicht mehr erreichbar. Die Gleitkufe wird unter dem Akkuhalter verschraubt, und der Rumpf wird von unten durchs Deck geschraubt. Halte dich deshalb an die Reihenfolge.
 
-**Farben in den Bildern:** Gelbe Blöcke = TT-Motoren, grün = Akku-Shield, blau = UNO mit L293D-Shield. **Rot** sind Schrauben und Muttern: Die Linie mit der Pfeilspitze zeigt, durch welches Loch die Schraube geht und in welcher Einschmelzmutter sie endet. Das sind vereinfachte Platzhalter. Die echten Bauteile sehen anders aus, haben aber dieselbe Größe.
+**Farben in den Bildern:** Gelbe Blöcke = TT-Motoren, grün = Akku-Shield, blau = UNO mit L293D-Shield. **Rot** sind Schrauben und Muttern: Die Linie mit der Pfeilspitze zeigt, durch welches Loch die Schraube geht und in welcher Einschmelzmutter oder welchem Kernloch sie endet. Das sind vereinfachte Platzhalter. Die echten Bauteile sehen anders aus, haben aber dieselbe Größe.
 
 ---
 
@@ -23,7 +23,7 @@ Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter
 
 | Teil                                                  | Anzahl  |
 | ----------------------------------------------------- | ------- |
-| Einschmelzmuttern M3 (für Loch Ø 4,0)                 | 42      |
+| Einschmelzmuttern M3 (für Loch Ø 4,0)                 | 34      |
 | M3 × 8 Linsenkopf                                     | 38      |
 | M3 × 6 + Kunststoffscheibe (UNO)                      | 4       |
 | M3 × 25 Linsenkopf + Mutter M3 (Motoren)              | je 4    |
@@ -38,7 +38,7 @@ Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter
 
 Druck **zuerst den Passtest** (`passtest.stl`, ca. 20 min) und prüf damit deine echten Bauteile. Details stehen in der [README](README.md#1-passtest-zuerst-ca-20-min).
 
-Danach `kittybot_platten.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 8 Platten verteilt, eine Farbe pro Platte. Einstellungen: PLA, 0,2 mm, 3 Wände, 15 % Gyroid, keine Stützen. Insgesamt ca. 9,1 h und 300 g.
+Danach `kittybot_platten.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 8 Platten verteilt, eine Farbe pro Platte. Einstellungen: PLA, 0,2 mm, 3 Wände, 15 % Gyroid, keine Stützen. Insgesamt ca. 9,1 h und 301 g.
 
 |                             Grau 1                              |                              Grau 2                              |                Grau 3                 |                Orange 1                |
 | :-------------------------------------------------------------: | :--------------------------------------------------------------: | :-----------------------------------: | :------------------------------------: |
@@ -52,14 +52,13 @@ Danach `kittybot_platten.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 
 
 ## Schritt 2 – Einschmelzmuttern setzen
 
-Setz alle 42 Einschmelzmuttern **vor** dem Zusammenbau. Mutter auf das Ø-4-Loch legen, mit dem Lötkolben (ca. 220 °C) gerade und ohne Druck einsinken lassen, bis sie bündig ist. Kurz abkühlen lassen.
+Setz alle 34 Einschmelzmuttern **vor** dem Zusammenbau. Mutter auf das Ø-4-Loch legen, mit dem Lötkolben (ca. 220 °C) gerade und ohne Druck einsinken lassen, bis sie bündig ist. Kurz abkühlen lassen.
 
 | Teil                       | Muttern | Wofür                                                                    |
 | -------------------------- | ------- | ------------------------------------------------------------------------ |
 | Motorhalter links / rechts | je 2    | im Fuß (unten). Die Motorschrauben bekommen normale Muttern (Schritt 3)  |
 | Gleitkufe                  | 2       | oben im Flansch                                                          |
 | Akkuhalter                 | 2       | in den beiden vorderen Ohren (unten)                                     |
-| Säulen                     | je 2    | an beiden Enden                                                          |
 | Deck                       | 4       | UNO-Bosse                                                                |
 | Hals                       | 6       | 2 unten (Deck), 4 oben (Kopf)                                            |
 | Kopf                       | 12      | 4 Augen-Bosse, 2 HC-Bosse, 2 Schnurrhaar-Bosse, 4 Ecksäulen (Rückdeckel) |
@@ -131,7 +130,7 @@ Der **Unterbau ist fertig**. Leg ihn zur Seite.
 
 Das Deck ist die Basis des Oberteils. Die Reihenfolge ist hier wichtig, weil der Hals später zwei Säulen-Schrauben verdeckt.
 
-1. **Säulen:** Schraub die 4 Säulen **von oben** mit **4× M3 × 8** unter das Deck: zwei vorne (dort, wo später der Hals sitzt), zwei hinten nahe der Mitte.
+1. **Säulen:** Schraub die 4 Säulen **von oben** mit **4× M3 × 8** unter das Deck: zwei vorne (dort, wo später der Hals sitzt), zwei hinten nahe der Mitte. Die Säulen brauchen keine Einschmelzmuttern. Sie haben ein durchgehendes Kernloch Ø 2,5, in das die M3-Schraube ihr Gewinde selbst schneidet. Dreh langsam und gerade ein und hör auf, sobald der Kopf anliegt, sonst überdrehst du das Gewinde im Kunststoff. Hast du M3 × 10, halten sie noch etwas fester.
 2. **UNO:** Leg den UNO mit Kunststoffscheiben auf die vier Bosse und schraub ihn mit **4× M3 × 6** fest. Die **USB-B-Buchse zeigt nach links**. Steck das L293D-Shield auf und **zieh den PWR-Jumper** ab.
 3. **Hals:** Setz den Hals vorne auf das Deck und schraub ihn **von unten** mit **2× M3 × 8** fest.
 
@@ -214,7 +213,7 @@ Das **Oberteil ist fertig**.
    - Akku 5V/GND ↔ EXT_PWR
    - Akku 5V/GND ↔ Augen
 2. Setz das Oberteil ab. Die Säulen stehen auf der Bodenplatte, keine Kabel dürfen eingeklemmt sein.
-3. Leg den Roboter auf die Seite und schraub die 4 Säulen **von unten** mit **4× M3 × 8** durch die Bodenplatte fest.
+3. Leg den Roboter auf die Seite und schraub die 4 Säulen **von unten** mit **4× M3 × 8** durch die Bodenplatte fest. Auch hier schneidet die Schraube ihr Gewinde selbst, also nicht zu fest anziehen.
 4. Steck das **USB-Kabel** von der USB-A-Buchse des Akku-Shields in die USB-B-Buchse des UNO. Sie ist durch das Fenster links im Rumpf erreichbar. Sitzt die USB-A-Buchse an der rechten Seite, führst du das Kabel hinten um den Roboter herum. Dafür reichen ca. 30 cm.
 
 > **Zum Öffnen später:** Die 4 Schrauben unter der Bodenplatte lösen, Oberteil anheben, Steckverbinder trennen. Den Rumpf musst du dafür nicht abnehmen.
