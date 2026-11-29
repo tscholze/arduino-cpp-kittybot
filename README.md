@@ -4,7 +4,7 @@ Modularer Katzen-Roboter für die Bambu Lab A1 mini. Alle Teile sind in SolidCra
 
 ![Baugruppe](vorschau_baugruppe.png)
 
-**Hardware:** ELEGOO UNO R3 · L293D Motor-Shield · 2× TT-Getriebemotor (Doppelwelle, 200 U/min) mit gekauften Rädern Ø 65 · AZDelivery 18650 Battery Shield V3 · 2× NeoPixel-Ring 8× WS2812 (Augen) · HC-SR04 (Schnauze) · optional SG90 (Schwanz).
+**Hardware:** ELEGOO UNO R3 · L293D Motor-Shield · 2× TT-Getriebemotor (Doppelwelle, 200 U/min) mit Adafruit-TT-Motorrädern Ø 59,8 · AZDelivery 18650 Battery Shield V3 · 2× NeoPixel-Ring 8× WS2812 (Augen) · HC-SR04 (Schnauze) · optional SG90 (Schwanz).
 
 Verdrahtung: [verdrahtung.md](verdrahtung.md) · Firmware: [firmware/README.md](firmware/README.md)
 
@@ -12,7 +12,7 @@ Verdrahtung: [verdrahtung.md](verdrahtung.md) · Firmware: [firmware/README.md](
 
 | Datei | Inhalt |
 |---|---|
-| `kittybot.sc` | SolidCraft-Design: komplette Baugruppe mit allen Parametern und Referenzkörpern `Ref_*` für Motoren, Räder, UNO, Akku und Kugel |
+| `kittybot.sc` | SolidCraft-Design: komplette Baugruppe mit allen Parametern und Referenzkörpern `Ref_*` für Motoren, Räder, UNO, Akku und Kugel. Kugelrolle und Stahlkugel sind unterdrückt (`KR_*`, `Ref_Kugel`), aktiv ist die gedruckte Gleitkufe (`GK_*`). Die hinteren Ohren des Akkuhalters (`AH_Ohr1/2`, `AH_Ins1/2`) und die Pfoten (`PF_*`) sind ebenfalls unterdrückt. Motorhalter, Motoren und Räder rückt das Feature `Achse_vor` um `axle_x` (10 mm) nach vorne |
 | `kittybot_baugruppe.step` | Baugruppe für andere CAD-Programme |
 | `stl/` | Druckteile, schon in Druckausrichtung |
 | `anleitung.md` | Bebilderte Aufbauanleitung (Bilder in `anleitung/`) |
@@ -43,23 +43,24 @@ PLA, 0,2 mm Schicht, **3 Wände** (wichtig für die Einschmelzmuttern), 15–20 
 
 | Platte | Filament | Teile | ca. Zeit / Gewicht |
 |---|---|---|---|
-| Grau 1 | 1 Grau | Bodenplatte, Akkuhalter, Motorhalter links, Schwanzhalter, 4 Säulen | 2,4 h / 63 g |
-| Grau 2 | 1 Grau | Elektronikdeck, Motorhalter rechts, Hals, 2 Ringklemmen, HC-SR04-Klemme, Servo-Dummy | 2,0 h / 51 g |
-| Grau 3 | 1 Grau | Kugelrolle | 0,1 h / 3 g |
-| Orange 1 | 2 Orange | Rumpf, 2 Ohren, Schwanz | 2,1 h / 89 g |
+| Grau 1 | 1 Grau | Bodenplatte, Akkuhalter, Motorhalter links, Schwanzhalter, 4 Säulen | 2,3 h / 60 g |
+| Grau 2 | 1 Grau | Elektronikdeck, Motorhalter rechts, Hals, 2 Ringklemmen, HC-SR04-Klemme, Servo-Dummy | 2,0 h / 50 g |
+| Grau 3 | 1 Grau | Gleitkufe | 0,2 h / 3 g |
+| Orange 1 | 2 Orange | Rumpf, 2 Ohren, Schwanz | 2,1 h / 91 g |
 | Orange 2 | 2 Orange | Kopf | 1,7 h / 70 g |
 | Orange 3 | 2 Orange | Kopf-Rückdeckel | 0,6 h / 22 g |
-| Weiß | 3 Weiß | 2 Augenlinsen, 2 Schnurrhaare, Pfoten | 0,4 h / 10 g |
+| Weiß | 3 Weiß | 2 Augenlinsen, 2 Schnurrhaare | 0,1 h / 4 g |
 | Rosa | 4 Rosa | Nase | < 0,1 h / 0,4 g |
 
-Zeiten und Gewichte stammen aus Bambu Studio 2.9.1 (PLA Basic). Zusammen sind es etwa 9,4 h und 308 g. Druck eine Platte mit „Platte drucken“ und leg vorher die passende Farbe ein. Die Filamentfarben im Projekt sind nur Platzhalter, du kannst sie auf deine Rollen umstellen.
+Zeiten und Gewichte stammen aus Bambu Studio 2.9.1 (PLA Basic). Zusammen sind es etwa 9,1 h und 300 g. Druck eine Platte mit „Platte drucken“ und leg vorher die passende Farbe ein. Die Filamentfarben im Projekt sind nur Platzhalter, du kannst sie auf deine Rollen umstellen.
 
 | Datei | Anzahl | Farbe | Liegt beim Druck auf … | Inserts |
 |---|---|---|---|---|
 | `01_bodenplatte` | 1 | grau | Unterseite | – |
-| `02_motorhalter_links/rechts` | je 1 | grau | Motorseite | 4 |
-| `03_kugelrolle` | 1 | grau | Flansch (Kopf über) | 2 |
-| `04_akkuhalter` | 1 | grau | Boden | 4 |
+| `02_motorhalter_links/rechts` | je 1 | grau | Motorseite (Muttertaschen oben) | 2 + 2 Muttern M3 |
+| `03_gleitkufe` | 1 | grau | Flansch (Kuppel oben) | 2 |
+| `03_kugelrolle` | optional | grau | Flansch (Kopf über) | 2, Ersatz für die Gleitkufe, braucht eine Stahlkugel |
+| `04_akkuhalter` | 1 | grau | Boden | 2 |
 | `05_saeule_x4` | 4 | grau | Stirnseite | 2 je Säule |
 | `06_elektronikdeck` | 1 | grau | Unterseite | 4 (UNO) |
 | `07_kopf` | 1 | orange | **Gesicht** (45°-Fase am Bett) | 12 |
@@ -75,22 +76,22 @@ Zeiten und Gewichte stammen aus Bambu Studio 2.9.1 (PLA Basic). Zusammen sind es
 | `17_schwanzhalter` | 1 | grau | Flansch | – |
 | `18_servo_dummy` | 1 | beliebig | Unterseite (Laschen 4,7 mm frei auskragend) | – |
 | `19_schwanz` | 1 | orange | Seite | – |
-| `20_pfoten` | 1 | weiß | Unterseite (Kuppeln nach oben) | 4 |
+| `20_pfoten` | – | weiß | derzeit nicht verwendet: passt nicht zu den nach vorne gerückten Motorhaltern | – |
 
 ## 3. Zukaufteile
 
 | Teil | Anzahl |
 |---|---|
-| Einschmelzmuttern M3 (für Loch Ø 4,0, ca. 5,7 mm lang) | 52 |
-| M3 × 8 Linsenkopf (ISO 7380) | 44 |
+| Einschmelzmuttern M3 (für Loch Ø 4,0, ca. 5,7 mm lang) | 42 |
+| M3 × 8 Linsenkopf (ISO 7380) | 38 |
 | M3 × 6 (UNO, mit Kunststoffscheibe) | 4 |
-| M3 × 25 Linsenkopf (durch die Motoren) | 4 |
+| M3 × 25 Linsenkopf (durch Motor und Halter) + Mutter M3 | je 4 |
 | M3 × 10 + Mutter M3 (Schwanzhalter) | 2 |
-| Stahlkugel Ø 12,7 mm (½″) | 1 |
+| optional: Stahlkugel Ø 12,7 mm (½″) für die Kugelrolle | 1 |
 | 2× M2-Blechschraube (Servo/Dummy), 1× M2 (Schwanz ↔ Horn) | 3 |
 | Widerstand 330 Ω, Elko 470 µF / 10 V | je 1 |
 | optional: 2× 100 nF Keramik (Motor-Entstörung, siehe Verdrahtung) | 2 |
-| kurzes USB-A→B-Kabel | 1 |
+| USB-A→B-Kabel, ca. 30 cm | 1 |
 
 ## 4. Montage
 
@@ -99,8 +100,8 @@ Zeiten und Gewichte stammen aus Bambu Studio 2.9.1 (PLA Basic). Zusammen sind es
 Kurzfassung:
 
 1. **Einschmelzmuttern** in alle Ø-4-Löcher setzen (Tabelle oben).
-2. **Motoren** außen an die Motorhalter schrauben (M3 × 25). Die innere Welle steckt durch das Ø-8-Loch und bleibt frei, z. B. für Encoderscheiben.
-3. **Unterbau:** Motorhalter von unten auf die Bodenplatte. Dann **zuerst** Kugelrolle (mit Kugel) und Pfoten von oben, **danach** den Akkuhalter von unten, denn er verdeckt die Schrauben der Kugelrolle. Akku einsetzen, Anschlüsse nach links.
+2. **Motoren** außen an die Motorhalter schrauben: M3 × 25 durch Motor und Halter, Muttern innen in die Sechskanttaschen. Die weiße Motorklammer liegt in der Aussparung hinten am Halter. Die innere Welle steckt durch das Ø-8-Loch und bleibt frei, z. B. für Encoderscheiben.
+3. **Unterbau:** Motorhalter von unten auf die Bodenplatte. Vordere Fußschrauben in die 2. Lochreihe von vorne, hintere in die 6. Dann **zuerst** die Gleitkufe von oben, **danach** den Akkuhalter von unten, denn er verdeckt die Schrauben der Gleitkufe. Akku einsetzen, Micro-USB und Schalter zeigen nach hinten.
 4. **Oberteil:** Säulen von oben unter das Deck schrauben, UNO + Shield aufs Deck, Hals von unten. Kopf bestücken, auf den Hals schrauben, Rückdeckel und Ohren einsetzen. Schwanzhalter auf den Rumpf (Muttern innen). Verkabeln, dann Rumpf aufsetzen und von unten durchs Deck schrauben.
 5. **Zusammensetzen:** Steckverbinder (Motoren, EXT_PWR, Augen-Strom) verbinden, Oberteil auf den Unterbau setzen, Säulen von unten durch die Bodenplatte schrauben. USB-Kabel stecken, Räder aufdrücken.
 
@@ -118,9 +119,9 @@ Die Innenwellen der Motoren sind frei für Encoder. Das L293D-Shield hat noch M3
 
 ## Maße & Schwerpunkt
 
-Montiert misst der Roboter ca. 187 × 118 × 180 mm (L × B × H, mit Schwanz). Bodenfreiheit: 14 mm unter der Platte, 8 mm unter den Pfoten, 3 mm unter der Kugelrolle.
+Montiert misst der Roboter ca. 187 × 118 × 180 mm (L × B × H, mit Schwanz). Bodenfreiheit: ca. 11 mm unter der Platte, 3 mm neben der Kuppel der Gleitkufe. Weil die Räder (Ø 59,8) kleiner sind als die ursprünglich geplanten Ø 65, die Motorhalter aber gleich geblieben sind, neigt sich der Roboter um etwa 1,5° nach vorne. Beim Fahren stört das nicht.
 
-Der Schwerpunkt liegt geschätzt bei x ≈ −27 mm, also zwischen Radachse und Kugelrolle (x = −90). Die Katze kippt deshalb nicht nach vorne.
+Der Schwerpunkt liegt geschätzt bei x ≈ −27 mm, also zwischen Radachse (x = +10) und Gleitkufe (x = −90). Die Katze kippt deshalb nicht nach vorne.
 
 Alle wichtigen Maße sind Parameter in `kittybot.sc`: Raster, Plattenhöhen, Motor-, Rad-, Akku- und UNO-Maße, Kopf- und Rumpfgröße, Augenabstand, Sensorhöhe und mehr.
 

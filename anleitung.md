@@ -4,9 +4,9 @@
 
 Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter. Du baust zuerst den **Unterbau** (Bodenplatte mit Motoren und Akku) und dann das **Oberteil** (Deck mit UNO, Kopf und Rumpf). Zum Schluss setzt du beides zusammen.
 
-> **Warum diese Reihenfolge?** Einige Schrauben sind später nicht mehr erreichbar. Die Kugelrolle wird unter dem Akkuhalter verschraubt, und der Rumpf wird von unten durchs Deck geschraubt. Halte dich deshalb an die Reihenfolge.
+> **Warum diese Reihenfolge?** Einige Schrauben sind später nicht mehr erreichbar. Die Gleitkufe wird unter dem Akkuhalter verschraubt, und der Rumpf wird von unten durchs Deck geschraubt. Halte dich deshalb an die Reihenfolge.
 
-**Farben in den Bildern:** Gelbe Blöcke = TT-Motoren, grün = Akku-Shield, blau = UNO mit L293D-Shield. Das sind vereinfachte Platzhalter. Die echten Bauteile sehen anders aus, haben aber dieselbe Größe.
+**Farben in den Bildern:** Gelbe Blöcke = TT-Motoren, grün = Akku-Shield, blau = UNO mit L293D-Shield. **Rot** sind Schrauben und Muttern: Die Linie mit der Pfeilspitze zeigt, durch welches Loch die Schraube geht und in welcher Einschmelzmutter sie endet. Das sind vereinfachte Platzhalter. Die echten Bauteile sehen anders aus, haben aber dieselbe Größe.
 
 ---
 
@@ -23,15 +23,14 @@ Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter
 
 | Teil                                                  | Anzahl  |
 | ----------------------------------------------------- | ------- |
-| Einschmelzmuttern M3 (für Loch Ø 4,0)                 | 52      |
-| M3 × 8 Linsenkopf                                     | 44      |
+| Einschmelzmuttern M3 (für Loch Ø 4,0)                 | 42      |
+| M3 × 8 Linsenkopf                                     | 38      |
 | M3 × 6 + Kunststoffscheibe (UNO)                      | 4       |
-| M3 × 25 Linsenkopf (Motoren)                          | 4       |
+| M3 × 25 Linsenkopf + Mutter M3 (Motoren)              | je 4    |
 | M3 × 10 + Mutter M3 (Schwanzhalter)                   | 2       |
-| Stahlkugel Ø 12,7 mm                                  | 1       |
 | M2-Schrauben (Servo, Schwanz)                         | 3       |
 | 2-polige Steckverbinder, z. B. JST-XH oder Dupont     | 4 Paare |
-| 330 Ω, 470 µF / 10 V, kurzes USB-A→B-Kabel (optional: 2× 100 nF) | je 1    |
+| 330 Ω, 470 µF / 10 V, USB-A→B-Kabel, ca. 30 cm (optional: 2× 100 nF) | je 1    |
 
 ---
 
@@ -39,33 +38,32 @@ Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter
 
 Druck **zuerst den Passtest** (`passtest.stl`, ca. 20 min) und prüf damit deine echten Bauteile. Details stehen in der [README](README.md#1-passtest-zuerst-ca-20-min).
 
-Danach `kittybot_platten.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 8 Platten verteilt, eine Farbe pro Platte. Einstellungen: PLA, 0,2 mm, 3 Wände, 15 % Gyroid, keine Stützen. Insgesamt ca. 9,4 h und 308 g.
+Danach `kittybot_platten.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 8 Platten verteilt, eine Farbe pro Platte. Einstellungen: PLA, 0,2 mm, 3 Wände, 15 % Gyroid, keine Stützen. Insgesamt ca. 9,1 h und 300 g.
 
 |                             Grau 1                              |                              Grau 2                              |                Grau 3                 |                Orange 1                |
 | :-------------------------------------------------------------: | :--------------------------------------------------------------: | :-----------------------------------: | :------------------------------------: |
 |              ![Grau 1](anleitung/01_platte_1.png)               |               ![Grau 2](anleitung/01_platte_2.png)               | ![Grau 3](anleitung/01_platte_3.png)  | ![Orange 1](anleitung/01_platte_4.png) |
-| Bodenplatte, Akkuhalter, Motorhalter L, Schwanzhalter, 4 Säulen | Deck, Motorhalter R, Hals, 2 Ringklemmen, HC-Klemme, Servo-Dummy |              Kugelrolle               |        Rumpf, 2 Ohren, Schwanz         |
+| Bodenplatte, Akkuhalter, Motorhalter L, Schwanzhalter, 4 Säulen | Deck, Motorhalter R, Hals, 2 Ringklemmen, HC-Klemme, Servo-Dummy |              Gleitkufe                |        Rumpf, 2 Ohren, Schwanz         |
 |                          **Orange 2**                           |                           **Orange 3**                           |               **Weiß**                |                **Rosa**                |
 |             ![Orange 2](anleitung/01_platte_5.png)              |              ![Orange 3](anleitung/01_platte_6.png)              |  ![Weiß](anleitung/01_platte_7.png)   |   ![Rosa](anleitung/01_platte_8.png)   |
-|                              Kopf                               |                         Kopf-Rückdeckel                          | 2 Augenlinsen, 2 Schnurrhaare, Pfoten |                  Nase                  |
+|                              Kopf                               |                         Kopf-Rückdeckel                          |    2 Augenlinsen, 2 Schnurrhaare     |                  Nase                  |
 
 ---
 
 ## Schritt 2 – Einschmelzmuttern setzen
 
-Setz alle 52 Einschmelzmuttern **vor** dem Zusammenbau. Mutter auf das Ø-4-Loch legen, mit dem Lötkolben (ca. 220 °C) gerade und ohne Druck einsinken lassen, bis sie bündig ist. Kurz abkühlen lassen.
+Setz alle 42 Einschmelzmuttern **vor** dem Zusammenbau. Mutter auf das Ø-4-Loch legen, mit dem Lötkolben (ca. 220 °C) gerade und ohne Druck einsinken lassen, bis sie bündig ist. Kurz abkühlen lassen.
 
 | Teil                       | Muttern | Wofür                                                                    |
 | -------------------------- | ------- | ------------------------------------------------------------------------ |
-| Motorhalter links / rechts | je 4    | 2 für den Motor (seitlich), 2 im Fuß (unten)                             |
-| Kugelrolle                 | 2       | oben im Flansch                                                          |
-| Akkuhalter                 | 4       | in den Ohren (unten)                                                     |
+| Motorhalter links / rechts | je 2    | im Fuß (unten). Die Motorschrauben bekommen normale Muttern (Schritt 3)  |
+| Gleitkufe                  | 2       | oben im Flansch                                                          |
+| Akkuhalter                 | 2       | in den beiden vorderen Ohren (unten)                                     |
 | Säulen                     | je 2    | an beiden Enden                                                          |
 | Deck                       | 4       | UNO-Bosse                                                                |
 | Hals                       | 6       | 2 unten (Deck), 4 oben (Kopf)                                            |
 | Kopf                       | 12      | 4 Augen-Bosse, 2 HC-Bosse, 2 Schnurrhaar-Bosse, 4 Ecksäulen (Rückdeckel) |
 | Rumpf                      | 4       | in den 4 Rumpfsäulen (unten)                                             |
-| Pfoten                     | 4       | im Flansch (oben)                                                        |
 
 > **Tipp:** Die Muttern im Kopf und im Rumpf liegen tief. Arbeite mit einer langen, schlanken Spitze und dreh das Teil so, dass das Loch nach oben zeigt.
 
@@ -76,9 +74,14 @@ Setz alle 52 Einschmelzmuttern **vor** dem Zusammenbau. Mutter auf das Ø-4-Loch
 ![Motoren an die Motorhalter](anleitung/02_motoren.png)
 
 1. Löte zuerst die Kabel (ca. 20 cm) an die Motorkontakte. Später kommst du nicht mehr gut dran. Optional kommt dabei je ein 100-nF-Kondensator mit an die Kontakte (siehe [Entstörung](verdrahtung.md#hinweise)). Hast du keinen, lass ihn weg.
-2. Leg jeden Motor **außen** an seinen Motorhalter. Der Getriebekasten mit der Welle sitzt vorne, der Motor zeigt nach hinten.
-3. Die innere Welle steckt durch das Ø-8-Loch im Halter.
-4. Schraub jeden Motor mit **2× M3 × 25** von außen durch den Motor in die Muttern des Halters.
+2. Drück je eine **M3-Mutter** in die beiden Sechskanttaschen auf der Innenseite des Halters.
+3. Leg jeden Motor **außen** an seinen Motorhalter. Der Getriebekasten mit der Welle sitzt vorne, der Motor zeigt nach hinten. Die innere Welle steckt durch das Ø-8-Loch im Halter.
+4. Die weiße Halteklammer am Motorende liegt in der Aussparung am hinteren Ende des Halters. Der Motor muss flach am Halter anliegen.
+5. Schraub jeden Motor mit **2× M3 × 25** von außen durch Motor und Halter in die Muttern.
+
+![Motorhalter in Drucklage: Aussparung für die Motorklammer links, Muttertaschen oben](anleitung/02_motorhalter_druck.png)
+
+> Eine M3 × 25 reicht: 18,8 mm Motor plus 4 mm Halter. Die Mutter liegt versenkt in der Tasche, die Schraube schaut innen etwa 2 mm heraus.
 
 ---
 
@@ -88,20 +91,24 @@ Setz alle 52 Einschmelzmuttern **vor** dem Zusammenbau. Mutter auf das Ø-4-Loch
 
 Stell beide Motorhalter auf die Bodenplatte und schraub sie **von unten** mit je **2× M3 × 8** durch das Raster in die Fuß-Muttern. Die Halter stehen mittig, die Wellen fluchten miteinander.
 
+Achte auf die Lochreihen: Die **vorderen** Fußschrauben gehen durch die **2. Lochreihe von vorne**, die **hinteren** durch die **6. Reihe**. So sitzen die Achsen weit genug vorne und die Räder haben hinten Platz bis zur Verbreiterung der Platte.
+
 ---
 
-## Schritt 5 – Kugelrolle und Pfoten unter die Bodenplatte
+## Schritt 5 – Gleitkufe unter die Bodenplatte
 
-![Kugelrolle und Pfoten von unten](anleitung/04_kugelrolle_pfoten.png)
+![Gleitkufe unter die Bodenplatte](anleitung/04_gleitkufe.png)
 
-1. Leg die **Stahlkugel** von oben in die Kugelrolle.
-2. Halte die Kugelrolle hinten unter die Bodenplatte. Die Bodenplatte hält die Kugel fest.
-3. Schraub sie **von oben** mit **2× M3 × 8** fest.
-4. Halte die **Pfoten** vorne unter die Bodenplatte und schraub sie **von oben** mit **4× M3 × 8** fest.
+1. Halte die **Gleitkufe** hinten unter die Bodenplatte, die Kuppel zeigt nach unten.
+2. Schraub sie **von oben** mit **2× M3 × 8** fest.
 
-> **Wichtig:** Die Kugelrolle muss **vor** dem Akkuhalter rein, denn ihre Schrauben liegen später unter dem Boden des Akkuhalters.
+> **Pfoten vorerst weggelassen:** Für die Adafruit-Räder sitzen die Motorhalter 10 mm weiter vorne. Ihre vorderen Schrauben brauchen jetzt die Löcher, an denen bisher die Pfoten hingen.
 
-Die Kugel soll sich leicht drehen. Hakt sie, die Sitzfläche mit etwas Schleifpapier glätten.
+> **Wichtig:** Die Gleitkufe muss **vor** dem Akkuhalter rein, denn ihre Schrauben liegen später unter dem Boden des Akkuhalters.
+
+Die Gleitkufe ist komplett gedruckt und rutscht auf glatten Böden. Schleif die Kuppel mit feinem Schleifpapier glatt, dann gleitet sie besser. Auf Teppich bremst sie stärker als eine Kugel.
+
+> **Später mit Stahlkugel:** In `kittybot.sc` liegt noch die Kugelrolle für eine Stahlkugel Ø 12,7 mm (`stl/03_kugelrolle.stl`). Sie hat dieselben Schraublöcher und lässt sich einfach austauschen.
 
 ---
 
@@ -109,8 +116,8 @@ Die Kugel soll sich leicht drehen. Hakt sie, die Sitzfläche mit etwas Schleifpa
 
 ![Akkuhalter und Akku](anleitung/05_akkuhalter_akku.png)
 
-1. Setz den **Akkuhalter** hinten auf die Bodenplatte und schraub ihn **von unten** mit **4× M3 × 8** in die Ohren.
-2. Leg die 18650-Zelle in das Akku-Shield und schieb das Shield in den Halter. **Micro-USB, Schalter und USB-A zeigen zur linken Fahrzeugseite**, also in Fahrtrichtung links.
+1. Setz den **Akkuhalter** hinten auf die Bodenplatte und schraub ihn **von unten** mit **2× M3 × 8** in die beiden vorderen Ohren. Hinten hat er keine Ohren. Dort halten ihn später die zwei hinteren Säulen, die durch seine runden Aussparungen gehen.
+2. Leg die 18650-Zelle in das Akku-Shield und leg das Shield in den Halter. **Die lange Seite mit Micro-USB und Schalter zeigt nach hinten.** Die Rückwand des Halters ist an beiden Enden offen, dort liegen die beiden Buchsen frei. USB-A an der kurzen Seite bleibt zwischen den Ecknoppen frei.
 3. Löte oder steck zwei Kabelpaare an die **5V/GND**-Stifte des Akku-Shields: eins für die Motorversorgung (EXT_PWR), eins für die Augen. Beide bekommen am Ende eine **Steckerhälfte**, siehe Schritt 12.
 4. Leg einen Streifen Schaumstoff oben auf das Shield. Das Deck drückt es später fest.
 
@@ -124,7 +131,7 @@ Der **Unterbau ist fertig**. Leg ihn zur Seite.
 
 Das Deck ist die Basis des Oberteils. Die Reihenfolge ist hier wichtig, weil der Hals später zwei Säulen-Schrauben verdeckt.
 
-1. **Säulen:** Schraub die 4 Säulen **von oben** mit **4× M3 × 8** unter das Deck: zwei vorne (dort, wo später der Hals sitzt), zwei hinten außen.
+1. **Säulen:** Schraub die 4 Säulen **von oben** mit **4× M3 × 8** unter das Deck: zwei vorne (dort, wo später der Hals sitzt), zwei hinten nahe der Mitte.
 2. **UNO:** Leg den UNO mit Kunststoffscheiben auf die vier Bosse und schraub ihn mit **4× M3 × 6** fest. Die **USB-B-Buchse zeigt nach links**. Steck das L293D-Shield auf und **zieh den PWR-Jumper** ab.
 3. **Hals:** Setz den Hals vorne auf das Deck und schraub ihn **von unten** mit **2× M3 × 8** fest.
 
@@ -208,7 +215,7 @@ Das **Oberteil ist fertig**.
    - Akku 5V/GND ↔ Augen
 2. Setz das Oberteil ab. Die Säulen stehen auf der Bodenplatte, keine Kabel dürfen eingeklemmt sein.
 3. Leg den Roboter auf die Seite und schraub die 4 Säulen **von unten** mit **4× M3 × 8** durch die Bodenplatte fest.
-4. Steck das kurze **USB-Kabel** von der USB-A-Buchse des Akku-Shields in die USB-B-Buchse des UNO. Sie ist durch das Fenster links im Rumpf erreichbar.
+4. Steck das **USB-Kabel** von der USB-A-Buchse des Akku-Shields in die USB-B-Buchse des UNO. Sie ist durch das Fenster links im Rumpf erreichbar. Sitzt die USB-A-Buchse an der rechten Seite, führst du das Kabel hinten um den Roboter herum. Dafür reichen ca. 30 cm.
 
 > **Zum Öffnen später:** Die 4 Schrauben unter der Bodenplatte lösen, Oberteil anheben, Steckverbinder trennen. Den Rumpf musst du dafür nicht abnehmen.
 
@@ -218,7 +225,7 @@ Das **Oberteil ist fertig**.
 
 ![Räder aufstecken](anleitung/13_raeder.png)
 
-1. Drück die Räder auf die äußeren Motorwellen.
+1. Drück die Räder (Adafruit TT-Motorrad, Ø 59,8 mm) auf die äußeren Motorwellen.
 2. Schalte das Akku-Shield ein. Der UNO bekommt Strom über das USB-Kabel.
 3. Für den Programmier-Test kannst du das USB-Kabel vom Akku abziehen und den UNO direkt an den Rechner anschließen.
 4. Spiel die Firmware auf, wie in [firmware/README.md](firmware/README.md) beschrieben, und öffne den seriellen Monitor mit 115200 Baud. Geh dann die Tests durch:
@@ -237,20 +244,20 @@ Das **Oberteil ist fertig**.
 | :----------------------------------------: | :---------------------------------------------: |
 | ![Fertig, schräg](anleitung/14_fertig.png) | ![Fertig, Seite](anleitung/15_fertig_seite.png) |
 
-**Laden:** Micro-USB am Akku-Shield, linke Seite. **Erweitern:** Bodenplatte, Deck und Rumpfflanken haben ein M3-Raster im 10-mm-Abstand, siehe [README](README.md#modulares-raster).
+**Laden und Einschalten:** Micro-USB und Schalter erreichst du hinten zwischen Bodenplatte und Deck. **Erweitern:** Bodenplatte, Deck und Rumpfflanken haben ein M3-Raster im 10-mm-Abstand, siehe [README](README.md#modulares-raster).
 
 ### Schrauben-Check
 
 | Schritt              | M3 × 8 | andere                     |
 | -------------------- | ------ | -------------------------- |
-| 3 Motoren            | –      | 4× M3 × 25                 |
+| 3 Motoren            | –      | 4× M3 × 25 + Mutter        |
 | 4 Motorhalter        | 4      | –                          |
-| 5 Kugelrolle, Pfoten | 6      | Stahlkugel                 |
-| 6 Akkuhalter         | 4      | –                          |
+| 5 Gleitkufe          | 2      | –                          |
+| 6 Akkuhalter         | 2      | –                          |
 | 7 Säulen, Hals       | 6      | 4× M3 × 6 (UNO)            |
 | 8 Kopf innen/außen   | 8      | –                          |
 | 9 Kopf, Rückdeckel   | 8      | –                          |
 | 10 Schwanz           | –      | 2× M3 × 10 + Mutter, 3× M2 |
 | 11 Rumpf             | 4      | –                          |
 | 12 Säulen unten      | 4      | –                          |
-| **Summe**            | **44** |                            |
+| **Summe**            | **38** |                            |

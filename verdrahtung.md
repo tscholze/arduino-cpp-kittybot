@@ -8,7 +8,7 @@
 |---|---|---|
 | Akku-Shield **5V**-Stift | L293D **EXT_PWR +M** | Motorstrom |
 | Akku-Shield **GND**-Stift | L293D **EXT_PWR GND** | |
-| Akku-Shield **USB-A** | UNO **USB-B** | kurzes USB-A→B-Kabel (10–20 cm), versorgt die Logik |
+| Akku-Shield **USB-A** | UNO **USB-B** | USB-A→B-Kabel, versorgt die Logik. 15 cm reichen, wenn USB-A links sitzt, sonst ca. 30 cm (hinten herum) |
 | Akku-Shield **5V**-Stift | beide NeoPixel-Ringe **5V** | nicht über den UNO: 16 LEDs ziehen bis ~1 A |
 | L293D **PWR-Jumper** | **entfernen** | trennt Motor- und Logikversorgung |
 
