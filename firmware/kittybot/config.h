@@ -1,6 +1,6 @@
 #pragma once
 // KittyBot – alle Einstellungen an einer Stelle.
-// Pinbelegung: siehe ../../verdrahtung.md
+// Pinbelegung: siehe ../../wiring.md
 
 #include <Arduino.h>
 

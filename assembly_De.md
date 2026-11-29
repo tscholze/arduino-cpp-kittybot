@@ -1,6 +1,8 @@
 # KittyBot – Aufbauanleitung 🐱
 
-![KittyBot fertig](anleitung/14_fertig.png)
+🇬🇧 [English version](assembly.md)
+
+![KittyBot fertig](images/14_finished.png)
 
 Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter. Du baust zuerst den **Unterbau** (Bodenplatte mit Motoren und Akku) und dann das **Oberteil** (Deck mit UNO, Kopf und Rumpf). Zum Schluss setzt du beides zusammen.
 
@@ -19,7 +21,7 @@ Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter
 - Seitenschneider, Abisolierzange, Lötzinn, Schrumpfschlauch
 - Optional: Sekundenkleber für Nase und Ohren, etwas Schaumstoff
 
-**Zukaufteile** (komplette Liste in der [README](README.md#3-zukaufteile))
+**Zukaufteile** (komplette Liste in der [README](README_De.md#3-zukaufteile))
 
 | Teil                                                  | Anzahl  |
 | ----------------------------------------------------- | ------- |
@@ -36,16 +38,16 @@ Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter
 
 ## Schritt 1 – Teile drucken
 
-Druck **zuerst den Passtest** (`passtest.stl`, ca. 20 min) und prüf damit deine echten Bauteile. Details stehen in der [README](README.md#1-passtest-zuerst-ca-20-min).
+Druck **zuerst den Passtest** (`fit_test.stl`, ca. 20 min) und prüf damit deine echten Bauteile. Details stehen in der [README](README_De.md#1-passtest-zuerst-ca-20-min).
 
-Danach `kittybot_platten.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 8 Platten verteilt, eine Farbe pro Platte. Einstellungen: PLA, 0,2 mm, 3 Wände, 15 % Gyroid, keine Stützen. Insgesamt ca. 9,1 h und 301 g.
+Danach `kittybot_plates.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 8 Platten verteilt, eine Farbe pro Platte. In Bambu Studio heißen sie englisch (Gray 1, Orange 1, White, Pink …). Einstellungen: PLA, 0,2 mm, 3 Wände, 15 % Gyroid, keine Stützen. Insgesamt ca. 9,1 h und 301 g.
 
 |                             Grau 1                              |                              Grau 2                              |                Grau 3                 |                Orange 1                |
 | :-------------------------------------------------------------: | :--------------------------------------------------------------: | :-----------------------------------: | :------------------------------------: |
-|              ![Grau 1](anleitung/01_platte_1.png)               |               ![Grau 2](anleitung/01_platte_2.png)               | ![Grau 3](anleitung/01_platte_3.png)  | ![Orange 1](anleitung/01_platte_4.png) |
+|              ![Grau 1](images/01_plate_1.png)               |               ![Grau 2](images/01_plate_2.png)               | ![Grau 3](images/01_plate_3.png)  | ![Orange 1](images/01_plate_4.png) |
 | Bodenplatte, Akkuhalter, Motorhalter L, Schwanzhalter, 4 Säulen | Deck, Motorhalter R, Hals, 2 Ringklemmen, HC-Klemme, Servo-Dummy |              Gleitkufe                |        Rumpf, 2 Ohren, Schwanz         |
 |                          **Orange 2**                           |                           **Orange 3**                           |               **Weiß**                |                **Rosa**                |
-|             ![Orange 2](anleitung/01_platte_5.png)              |              ![Orange 3](anleitung/01_platte_6.png)              |  ![Weiß](anleitung/01_platte_7.png)   |   ![Rosa](anleitung/01_platte_8.png)   |
+|             ![Orange 2](images/01_plate_5.png)              |              ![Orange 3](images/01_plate_6.png)              |  ![Weiß](images/01_plate_7.png)   |   ![Rosa](images/01_plate_8.png)   |
 |                              Kopf                               |                         Kopf-Rückdeckel                          |    2 Augenlinsen, 2 Schnurrhaare     |                  Nase                  |
 
 ---
@@ -70,15 +72,15 @@ Setz alle 34 Einschmelzmuttern **vor** dem Zusammenbau. Mutter auf das Ø-4-Loch
 
 ## Schritt 3 – Motoren an die Motorhalter
 
-![Motoren an die Motorhalter](anleitung/02_motoren.png)
+![Motoren an die Motorhalter](images/02_motors.png)
 
-1. Löte zuerst die Kabel (ca. 20 cm) an die Motorkontakte. Später kommst du nicht mehr gut dran. Optional kommt dabei je ein 100-nF-Kondensator mit an die Kontakte (siehe [Entstörung](verdrahtung.md#hinweise)). Hast du keinen, lass ihn weg.
+1. Löte zuerst die Kabel (ca. 20 cm) an die Motorkontakte. Später kommst du nicht mehr gut dran. Optional kommt dabei je ein 100-nF-Kondensator mit an die Kontakte (siehe [Entstörung](wiring_De.md#hinweise)). Hast du keinen, lass ihn weg.
 2. Drück je eine **M3-Mutter** in die beiden Sechskanttaschen auf der Innenseite des Halters.
 3. Leg jeden Motor **außen** an seinen Motorhalter. Der Getriebekasten mit der Welle sitzt vorne, der Motor zeigt nach hinten. Die innere Welle steckt durch das Ø-8-Loch im Halter.
 4. Die weiße Halteklammer am Motorende liegt in der Aussparung am hinteren Ende des Halters. Der Motor muss flach am Halter anliegen.
 5. Schraub jeden Motor mit **2× M3 × 25** von außen durch Motor und Halter in die Muttern.
 
-![Motorhalter in Drucklage: Aussparung für die Motorklammer links, Muttertaschen oben](anleitung/02_motorhalter_druck.png)
+![Motorhalter in Drucklage: Aussparung für die Motorklammer links, Muttertaschen oben](images/02_motor_mount_print.png)
 
 > Eine M3 × 25 reicht: 18,8 mm Motor plus 4 mm Halter. Die Mutter liegt versenkt in der Tasche, die Schraube schaut innen etwa 2 mm heraus.
 
@@ -86,7 +88,7 @@ Setz alle 34 Einschmelzmuttern **vor** dem Zusammenbau. Mutter auf das Ø-4-Loch
 
 ## Schritt 4 – Motorhalter auf die Bodenplatte
 
-![Motorhalter auf die Bodenplatte](anleitung/03_motorhalter.png)
+![Motorhalter auf die Bodenplatte](images/03_motor_mounts.png)
 
 Stell beide Motorhalter auf die Bodenplatte und schraub sie **von unten** mit je **2× M3 × 8** durch das Raster in die Fuß-Muttern. Die Halter stehen mittig, die Wellen fluchten miteinander.
 
@@ -96,7 +98,7 @@ Achte auf die Lochreihen: Die **vorderen** Fußschrauben gehen durch die **2. Lo
 
 ## Schritt 5 – Gleitkufe unter die Bodenplatte
 
-![Gleitkufe unter die Bodenplatte](anleitung/04_gleitkufe.png)
+![Gleitkufe unter die Bodenplatte](images/04_skid.png)
 
 1. Halte die **Gleitkufe** hinten unter die Bodenplatte, die Kuppel zeigt nach unten.
 2. Schraub sie **von oben** mit **2× M3 × 8** fest.
@@ -107,13 +109,13 @@ Achte auf die Lochreihen: Die **vorderen** Fußschrauben gehen durch die **2. Lo
 
 Die Gleitkufe ist komplett gedruckt und rutscht auf glatten Böden. Schleif die Kuppel mit feinem Schleifpapier glatt, dann gleitet sie besser. Auf Teppich bremst sie stärker als eine Kugel.
 
-> **Später mit Stahlkugel:** In `kittybot.sc` liegt noch die Kugelrolle für eine Stahlkugel Ø 12,7 mm (`stl/03_kugelrolle.stl`). Sie hat dieselben Schraublöcher und lässt sich einfach austauschen.
+> **Später mit Stahlkugel:** In `kittybot.sc` liegt noch die Kugelrolle für eine Stahlkugel Ø 12,7 mm (`stl/03_ball_caster.stl`). Sie hat dieselben Schraublöcher und lässt sich einfach austauschen.
 
 ---
 
 ## Schritt 6 – Akkuhalter und Akku
 
-![Akkuhalter und Akku](anleitung/05_akkuhalter_akku.png)
+![Akkuhalter und Akku](images/05_battery.png)
 
 1. Setz den **Akkuhalter** hinten auf die Bodenplatte und schraub ihn **von unten** mit **2× M3 × 8** in die beiden vorderen Ohren. Hinten hat er keine Ohren. Dort halten ihn später die zwei hinteren Säulen, die durch seine runden Aussparungen gehen.
 2. Leg die 18650-Zelle in das Akku-Shield und leg das Shield in den Halter. **Die lange Seite mit Micro-USB und Schalter zeigt nach hinten.** Die Rückwand des Halters ist an beiden Enden offen, dort liegen die beiden Buchsen frei. USB-A an der kurzen Seite bleibt zwischen den Ecknoppen frei.
@@ -126,7 +128,7 @@ Der **Unterbau ist fertig**. Leg ihn zur Seite.
 
 ## Schritt 7 – Deck: Säulen, UNO und Hals
 
-![Deck mit Säulen, UNO und Hals](anleitung/06_deck.png)
+![Deck mit Säulen, UNO und Hals](images/06_deck.png)
 
 Das Deck ist die Basis des Oberteils. Die Reihenfolge ist hier wichtig, weil der Hals später zwei Säulen-Schrauben verdeckt.
 
@@ -142,7 +144,7 @@ Jetzt hast du die Säulen unten und kannst das Deck darauf abstellen.
 
 ### Innen: Augen und Ultraschallsensor
 
-![Kopf von innen](anleitung/07_kopf_innen.png)
+![Kopf von innen](images/07_head_inside.png)
 
 1. **Augen:** Steck je eine weiße **Augenlinse** von innen in die Augenlöcher. Der Flansch liegt innen an.
 2. Löte die Kabel an die NeoPixel-Ringe. Der linke Ring bekommt DIN, 5V und GND, dazu DOUT → DIN zum rechten Ring. Den **470-µF-Elko** setzt du an 5V/GND des linken Rings.
@@ -152,7 +154,7 @@ Jetzt hast du die Säulen unten und kannst das Deck darauf abstellen.
 
 ### Außen: Nase und Schnurrhaare
 
-![Kopf von vorne](anleitung/08_kopf_vorne.png)
+![Kopf von vorne](images/08_head_front.png)
 
 6. **Nase:** Den Zapfen in das kleine Vierkantloch über dem Sensor stecken. Sitzt sie locker, einen Tropfen Sekundenkleber nehmen.
 7. **Schnurrhaare:** Je ein Schnurrhaar mit **1× M3 × 8** von vorne in den Boss neben dem Sensor schrauben.
@@ -161,7 +163,7 @@ Jetzt hast du die Säulen unten und kannst das Deck darauf abstellen.
 
 ## Schritt 9 – Kopf auf den Hals, Rückdeckel und Ohren
 
-![Kopf auf den Hals](anleitung/09_kopf_montage.png)
+![Kopf auf den Hals](images/09_head_mount.png)
 
 1. Fädel die Kopfkabel durch den Kanal im Hals und den Schlitz im Deck nach unten.
 2. Setz den Kopf auf den Hals und schraub ihn **von innen** mit **4× M3 × 8** durch den Kopfboden in die oberen Hals-Muttern. Der Kopf ist hinten noch offen, also kommst du gut dran.
@@ -174,7 +176,7 @@ Jetzt hast du die Säulen unten und kannst das Deck darauf abstellen.
 
 ## Schritt 10 – Schwanzhalter auf den Rumpf
 
-![Schwanzhalter, Servo und Schwanz](anleitung/10_schwanz.png)
+![Schwanzhalter, Servo und Schwanz](images/10_tail.png)
 
 1. Setz den **Schwanzhalter** hinten oben auf den Rumpf. Schraub ihn mit **2× M3 × 10** von oben fest, die **Muttern** kommen von innen.
 2. Setz den **Servo-Dummy** oder einen echten **SG90** in die Tasche und befestige ihn mit **2× M2**. Das Servokabel läuft durch den Schlitz in den Rumpf.
@@ -186,11 +188,11 @@ Jetzt hast du die Säulen unten und kannst das Deck darauf abstellen.
 
 ## Schritt 11 – Verkabeln und Rumpf aufsetzen
 
-![Rumpf auf das Deck](anleitung/11_rumpf.png)
+![Rumpf auf das Deck](images/11_body_shell.png)
 
 Das Deck steht dabei auf seinen Säulen auf dem Tisch. Der Unterbau ist noch nicht dran.
 
-1. **Kopfkabel** an den UNO bzw. das Shield, siehe [Verdrahtungsplan](verdrahtung.md):
+1. **Kopfkabel** an den UNO bzw. das Shield, siehe [Verdrahtungsplan](wiring_De.md):
    - Ring DIN → **A0** über den **330-Ω-Widerstand**
    - HC-SR04 TRIG → **A1**, ECHO → **A2**, VCC → **5V**, GND → **GND**
    - Ring 5V/GND bekommt eine **Steckerhälfte**, das Gegenstück kommt vom Akku (Schritt 6)
@@ -205,7 +207,7 @@ Das **Oberteil ist fertig**.
 
 ## Schritt 12 – Oberteil auf den Unterbau
 
-![Oberteil auf den Unterbau](anleitung/12_hochzeit.png)
+![Oberteil auf den Unterbau](images/12_joining.png)
 
 1. Halt das Oberteil über den Unterbau und steck die vier Steckverbinder zusammen:
    - Motor links ↔ M1
@@ -222,12 +224,12 @@ Das **Oberteil ist fertig**.
 
 ## Schritt 13 – Räder und erster Test
 
-![Räder aufstecken](anleitung/13_raeder.png)
+![Räder aufstecken](images/13_wheels.png)
 
 1. Drück die Räder (Adafruit TT-Motorrad, Ø 59,8 mm) auf die äußeren Motorwellen.
 2. Schalte das Akku-Shield ein. Der UNO bekommt Strom über das USB-Kabel.
 3. Für den Programmier-Test kannst du das USB-Kabel vom Akku abziehen und den UNO direkt an den Rechner anschließen.
-4. Spiel die Firmware auf, wie in [firmware/README.md](firmware/README.md) beschrieben, und öffne den seriellen Monitor mit 115200 Baud. Geh dann die Tests durch:
+4. Spiel die Firmware auf, wie in [firmware/README_De.md](firmware/README_De.md) beschrieben, und öffne den seriellen Monitor mit 115200 Baud. Geh dann die Tests durch:
    - `u` Ultraschall
    - `e` Augen
    - `m` Motoren, dafür die Katze hochheben
@@ -241,9 +243,9 @@ Das **Oberteil ist fertig**.
 
 |                                            |                                                 |
 | :----------------------------------------: | :---------------------------------------------: |
-| ![Fertig, schräg](anleitung/14_fertig.png) | ![Fertig, Seite](anleitung/15_fertig_seite.png) |
+| ![Fertig, schräg](images/14_finished.png) | ![Fertig, Seite](images/15_finished_side.png) |
 
-**Laden und Einschalten:** Micro-USB und Schalter erreichst du hinten zwischen Bodenplatte und Deck. **Erweitern:** Bodenplatte, Deck und Rumpfflanken haben ein M3-Raster im 10-mm-Abstand, siehe [README](README.md#modulares-raster).
+**Laden und Einschalten:** Micro-USB und Schalter erreichst du hinten zwischen Bodenplatte und Deck. **Erweitern:** Bodenplatte, Deck und Rumpfflanken haben ein M3-Raster im 10-mm-Abstand, siehe [README](README_De.md#modulares-raster).
 
 ### Schrauben-Check
 

@@ -1,130 +1,132 @@
 # KittyBot 🐱
 
-Modularer Katzen-Roboter für die Bambu Lab A1 mini. Alle Teile sind in SolidCraft parametrisch konstruiert und ohne Stützen druckbar. Jedes Teil passt in 165 × 165 mm.
+🇩🇪 [Deutsche Version](README_De.md)
 
-![Baugruppe](vorschau_baugruppe.png)
+A modular cat robot for the Bambu Lab A1 mini. Every part is modelled parametrically in SolidCraft and prints without supports. Each part fits within 165 × 165 mm.
 
-**Hardware:** ELEGOO UNO R3 · L293D Motor-Shield · 2× TT-Getriebemotor (Doppelwelle, 200 U/min) mit Adafruit-TT-Motorrädern Ø 59,8 · AZDelivery 18650 Battery Shield V3 · 2× NeoPixel-Ring 8× WS2812 (Augen) · HC-SR04 (Schnauze) · optional SG90 (Schwanz).
+![Assembly](preview_assembly.png)
 
-Verdrahtung: [verdrahtung.md](verdrahtung.md) · Firmware: [firmware/README.md](firmware/README.md)
+**Hardware:** ELEGOO UNO R3 · L293D motor shield · 2× TT gear motor (dual shaft, 200 rpm) with Adafruit TT motor wheels Ø 59.8 · AZDelivery 18650 Battery Shield V3 · 2× NeoPixel ring 8× WS2812 (eyes) · HC-SR04 (snout) · optional SG90 (tail).
 
-## Dateien
+Wiring: [wiring.md](wiring.md) · Firmware: [firmware/README.md](firmware/README.md)
 
-| Datei | Inhalt |
+## Files
+
+| File | Contents |
 |---|---|
-| `kittybot.sc` | SolidCraft-Design: komplette Baugruppe mit allen Parametern und Referenzkörpern `Ref_*` für Motoren, Räder, UNO, Akku und Kugel. Kugelrolle und Stahlkugel sind unterdrückt (`KR_*`, `Ref_Kugel`), aktiv ist die gedruckte Gleitkufe (`GK_*`). Die hinteren Ohren des Akkuhalters (`AH_Ohr1/2`, `AH_Ins1/2`) und die Pfoten (`PF_*`) sind ebenfalls unterdrückt. Motorhalter, Motoren und Räder rückt das Feature `Achse_vor` um `axle_x` (10 mm) nach vorne. Die Säulen haben statt Einschmelzmuttern ein Kernloch `tap_d` (2,5 mm, `S*_Kernloch`), die oberen Mutterbohrungen `S*_o` sind unterdrückt |
-| `kittybot_baugruppe.step` | Baugruppe für andere CAD-Programme |
-| `stl/` | Druckteile, schon in Druckausrichtung |
-| `anleitung.md` | Bebilderte Aufbauanleitung (Bilder in `anleitung/`) |
-| `firmware/` | Arduino-Sketch: streunen, ausweichen, Augen-Stimmungen, Schwanzwedeln, Testbefehle ([Anleitung](firmware/README.md)) |
-| `kittybot_platten.3mf` | Bambu-Studio-Projekt: alle Druckteile auf 8 Platten, nach Farbe sortiert |
-| `passtest.*` | Passtest-Streifen, **zuerst drucken** |
+| `kittybot.sc` | SolidCraft design: the complete assembly with all parameters and reference bodies `Ref_*` for motors, wheels, UNO, battery and ball. The model's feature and body names are German. The ball caster and steel ball are suppressed (`KR_*`, `Ref_Kugel`); the printed skid (`GK_*`) is active. The battery holder's rear ears (`AH_Ohr1/2`, `AH_Ins1/2`) and the paws (`PF_*`) are suppressed as well. The feature `Achse_vor` moves the motor mounts, motors and wheels forward by `axle_x` (10 mm). Instead of heat-set inserts, the pillars have a pilot hole `tap_d` (2.5 mm, `S*_Kernloch`); the upper insert holes `S*_o` are suppressed |
+| `kittybot_assembly.step` | The assembly for other CAD programs |
+| `stl/` | Printable parts, already in print orientation |
+| `assembly.md` | Illustrated build guide (images in `images/`) |
+| `firmware/` | Arduino sketch: roaming, obstacle avoidance, eye moods, tail wagging, test commands ([guide](firmware/README.md)) |
+| `kittybot_plates.3mf` | Bambu Studio project: all printed parts on 8 plates, sorted by colour |
+| `fit_test.*` | Fit test strip, **print this first** |
 
-## 1. Passtest zuerst (ca. 20 min)
+## 1. Fit test first (about 20 min)
 
-`passtest.stl` (2 Teile) prüft die Maße deiner echten Bauteile:
+`fit_test.stl` (2 parts) checks the dimensions of your actual components:
 
-| Feld | Prüft | Parameter in `kittybot.sc` |
+| Section | Checks | Parameter in `kittybot.sc` |
 |---|---|---|
-| UNO-Lochbild (4 Löcher links) | UNO auflegen, M3 muss durch alle 4 Löcher | `uno_x0`, `uno_y0` |
-| TT-Motor: Welle Ø 8 + 2 Löcher + Freistich | Motor anhalten, Löcher fluchten? | `tt_dx` (20), `tt_dy` (17,5), `tt_shaft` |
-| Augen-Tasche Ø 32,6 / Loch Ø 29 | Ring liegt in der Tasche, LEDs sichtbar | `ring_od` (32), `eye_d` (29) |
-| 2 Löcher Ø 16,6, Abstand 26 | HC-SR04-Kapseln stecken durch | `hc_pitch` (26), `hc_d` (16) |
-| 3 Bosse Ø 3,9 / 4,0 / 4,1 | welches Loch passt zu deinen Einschmelzmuttern | `ins_d` (4,0) |
-| 3 Schlitze 3,2 / 3,4 / 3,6 + Zapfen 3 mm | Steckspiel der Ohren | Ohr-Schlitze 3,4 |
+| UNO hole pattern (4 holes on the left) | Lay the UNO on it; an M3 must pass through all 4 holes | `uno_x0`, `uno_y0` |
+| TT motor: shaft Ø 8 + 2 holes + relief | Hold the motor against it; do the holes line up? | `tt_dx` (20), `tt_dy` (17.5), `tt_shaft` |
+| Eye pocket Ø 32.6 / hole Ø 29 | The ring sits in the pocket and the LEDs are visible | `ring_od` (32), `eye_d` (29) |
+| 2 holes Ø 16.6, 26 apart | The HC-SR04 transducers fit through | `hc_pitch` (26), `hc_d` (16) |
+| 3 bosses Ø 3.9 / 4.0 / 4.1 | Which hole suits your heat-set inserts | `ins_d` (4.0) |
+| 3 slots 3.2 / 3.4 / 3.6 + 3 mm tab | Fit of the ears | ear slots 3.4 |
 
-Weicht etwas ab, den Parameter in SolidCraft ändern (`set_parameter`). Löcher, Bosse und Klemmen wandern mit. Danach die STLs neu exportieren.
+If something is off, change the parameter in SolidCraft (`set_parameter`). Holes, bosses and clamps follow along. Then export the STLs again.
 
-## 2. Druckteile
+## 2. Printed parts
 
-PLA, 0,2 mm Schicht, **3 Wände** (wichtig für die Einschmelzmuttern), 15–20 % Gyroid, keine Stützen. Alle STLs liegen schon richtig herum.
+PLA, 0.2 mm layers, **3 walls** (important for the heat-set inserts), 15–20 % gyroid, no supports. All STLs are already oriented correctly.
 
-**Schneller:** `kittybot_platten.3mf` in Bambu Studio öffnen. Alle Teile liegen dort schon in der richtigen Anzahl auf 8 Platten, eine Farbe pro Platte. Jedes Teil bleibt im inneren 165 × 165-mm-Bereich, mit mindestens 5 mm Abstand. Eingestellt sind A1 mini 0.4, 0,20 mm Standard, 3 Wände und 15 % Gyroid.
+**Faster:** Open `kittybot_plates.3mf` in Bambu Studio. All parts are already laid out in the right quantities on 8 plates, one colour per plate. Every part stays within the inner 165 × 165 mm area, at least 5 mm apart. The project is set up for the A1 mini 0.4, 0.20 mm Standard, 3 walls and 15 % gyroid.
 
-| Platte | Filament | Teile | ca. Zeit / Gewicht |
+| Plate | Filament | Parts | approx. time / weight |
 |---|---|---|---|
-| Grau 1 | 1 Grau | Bodenplatte, Akkuhalter, Motorhalter links, Schwanzhalter, 4 Säulen | 2,3 h / 62 g |
-| Grau 2 | 1 Grau | Elektronikdeck, Motorhalter rechts, Hals, 2 Ringklemmen, HC-SR04-Klemme, Servo-Dummy | 2,0 h / 50 g |
-| Grau 3 | 1 Grau | Gleitkufe | 0,2 h / 3 g |
-| Orange 1 | 2 Orange | Rumpf, 2 Ohren, Schwanz | 2,1 h / 91 g |
-| Orange 2 | 2 Orange | Kopf | 1,7 h / 70 g |
-| Orange 3 | 2 Orange | Kopf-Rückdeckel | 0,6 h / 22 g |
-| Weiß | 3 Weiß | 2 Augenlinsen, 2 Schnurrhaare | 0,1 h / 4 g |
-| Rosa | 4 Rosa | Nase | < 0,1 h / 0,4 g |
+| Gray 1 | 1 Gray | Base plate, battery holder, left motor mount, tail mount, 4 pillars | 2.3 h / 62 g |
+| Gray 2 | 1 Gray | Electronics deck, right motor mount, neck, 2 ring clamps, HC-SR04 clamp, servo dummy | 2.0 h / 50 g |
+| Gray 3 | 1 Gray | Skid | 0.2 h / 3 g |
+| Orange 1 | 2 Orange | Body shell, 2 ears, tail | 2.1 h / 91 g |
+| Orange 2 | 2 Orange | Head | 1.7 h / 70 g |
+| Orange 3 | 2 Orange | Head back cover | 0.6 h / 22 g |
+| White | 3 White | 2 eye lenses, 2 whiskers | 0.1 h / 4 g |
+| Pink | 4 Pink | Nose | < 0.1 h / 0.4 g |
 
-Zeiten und Gewichte stammen aus Bambu Studio 2.9.1 (PLA Basic). Zusammen sind es etwa 9,1 h und 301 g. Druck eine Platte mit „Platte drucken“ und leg vorher die passende Farbe ein. Die Filamentfarben im Projekt sind nur Platzhalter, du kannst sie auf deine Rollen umstellen.
+Times and weights come from Bambu Studio 2.9.1 (PLA Basic). In total it is about 9.1 h and 301 g. Print a plate with "Print plate" after loading the matching colour. The filament colours in the project are only placeholders; you can switch them to your own spools.
 
-| Datei | Anzahl | Farbe | Liegt beim Druck auf … | Inserts |
+| File | Qty | Colour | Lies on the bed on … | Inserts |
 |---|---|---|---|---|
-| `01_bodenplatte` | 1 | grau | Unterseite | – |
-| `02_motorhalter_links/rechts` | je 1 | grau | Motorseite (Muttertaschen oben) | 2 + 2 Muttern M3 |
-| `03_gleitkufe` | 1 | grau | Flansch (Kuppel oben) | 2 |
-| `03_kugelrolle` | optional | grau | Flansch (Kopf über) | 2, Ersatz für die Gleitkufe, braucht eine Stahlkugel |
-| `04_akkuhalter` | 1 | grau | Boden | 2 |
-| `05_saeule_x4` | 4 | grau | Stirnseite | – (Kernloch Ø 2,5, M3 schneidet selbst) |
-| `06_elektronikdeck` | 1 | grau | Unterseite | 4 (UNO) |
-| `07_kopf` | 1 | orange | **Gesicht** (45°-Fase am Bett) | 12 |
-| `08_kopf_rueckdeckel` | 1 | orange | Außenseite | – |
-| `09_hals` | 1 | grau | Unterseite | 6 |
-| `10_augenlinse_x2` | 2 | **weiß** | Flansch | – |
-| `11_ringklemme_x2` | 2 | grau | Platte | – |
-| `12_hcsr04_klemme` | 1 | grau | flach | – |
-| `13_ohr_links/rechts` | je 1 | orange | Seite (Zapfen bündig) | – |
-| `14_schnurrhaar_x2` | 2 | weiß | flach | – |
-| `15_nase` | 1 | **rosa** | Nasenspitze | – |
-| `16_rumpf` | 1 | orange | **Rücken** (45°-Fase am Bett) | 4 |
-| `17_schwanzhalter` | 1 | grau | Flansch | – |
-| `18_servo_dummy` | 1 | beliebig | Unterseite (Laschen 4,7 mm frei auskragend) | – |
-| `19_schwanz` | 1 | orange | Seite | – |
-| `20_pfoten` | – | weiß | derzeit nicht verwendet: passt nicht zu den nach vorne gerückten Motorhaltern | – |
+| `01_base_plate` | 1 | gray | bottom side | – |
+| `02_motor_mount_left/right` | 1 each | gray | motor side (nut pockets up) | 2 + 2 M3 nuts |
+| `03_skid` | 1 | gray | flange (dome up) | 2 |
+| `03_ball_caster` | optional | gray | flange (upside down) | 2, replaces the skid, needs a steel ball |
+| `04_battery_holder` | 1 | gray | floor | 2 |
+| `05_pillar_x4` | 4 | gray | end face | – (pilot hole Ø 2.5, the M3 cuts its own thread) |
+| `06_electronics_deck` | 1 | gray | bottom side | 4 (UNO) |
+| `07_head` | 1 | orange | **face** (45° chamfer at the bed) | 12 |
+| `08_head_back_cover` | 1 | orange | outside | – |
+| `09_neck` | 1 | gray | bottom side | 6 |
+| `10_eye_lens_x2` | 2 | **white** | flange | – |
+| `11_ring_clamp_x2` | 2 | gray | plate | – |
+| `12_hcsr04_clamp` | 1 | gray | flat | – |
+| `13_ear_left/right` | 1 each | orange | side (tab flush) | – |
+| `14_whisker_x2` | 2 | white | flat | – |
+| `15_nose` | 1 | **pink** | tip of the nose | – |
+| `16_body_shell` | 1 | orange | **back** (45° chamfer at the bed) | 4 |
+| `17_tail_mount` | 1 | gray | flange | – |
+| `18_servo_dummy` | 1 | any | bottom side (tabs overhang 4.7 mm freely) | – |
+| `19_tail` | 1 | orange | side | – |
+| `20_paws` | – | white | currently unused: does not fit the motor mounts since they moved forward | – |
 
-## 3. Zukaufteile
+## 3. Parts to buy
 
-| Teil | Anzahl |
+| Part | Qty |
 |---|---|
-| Einschmelzmuttern M3 (für Loch Ø 4,0, ca. 5,7 mm lang) | 34 |
-| M3 × 8 Linsenkopf (ISO 7380) | 38 |
-| M3 × 6 (UNO, mit Kunststoffscheibe) | 4 |
-| M3 × 25 Linsenkopf (durch Motor und Halter) + Mutter M3 | je 4 |
-| M3 × 10 + Mutter M3 (Schwanzhalter) | 2 |
-| optional: Stahlkugel Ø 12,7 mm (½″) für die Kugelrolle | 1 |
-| 2× M2-Blechschraube (Servo/Dummy), 1× M2 (Schwanz ↔ Horn) | 3 |
-| Widerstand 330 Ω, Elko 470 µF / 10 V | je 1 |
-| optional: 2× 100 nF Keramik (Motor-Entstörung, siehe Verdrahtung) | 2 |
-| USB-A→B-Kabel, ca. 30 cm | 1 |
+| M3 heat-set inserts (for a Ø 4.0 hole, about 5.7 mm long) | 34 |
+| M3 × 8 button head (ISO 7380) | 38 |
+| M3 × 6 (UNO, with plastic washer) | 4 |
+| M3 × 25 button head (through motor and mount) + M3 nut | 4 each |
+| M3 × 10 + M3 nut (tail mount) | 2 |
+| optional: steel ball Ø 12.7 mm (½″) for the ball caster | 1 |
+| 2× M2 self-tapping screw (servo/dummy), 1× M2 (tail ↔ horn) | 3 |
+| 330 Ω resistor, 470 µF / 10 V electrolytic capacitor | 1 each |
+| optional: 2× 100 nF ceramic (motor noise suppression, see wiring) | 2 |
+| USB-A → B cable, about 30 cm | 1 |
 
-## 4. Montage
+## 4. Assembly
 
-**Bebilderte Schritt-für-Schritt-Anleitung: [anleitung.md](anleitung.md)**
+**Illustrated step-by-step guide: [assembly.md](assembly.md)**
 
-Kurzfassung:
+In short:
 
-1. **Einschmelzmuttern** in alle Ø-4-Löcher setzen (Tabelle oben).
-2. **Motoren** außen an die Motorhalter schrauben: M3 × 25 durch Motor und Halter, Muttern innen in die Sechskanttaschen. Die weiße Motorklammer liegt in der Aussparung hinten am Halter. Die innere Welle steckt durch das Ø-8-Loch und bleibt frei, z. B. für Encoderscheiben.
-3. **Unterbau:** Motorhalter von unten auf die Bodenplatte. Vordere Fußschrauben in die 2. Lochreihe von vorne, hintere in die 6. Dann **zuerst** die Gleitkufe von oben, **danach** den Akkuhalter von unten, denn er verdeckt die Schrauben der Gleitkufe. Akku einsetzen, Micro-USB und Schalter zeigen nach hinten.
-4. **Oberteil:** Säulen von oben unter das Deck schrauben (selbstschneidend, keine Einschmelzmuttern), UNO + Shield aufs Deck, Hals von unten. Kopf bestücken, auf den Hals schrauben, Rückdeckel und Ohren einsetzen. Schwanzhalter auf den Rumpf (Muttern innen). Verkabeln, dann Rumpf aufsetzen und von unten durchs Deck schrauben.
-5. **Zusammensetzen:** Steckverbinder (Motoren, EXT_PWR, Augen-Strom) verbinden, Oberteil auf den Unterbau setzen, Säulen von unten durch die Bodenplatte schrauben. USB-Kabel stecken, Räder aufdrücken.
+1. Press **heat-set inserts** into all Ø 4 holes (table above).
+2. Screw the **motors** to the outside of the motor mounts: M3 × 25 through motor and mount, nuts on the inside in the hex pockets. The white motor clip sits in the cutout at the rear of the mount. The inner shaft passes through the Ø 8 hole and stays free, e.g. for encoder discs.
+3. **Lower chassis:** Motor mounts onto the base plate from below. Front foot screws go into the 2nd row of holes from the front, rear ones into the 6th. Then fit the skid from above **first**, and **only then** the battery holder from below, because it covers the skid's screws. Insert the battery; micro-USB and switch face backwards.
+4. **Upper assembly:** Screw the pillars under the deck from above (self-tapping, no inserts), UNO + shield onto the deck, neck from below. Fit out the head, screw it onto the neck, add back cover and ears. Tail mount onto the body shell (nuts inside). Wire everything, then put the body shell on and screw it through the deck from below.
+5. **Join:** Connect the plugs (motors, EXT_PWR, eye power), place the upper assembly on the lower chassis, screw the pillars through the base plate from below. Plug in the USB cable, push on the wheels.
 
-## Modulares Raster
+## Modular grid
 
-Bodenplatte, Deck und Rumpfflanken haben **M3-Durchgangslöcher (Ø 3,4) im 10-mm-Raster**. Referenz ist die Radachse: Die Löcher liegen bei x = 0, ±10, ±20 … und y = ±5, ±15, ±25 …. Eigene Module bekommen Einschmelzmuttern an Rasterpunkten und werden von der Gegenseite angeschraubt.
+Base plate, deck and body flanks have **M3 through holes (Ø 3.4) on a 10 mm grid**. The reference is the wheel axle: the holes are at x = 0, ±10, ±20 … and y = ±5, ±15, ±25 …. Your own modules get heat-set inserts at grid points and are screwed on from the other side.
 
-Freie Rasterflächen für Erweiterungen:
-- **Deck vorne** zwischen Hals und Rumpf
-- **Bodenplatte vorne** unter dem Deck, z. B. für Linienfolger-Sensoren
-- **Rumpfflanken** z. B. für Seitensensoren oder LED-Streifen
-- **Deck hinten links** neben dem UNO
+Free grid areas for extensions:
+- **Front of the deck** between neck and body shell
+- **Front of the base plate** under the deck, e.g. for line-following sensors
+- **Body flanks**, e.g. for side sensors or LED strips
+- **Rear left of the deck** next to the UNO
 
-Die Innenwellen der Motoren sind frei für Encoder. Das L293D-Shield hat noch M3/M4 und SER2 frei.
+The motors' inner shafts are free for encoders. The L293D shield still has M3/M4 and SER2 free.
 
-## Maße & Schwerpunkt
+## Dimensions & centre of gravity
 
-Montiert misst der Roboter ca. 187 × 118 × 180 mm (L × B × H, mit Schwanz). Bodenfreiheit: ca. 11 mm unter der Platte, 3 mm neben der Kuppel der Gleitkufe. Weil die Räder (Ø 59,8) kleiner sind als die ursprünglich geplanten Ø 65, die Motorhalter aber gleich geblieben sind, neigt sich der Roboter um etwa 1,5° nach vorne. Beim Fahren stört das nicht.
+Assembled, the robot measures about 187 × 118 × 180 mm (L × W × H, including the tail). Ground clearance: about 11 mm under the plate, 3 mm next to the skid's dome. The wheels (Ø 59.8) are smaller than the originally planned Ø 65 while the motor mounts stayed the same, so the robot leans forward by about 1.5°. This does not affect driving.
 
-Der Schwerpunkt liegt geschätzt bei x ≈ −27 mm, also zwischen Radachse (x = +10) und Gleitkufe (x = −90). Die Katze kippt deshalb nicht nach vorne.
+The estimated centre of gravity is at x ≈ −27 mm, between the wheel axle (x = +10) and the skid (x = −90). So the cat does not tip forward.
 
-Alle wichtigen Maße sind Parameter in `kittybot.sc`: Raster, Plattenhöhen, Motor-, Rad-, Akku- und UNO-Maße, Kopf- und Rumpfgröße, Augenabstand, Sensorhöhe und mehr.
+All important dimensions are parameters in `kittybot.sc`: grid, plate heights, motor, wheel, battery and UNO dimensions, head and body size, eye spacing, sensor height and more.
 
-## Lizenz
+## License
 
-Die 3D-Modelle, Anleitungen und Bilder stehen unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Du darfst sie nachbauen und verändern, mit Namensnennung, nicht kommerziell und unter gleichen Bedingungen. Die Firmware in `firmware/` steht unter der [MIT-Lizenz](firmware/LICENSE). Details stehen in [LICENSE.md](LICENSE.md).
+The 3D models, guides and images are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). You may build and modify them with attribution, non-commercially and under the same terms. The firmware in `firmware/` is licensed under the [MIT License](firmware/LICENSE). Details are in [LICENSE.md](LICENSE.md).

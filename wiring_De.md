@@ -1,6 +1,8 @@
 # KittyBot – Verdrahtungsplan
 
-![Verdrahtung](verdrahtung.svg)
+🇬🇧 [English version](wiring.md)
+
+![Verdrahtung](wiring_De.svg)
 
 ## Stromversorgung
 

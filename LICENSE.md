@@ -1,24 +1,26 @@
-# Lizenz
+# License
+
+🇩🇪 [Deutsche Version](LICENSE_De.md)
 
 KittyBot © 2026 Tobias Scholze
 
-Das Projekt steht unter zwei Lizenzen:
+The project is released under two licenses:
 
-| Was | Lizenz |
+| What | License |
 |---|---|
-| **Firmware**: alles in `firmware/` | [MIT](firmware/LICENSE) |
-| **Alles andere**: 3D-Modelle (`.sc`, `.step`, `.stl`, `.3mf`), Anleitungen, Verdrahtungsplan, Bilder | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| **Firmware**: everything in `firmware/` | [MIT](firmware/LICENSE) |
+| **Everything else**: 3D models (`.sc`, `.step`, `.stl`, `.3mf`), guides, wiring diagram, images | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 
-## CC BY-NC-SA 4.0 – kurz gesagt
+## CC BY-NC-SA 4.0 – in short
 
-Du darfst die Teile drucken, nachbauen, verändern und weitergeben, wenn du dich an diese Bedingungen hältst:
+You may print, build, modify and share the parts as long as you follow these terms:
 
-- **BY – Namensnennung:** Nenn „KittyBot von Tobias Scholze“ und verlinke das Original. Gib an, ob du etwas verändert hast.
-- **NC – Nicht kommerziell:** Du darfst die Teile, Drucke oder Bausätze nicht verkaufen und sie nicht anders kommerziell nutzen.
-- **SA – Weitergabe unter gleichen Bedingungen:** Veränderte Versionen musst du ebenfalls unter CC BY-NC-SA 4.0 veröffentlichen.
+- **BY – Attribution:** Credit "KittyBot by Tobias Scholze" and link to the original. Indicate if you made changes.
+- **NC – NonCommercial:** You may not sell the parts, prints or kits, or use them commercially in any other way.
+- **SA – ShareAlike:** Modified versions must also be released under CC BY-NC-SA 4.0.
 
-Rechtlich verbindlich ist nur der vollständige Lizenztext: <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.de>
+Only the full license text is legally binding: <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>
 
-## MIT – kurz gesagt
+## MIT – in short
 
-Den Firmware-Code darfst du frei verwenden, auch kommerziell und in eigenen Projekten. Der Copyright-Hinweis aus [`firmware/LICENSE`](firmware/LICENSE) muss dabei erhalten bleiben. Es gibt keine Gewährleistung.
+You may use the firmware code freely, including commercially and in your own projects. The copyright notice from [`firmware/LICENSE`](firmware/LICENSE) must be kept. There is no warranty.

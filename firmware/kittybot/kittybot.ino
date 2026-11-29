@@ -5,7 +5,7 @@
 //   - Adafruit NeoPixel
 //   - Servo (ist bei der Arduino-IDE dabei)
 //
-// Alle Einstellungen stehen in config.h. Bedienung und Tests: siehe ../README.md
+// Alle Einstellungen stehen in config.h. Bedienung und Tests: siehe ../README.md (Deutsch: ../README_De.md)
 //
 // Copyright (c) 2026 Tobias Scholze – MIT-Lizenz, siehe ../LICENSE
 // SPDX-License-Identifier: MIT
