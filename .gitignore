@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Arduino / arduino-cli Build-Reste
+firmware/**/build/
+*.hex
+*.elf
+
+# Editor
+.vscode/
+*.swp

@@ -1,0 +1,125 @@
+# KittyBot 🐱
+
+Modularer Katzen-Roboter für die Bambu Lab A1 mini. Alle Teile sind in SolidCraft parametrisch konstruiert und ohne Stützen druckbar. Jedes Teil passt in 165 × 165 mm.
+
+![Baugruppe](vorschau_baugruppe.png)
+
+**Hardware:** ELEGOO UNO R3 · L293D Motor-Shield · 2× TT-Getriebemotor (Doppelwelle, 200 U/min) mit gekauften Rädern Ø 65 · AZDelivery 18650 Battery Shield V3 · 2× NeoPixel-Ring 8× WS2812 (Augen) · HC-SR04 (Schnauze) · optional SG90 (Schwanz).
+
+Verdrahtung: [verdrahtung.md](verdrahtung.md) · Firmware: [firmware/README.md](firmware/README.md)
+
+## Dateien
+
+| Datei | Inhalt |
+|---|---|
+| `kittybot.sc` | SolidCraft-Design: komplette Baugruppe mit allen Parametern und Referenzkörpern `Ref_*` für Motoren, Räder, UNO, Akku und Kugel |
+| `kittybot_baugruppe.step` | Baugruppe für andere CAD-Programme |
+| `stl/` | Druckteile, schon in Druckausrichtung |
+| `anleitung.md` | Bebilderte Aufbauanleitung (Bilder in `anleitung/`) |
+| `firmware/` | Arduino-Sketch: streunen, ausweichen, Augen-Stimmungen, Schwanzwedeln, Testbefehle ([Anleitung](firmware/README.md)) |
+| `kittybot_platten.3mf` | Bambu-Studio-Projekt: alle Druckteile auf 8 Platten, nach Farbe sortiert |
+| `passtest.*` | Passtest-Streifen, **zuerst drucken** |
+
+## 1. Passtest zuerst (ca. 20 min)
+
+`passtest.stl` (2 Teile) prüft die Maße deiner echten Bauteile:
+
+| Feld | Prüft | Parameter in `kittybot.sc` |
+|---|---|---|
+| UNO-Lochbild (4 Löcher links) | UNO auflegen, M3 muss durch alle 4 Löcher | `uno_x0`, `uno_y0` |
+| TT-Motor: Welle Ø 8 + 2 Löcher + Freistich | Motor anhalten, Löcher fluchten? | `tt_dx` (20), `tt_dy` (17,5), `tt_shaft` |
+| Augen-Tasche Ø 32,6 / Loch Ø 29 | Ring liegt in der Tasche, LEDs sichtbar | `ring_od` (32), `eye_d` (29) |
+| 2 Löcher Ø 16,6, Abstand 26 | HC-SR04-Kapseln stecken durch | `hc_pitch` (26), `hc_d` (16) |
+| 3 Bosse Ø 3,9 / 4,0 / 4,1 | welches Loch passt zu deinen Einschmelzmuttern | `ins_d` (4,0) |
+| 3 Schlitze 3,2 / 3,4 / 3,6 + Zapfen 3 mm | Steckspiel der Ohren | Ohr-Schlitze 3,4 |
+
+Weicht etwas ab, den Parameter in SolidCraft ändern (`set_parameter`). Löcher, Bosse und Klemmen wandern mit. Danach die STLs neu exportieren.
+
+## 2. Druckteile
+
+PLA, 0,2 mm Schicht, **3 Wände** (wichtig für die Einschmelzmuttern), 15–20 % Gyroid, keine Stützen. Alle STLs liegen schon richtig herum.
+
+**Schneller:** `kittybot_platten.3mf` in Bambu Studio öffnen. Alle Teile liegen dort schon in der richtigen Anzahl auf 8 Platten, eine Farbe pro Platte. Jedes Teil bleibt im inneren 165 × 165-mm-Bereich, mit mindestens 5 mm Abstand. Eingestellt sind A1 mini 0.4, 0,20 mm Standard, 3 Wände und 15 % Gyroid.
+
+| Platte | Filament | Teile | ca. Zeit / Gewicht |
+|---|---|---|---|
+| Grau 1 | 1 Grau | Bodenplatte, Akkuhalter, Motorhalter links, Schwanzhalter, 4 Säulen | 2,4 h / 63 g |
+| Grau 2 | 1 Grau | Elektronikdeck, Motorhalter rechts, Hals, 2 Ringklemmen, HC-SR04-Klemme, Servo-Dummy | 2,0 h / 51 g |
+| Grau 3 | 1 Grau | Kugelrolle | 0,1 h / 3 g |
+| Orange 1 | 2 Orange | Rumpf, 2 Ohren, Schwanz | 2,1 h / 89 g |
+| Orange 2 | 2 Orange | Kopf | 1,7 h / 70 g |
+| Orange 3 | 2 Orange | Kopf-Rückdeckel | 0,6 h / 22 g |
+| Weiß | 3 Weiß | 2 Augenlinsen, 2 Schnurrhaare, Pfoten | 0,4 h / 10 g |
+| Rosa | 4 Rosa | Nase | < 0,1 h / 0,4 g |
+
+Zeiten und Gewichte stammen aus Bambu Studio 2.9.1 (PLA Basic). Zusammen sind es etwa 9,4 h und 308 g. Druck eine Platte mit „Platte drucken“ und leg vorher die passende Farbe ein. Die Filamentfarben im Projekt sind nur Platzhalter, du kannst sie auf deine Rollen umstellen.
+
+| Datei | Anzahl | Farbe | Liegt beim Druck auf … | Inserts |
+|---|---|---|---|---|
+| `01_bodenplatte` | 1 | grau | Unterseite | – |
+| `02_motorhalter_links/rechts` | je 1 | grau | Motorseite | 4 |
+| `03_kugelrolle` | 1 | grau | Flansch (Kopf über) | 2 |
+| `04_akkuhalter` | 1 | grau | Boden | 4 |
+| `05_saeule_x4` | 4 | grau | Stirnseite | 2 je Säule |
+| `06_elektronikdeck` | 1 | grau | Unterseite | 4 (UNO) |
+| `07_kopf` | 1 | orange | **Gesicht** (45°-Fase am Bett) | 12 |
+| `08_kopf_rueckdeckel` | 1 | orange | Außenseite | – |
+| `09_hals` | 1 | grau | Unterseite | 6 |
+| `10_augenlinse_x2` | 2 | **weiß** | Flansch | – |
+| `11_ringklemme_x2` | 2 | grau | Platte | – |
+| `12_hcsr04_klemme` | 1 | grau | flach | – |
+| `13_ohr_links/rechts` | je 1 | orange | Seite (Zapfen bündig) | – |
+| `14_schnurrhaar_x2` | 2 | weiß | flach | – |
+| `15_nase` | 1 | **rosa** | Nasenspitze | – |
+| `16_rumpf` | 1 | orange | **Rücken** (45°-Fase am Bett) | 4 |
+| `17_schwanzhalter` | 1 | grau | Flansch | – |
+| `18_servo_dummy` | 1 | beliebig | Unterseite (Laschen 4,7 mm frei auskragend) | – |
+| `19_schwanz` | 1 | orange | Seite | – |
+| `20_pfoten` | 1 | weiß | Unterseite (Kuppeln nach oben) | 4 |
+
+## 3. Zukaufteile
+
+| Teil | Anzahl |
+|---|---|
+| Einschmelzmuttern M3 (für Loch Ø 4,0, ca. 5,7 mm lang) | 52 |
+| M3 × 8 Linsenkopf (ISO 7380) | 44 |
+| M3 × 6 (UNO, mit Kunststoffscheibe) | 4 |
+| M3 × 25 Linsenkopf (durch die Motoren) | 4 |
+| M3 × 10 + Mutter M3 (Schwanzhalter) | 2 |
+| Stahlkugel Ø 12,7 mm (½″) | 1 |
+| 2× M2-Blechschraube (Servo/Dummy), 1× M2 (Schwanz ↔ Horn) | 3 |
+| Widerstand 330 Ω, Elko 470 µF / 10 V | je 1 |
+| optional: 2× 100 nF Keramik (Motor-Entstörung, siehe Verdrahtung) | 2 |
+| kurzes USB-A→B-Kabel | 1 |
+
+## 4. Montage
+
+**Bebilderte Schritt-für-Schritt-Anleitung: [anleitung.md](anleitung.md)**
+
+Kurzfassung:
+
+1. **Einschmelzmuttern** in alle Ø-4-Löcher setzen (Tabelle oben).
+2. **Motoren** außen an die Motorhalter schrauben (M3 × 25). Die innere Welle steckt durch das Ø-8-Loch und bleibt frei, z. B. für Encoderscheiben.
+3. **Unterbau:** Motorhalter von unten auf die Bodenplatte. Dann **zuerst** Kugelrolle (mit Kugel) und Pfoten von oben, **danach** den Akkuhalter von unten, denn er verdeckt die Schrauben der Kugelrolle. Akku einsetzen, Anschlüsse nach links.
+4. **Oberteil:** Säulen von oben unter das Deck schrauben, UNO + Shield aufs Deck, Hals von unten. Kopf bestücken, auf den Hals schrauben, Rückdeckel und Ohren einsetzen. Schwanzhalter auf den Rumpf (Muttern innen). Verkabeln, dann Rumpf aufsetzen und von unten durchs Deck schrauben.
+5. **Zusammensetzen:** Steckverbinder (Motoren, EXT_PWR, Augen-Strom) verbinden, Oberteil auf den Unterbau setzen, Säulen von unten durch die Bodenplatte schrauben. USB-Kabel stecken, Räder aufdrücken.
+
+## Modulares Raster
+
+Bodenplatte, Deck und Rumpfflanken haben **M3-Durchgangslöcher (Ø 3,4) im 10-mm-Raster**. Referenz ist die Radachse: Die Löcher liegen bei x = 0, ±10, ±20 … und y = ±5, ±15, ±25 …. Eigene Module bekommen Einschmelzmuttern an Rasterpunkten und werden von der Gegenseite angeschraubt.
+
+Freie Rasterflächen für Erweiterungen:
+- **Deck vorne** zwischen Hals und Rumpf
+- **Bodenplatte vorne** unter dem Deck, z. B. für Linienfolger-Sensoren
+- **Rumpfflanken** z. B. für Seitensensoren oder LED-Streifen
+- **Deck hinten links** neben dem UNO
+
+Die Innenwellen der Motoren sind frei für Encoder. Das L293D-Shield hat noch M3/M4 und SER2 frei.
+
+## Maße & Schwerpunkt
+
+Montiert misst der Roboter ca. 187 × 118 × 180 mm (L × B × H, mit Schwanz). Bodenfreiheit: 14 mm unter der Platte, 8 mm unter den Pfoten, 3 mm unter der Kugelrolle.
+
+Der Schwerpunkt liegt geschätzt bei x ≈ −27 mm, also zwischen Radachse und Kugelrolle (x = −90). Die Katze kippt deshalb nicht nach vorne.
+
+Alle wichtigen Maße sind Parameter in `kittybot.sc`: Raster, Plattenhöhen, Motor-, Rad-, Akku- und UNO-Maße, Kopf- und Rumpfgröße, Augenabstand, Sensorhöhe und mehr.

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 660" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="980" height="660" fill="#ffffff"/>
+  <defs>
+    <g id="gnd">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#222" stroke-width="2"/>
+      <line x1="-9" y1="10" x2="9" y2="10" stroke="#222" stroke-width="2"/>
+      <line x1="-6" y1="14" x2="6" y2="14" stroke="#222" stroke-width="2"/>
+      <line x1="-3" y1="18" x2="3" y2="18" stroke="#222" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <text x="20" y="30" font-size="22" font-weight="bold" fill="#222">KittyBot – Verdrahtung</text>
+  <text x="20" y="50" fill="#555">Alle GND-Symbole sind miteinander verbunden (gemeinsame Masse).</text>
+
+  <!-- 5V-Schiene für die Augen (direkt vom Akku) -->
+  <polyline points="140,200 140,70 850,70 850,90" fill="none" stroke="#d62828" stroke-width="3"/>
+  <line x1="720" y1="70" x2="720" y2="90" stroke="#d62828" stroke-width="3"/>
+  <text x="250" y="64" fill="#d62828">5 V vom Akku-Shield (Stiftleiste) → Augen-Ringe</text>
+  <!-- Elko -->
+  <line x1="660" y1="70" x2="660" y2="84" stroke="#222" stroke-width="2"/>
+  <line x1="650" y1="84" x2="670" y2="84" stroke="#222" stroke-width="3"/>
+  <path d="M650,92 Q660,86 670,92" fill="none" stroke="#222" stroke-width="3"/>
+  <line x1="660" y1="90" x2="660" y2="100" stroke="#222" stroke-width="2"/>
+  <use href="#gnd" x="660" y="100"/>
+  <text x="590" y="112" fill="#222">470 µF</text>
+
+  <!-- Akku-Shield -->
+  <rect x="40" y="200" width="200" height="190" rx="8" fill="#e3f4e8" stroke="#3ba55c" stroke-width="2"/>
+  <text x="52" y="222" font-weight="bold">AZDelivery 18650</text>
+  <text x="52" y="238" font-weight="bold">Battery Shield V3</text>
+  <text x="52" y="258" fill="#555">1× 18650 (≥ 5 A Zelle)</text>
+  <text x="52" y="358" fill="#555">Laden: Micro-USB</text>
+  <text x="52" y="374" fill="#555">Schalter: EIN/AUS</text>
+  <circle cx="240" cy="280" r="4" fill="#d62828"/><text x="196" y="284" text-anchor="end">5V</text>
+  <circle cx="240" cy="305" r="4" fill="#222"/><text x="196" y="309" text-anchor="end">GND</text>
+  <circle cx="240" cy="335" r="4" fill="#7b2cbf"/><text x="230" y="339" text-anchor="end">USB-A</text>
+  <use href="#gnd" x="140" y="392"/>
+
+  <!-- UNO + L293D -->
+  <rect x="360" y="160" width="260" height="290" rx="8" fill="#e1ecf7" stroke="#1f6fb2" stroke-width="2"/>
+  <text x="490" y="190" text-anchor="middle" font-weight="bold">ELEGOO UNO R3</text>
+  <text x="490" y="206" text-anchor="middle" font-weight="bold">+ L293D Motor-Shield</text>
+  <text x="490" y="236" text-anchor="middle" fill="#c1121f" font-weight="bold">PWR-Jumper ENTFERNEN</text>
+  <text x="490" y="252" text-anchor="middle" fill="#555">(Motoren über EXT_PWR,</text>
+  <text x="490" y="267" text-anchor="middle" fill="#555">Logik über USB)</text>
+  <text x="490" y="392" text-anchor="middle" fill="#555">belegt: D3 D4 D5 D6 D7 D8 D11 D12</text>
+  <text x="490" y="408" text-anchor="middle" fill="#555">frei: D2 D10 D13 A3 A4 A5</text>
+  <!-- linke Anschlüsse -->
+  <circle cx="360" cy="280" r="4" fill="#d62828"/><text x="368" y="284">EXT_PWR +M</text>
+  <circle cx="360" cy="305" r="4" fill="#222"/><text x="368" y="309">EXT_PWR GND</text>
+  <circle cx="360" cy="335" r="4" fill="#7b2cbf"/><text x="368" y="339">USB-B</text>
+  <!-- rechte Anschlüsse -->
+  <circle cx="620" cy="200" r="4" fill="#2a9d8f"/><text x="612" y="204" text-anchor="end">A0</text>
+  <circle cx="620" cy="300" r="4" fill="#d62828"/><text x="612" y="304" text-anchor="end">5V</text>
+  <circle cx="620" cy="330" r="4" fill="#e09f3e"/><text x="612" y="334" text-anchor="end">A1</text>
+  <circle cx="620" cy="360" r="4" fill="#2a9d8f"/><text x="612" y="364" text-anchor="end">A2</text>
+  <circle cx="620" cy="430" r="4" fill="#222"/><text x="612" y="434" text-anchor="end">GND</text>
+  <use href="#gnd" x="640" y="430"/>
+  <line x1="620" y1="430" x2="640" y2="430" stroke="#222" stroke-width="2"/>
+  <!-- oben: Servo -->
+  <circle cx="490" cy="160" r="4" fill="#e09f3e"/><text x="498" y="176">SER1 (D9)</text>
+  <!-- unten: Motoren -->
+  <circle cx="420" cy="450" r="4" fill="#e9c46a"/><text x="420" y="440" text-anchor="middle">M1</text>
+  <circle cx="560" cy="450" r="4" fill="#e9c46a"/><text x="560" y="440" text-anchor="middle">M2</text>
+
+  <!-- Strom Akku → Shield -->
+  <line x1="240" y1="280" x2="360" y2="280" stroke="#d62828" stroke-width="3"/>
+  <line x1="240" y1="305" x2="360" y2="305" stroke="#222" stroke-width="3"/>
+  <line x1="240" y1="335" x2="360" y2="335" stroke="#7b2cbf" stroke-width="5"/>
+  <text x="300" y="356" text-anchor="middle" fill="#7b2cbf" font-size="11">USB A→B, kurz</text>
+
+  <!-- Servo -->
+  <rect x="430" y="96" width="120" height="40" rx="6" fill="#dbe7fb" stroke="#3d7edb" stroke-width="2"/>
+  <text x="490" y="114" text-anchor="middle" font-weight="bold">SG90 Schwanz</text>
+  <text x="490" y="129" text-anchor="middle" fill="#555" font-size="11">optional, später</text>
+  <line x1="490" y1="136" x2="490" y2="160" stroke="#e09f3e" stroke-width="3" stroke-dasharray="6 4"/>
+
+  <!-- Augen -->
+  <circle cx="720" cy="130" r="40" fill="#fff7e6" stroke="#f2994a" stroke-width="3"/>
+  <circle cx="720" cy="130" r="22" fill="#fff" stroke="#f2994a" stroke-width="1.5"/>
+  <text x="720" y="127" text-anchor="middle" font-weight="bold" font-size="12">Auge L</text>
+  <text x="720" y="142" text-anchor="middle" font-size="11">8× WS2812</text>
+  <circle cx="850" cy="130" r="40" fill="#fff7e6" stroke="#f2994a" stroke-width="3"/>
+  <circle cx="850" cy="130" r="22" fill="#fff" stroke="#f2994a" stroke-width="1.5"/>
+  <text x="850" y="127" text-anchor="middle" font-weight="bold" font-size="12">Auge R</text>
+  <text x="850" y="142" text-anchor="middle" font-size="11">8× WS2812</text>
+  <use href="#gnd" x="720" y="170"/>
+  <use href="#gnd" x="850" y="170"/>
+  <text x="772" y="122" text-anchor="middle" font-size="11">DOUT→DIN</text>
+  <line x1="760" y1="130" x2="810" y2="130" stroke="#2a9d8f" stroke-width="3"/>
+  <!-- A0 → 330 Ω → DIN Auge L -->
+  <polyline points="620,200 650,200 650,130 680,130" fill="none" stroke="#2a9d8f" stroke-width="3"/>
+  <rect x="643" y="146" width="14" height="34" fill="#fff" stroke="#222" stroke-width="2"/>
+  <text x="602" y="168" fill="#222">330 Ω</text>
+  <text x="668" y="124" font-size="11">DIN</text>
+
+  <!-- HC-SR04 -->
+  <rect x="720" y="280" width="210" height="130" rx="8" fill="#eef2f5" stroke="#5b6270" stroke-width="2"/>
+  <text x="825" y="300" text-anchor="middle" font-weight="bold">HC-SR04 (Schnauze)</text>
+  <circle cx="790" cy="355" r="22" fill="#d0d5db" stroke="#5b6270"/>
+  <circle cx="862" cy="355" r="22" fill="#d0d5db" stroke="#5b6270"/>
+  <circle cx="720" cy="300" r="4" fill="#d62828"/><text x="728" y="304" font-size="11">VCC</text>
+  <circle cx="720" cy="330" r="4" fill="#e09f3e"/><text x="728" y="334" font-size="11">TRIG</text>
+  <circle cx="720" cy="360" r="4" fill="#2a9d8f"/><text x="728" y="372" font-size="11">ECHO</text>
+  <circle cx="720" cy="395" r="4" fill="#222"/><text x="728" y="399" font-size="11">GND</text>
+  <line x1="620" y1="300" x2="720" y2="300" stroke="#d62828" stroke-width="3"/>
+  <line x1="620" y1="330" x2="720" y2="330" stroke="#e09f3e" stroke-width="3"/>
+  <line x1="620" y1="360" x2="720" y2="360" stroke="#2a9d8f" stroke-width="3"/>
+  <line x1="700" y1="395" x2="720" y2="395" stroke="#222" stroke-width="2"/>
+  <use href="#gnd" x="700" y="395"/>
+
+  <!-- Motoren -->
+  <line x1="414" y1="450" x2="414" y2="520" stroke="#e9c46a" stroke-width="3"/>
+  <line x1="426" y1="450" x2="426" y2="520" stroke="#222" stroke-width="3"/>
+  <line x1="554" y1="450" x2="554" y2="520" stroke="#e9c46a" stroke-width="3"/>
+  <line x1="566" y1="450" x2="566" y2="520" stroke="#222" stroke-width="3"/>
+  <circle cx="420" cy="555" r="35" fill="#fdf3d0" stroke="#e8c547" stroke-width="3"/>
+  <text x="420" y="552" text-anchor="middle" font-weight="bold" font-size="12">TT-Motor</text>
+  <text x="420" y="567" text-anchor="middle" font-size="12">links</text>
+  <circle cx="560" cy="555" r="35" fill="#fdf3d0" stroke="#e8c547" stroke-width="3"/>
+  <text x="560" y="552" text-anchor="middle" font-weight="bold" font-size="12">TT-Motor</text>
+  <text x="560" y="567" text-anchor="middle" font-size="12">rechts</text>
+  <text x="490" y="612" text-anchor="middle" fill="#555" font-size="12">optional: je 100 nF Keramik direkt an die Motorkontakte (Entstörung)</text>
+  <text x="490" y="628" text-anchor="middle" fill="#555" font-size="12">Dreht ein Rad falsch herum: die zwei Adern an M1 bzw. M2 tauschen</text>
+
+  <!-- Legende -->
+  <g transform="translate(40,450)">
+    <text x="0" y="0" font-weight="bold">Legende</text>
+    <line x1="0" y1="16" x2="30" y2="16" stroke="#d62828" stroke-width="3"/><text x="38" y="20">+5 V</text>
+    <line x1="0" y1="36" x2="30" y2="36" stroke="#222" stroke-width="3"/><text x="38" y="40">GND</text>
+    <line x1="0" y1="56" x2="30" y2="56" stroke="#2a9d8f" stroke-width="3"/><text x="38" y="60">Daten (NeoPixel, Echo)</text>
+    <line x1="0" y1="76" x2="30" y2="76" stroke="#e09f3e" stroke-width="3"/><text x="38" y="80">Steuersignal (Trig, Servo)</text>
+    <line x1="0" y1="96" x2="30" y2="96" stroke="#e9c46a" stroke-width="3"/><text x="38" y="100">Motor</text>
+    <line x1="0" y1="116" x2="30" y2="116" stroke="#7b2cbf" stroke-width="5"/><text x="38" y="120">USB-Kabel</text>
+  </g>
+</svg>

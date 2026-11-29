@@ -1,0 +1,6 @@
+# CAD-, Druck- und Bilddateien sind binär: keine Zeilenend-Umwandlung, keine Text-Diffs
+*.stl  binary
+*.step binary
+*.3mf  binary
+*.sc   binary
+*.png  binary
