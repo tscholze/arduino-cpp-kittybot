@@ -6,6 +6,9 @@
 //   - Servo (ist bei der Arduino-IDE dabei)
 //
 // Alle Einstellungen stehen in config.h. Bedienung und Tests: siehe ../README.md
+//
+// Copyright (c) 2026 Tobias Scholze – MIT-Lizenz, siehe ../LICENSE
+// SPDX-License-Identifier: MIT
 
 #include "config.h"
 #include "Behavior.h"

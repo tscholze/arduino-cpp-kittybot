@@ -123,3 +123,7 @@ Montiert misst der Roboter ca. 187 × 118 × 180 mm (L × B × H, mit Schwanz). 
 Der Schwerpunkt liegt geschätzt bei x ≈ −27 mm, also zwischen Radachse und Kugelrolle (x = −90). Die Katze kippt deshalb nicht nach vorne.
 
 Alle wichtigen Maße sind Parameter in `kittybot.sc`: Raster, Plattenhöhen, Motor-, Rad-, Akku- und UNO-Maße, Kopf- und Rumpfgröße, Augenabstand, Sensorhöhe und mehr.
+
+## Lizenz
+
+Die 3D-Modelle, Anleitungen und Bilder stehen unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Du darfst sie nachbauen und verändern, mit Namensnennung, nicht kommerziell und unter gleichen Bedingungen. Die Firmware in `firmware/` steht unter der [MIT-Lizenz](firmware/LICENSE). Details stehen in [LICENSE.md](LICENSE.md).
