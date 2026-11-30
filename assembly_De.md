@@ -132,7 +132,7 @@ Der **Unterbau ist fertig**. Leg ihn zur Seite.
 
 Das Deck ist die Basis des Oberteils. Die Reihenfolge ist hier wichtig, weil der Hals später zwei Säulen-Schrauben verdeckt.
 
-1. **Säulen:** Schraub die 4 Säulen **von oben** mit **4× M3 × 8** unter das Deck: zwei vorne (dort, wo später der Hals sitzt), zwei hinten nahe der Mitte. Die Säulen brauchen keine Einschmelzmuttern. Sie haben ein durchgehendes Kernloch Ø 2,5, in das die M3-Schraube ihr Gewinde selbst schneidet. Dreh langsam und gerade ein und hör auf, sobald der Kopf anliegt, sonst überdrehst du das Gewinde im Kunststoff. Hast du M3 × 10, halten sie noch etwas fester.
+1. **Säulen:** Schraub die 4 Säulen **von oben** mit **4× M3 × 8** unter das Deck: zwei vorne (dort, wo später der Hals sitzt), zwei hinten nahe der Mitte. Die Säulen brauchen keine Einschmelzmuttern. Sie haben ein durchgehendes Kernloch Ø 2,8, in das die M3-Schraube ihr Gewinde selbst schneidet. Dreh langsam und gerade ein und hör auf, sobald der Kopf anliegt, sonst überdrehst du das Gewinde im Kunststoff. Hast du M3 × 10, halten sie noch etwas fester. Ist das Loch bei deinem Drucker trotzdem zu eng, bohr es mit 2,8–2,9 mm auf.
 2. **UNO:** Leg den UNO mit Kunststoffscheiben auf die vier Bosse und schraub ihn mit **4× M3 × 6** fest. Die **USB-B-Buchse zeigt nach links**. Steck das L293D-Shield auf und **zieh den PWR-Jumper** ab.
 3. **Hals:** Setz den Hals vorne auf das Deck und schraub ihn **von unten** mit **2× M3 × 8** fest.
 

@@ -132,7 +132,7 @@ The **lower chassis is done**. Set it aside.
 
 The deck is the base of the upper assembly. The order matters here because the neck later covers two of the pillar screws.
 
-1. **Pillars:** Screw the 4 pillars under the deck **from above** with **4× M3 × 8**: two at the front (where the neck will sit), two at the rear near the centre. The pillars don't need heat-set inserts. They have a Ø 2.5 pilot hole running all the way through, into which the M3 screw cuts its own thread. Turn the screw in slowly and straight, and stop as soon as the head is seated, or you will strip the thread in the plastic. If you have M3 × 10, they hold a little better.
+1. **Pillars:** Screw the 4 pillars under the deck **from above** with **4× M3 × 8**: two at the front (where the neck will sit), two at the rear near the centre. The pillars don't need heat-set inserts. They have a Ø 2.8 pilot hole running all the way through, into which the M3 screw cuts its own thread. Turn the screw in slowly and straight, and stop as soon as the head is seated, or you will strip the thread in the plastic. If you have M3 × 10, they hold a little better. If your printer makes the hole too tight anyway, drill it out with a 2.8–2.9 mm bit.
 2. **UNO:** Place the UNO with plastic washers on the four bosses and screw it down with **4× M3 × 6**. The **USB-B socket faces left**. Plug on the L293D shield and **remove the PWR jumper**.
 3. **Neck:** Place the neck on the front of the deck and screw it on **from below** with **2× M3 × 8**.
 

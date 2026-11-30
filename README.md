@@ -14,7 +14,7 @@ Wiring: [wiring.md](wiring.md) · Firmware: [firmware/README.md](firmware/README
 
 | File | Contents |
 |---|---|
-| `kittybot.sc` | SolidCraft design: the complete assembly with all parameters and reference bodies `Ref_*` for motors, wheels, UNO, battery and ball. The model's feature and body names are German. The ball caster and steel ball are suppressed (`KR_*`, `Ref_Kugel`); the printed skid (`GK_*`) is active. The battery holder's rear ears (`AH_Ohr1/2`, `AH_Ins1/2`) and the paws (`PF_*`) are suppressed as well. The feature `Achse_vor` moves the motor mounts, motors and wheels forward by `axle_x` (10 mm). Instead of heat-set inserts, the pillars have a pilot hole `tap_d` (2.5 mm, `S*_Kernloch`); the upper insert holes `S*_o` are suppressed |
+| `kittybot.sc` | SolidCraft design: the complete assembly with all parameters and reference bodies `Ref_*` for motors, wheels, UNO, battery and ball. The model's feature and body names are German. The ball caster and steel ball are suppressed (`KR_*`, `Ref_Kugel`); the printed skid (`GK_*`) is active. The battery holder's rear ears (`AH_Ohr1/2`, `AH_Ins1/2`) and the paws (`PF_*`) are suppressed as well. The feature `Achse_vor` moves the motor mounts, motors and wheels forward by `axle_x` (10 mm). Instead of heat-set inserts, the pillars have a pilot hole `tap_d` (2.8 mm, `S*_Kernloch`); the upper insert holes `S*_o` are suppressed |
 | `kittybot_assembly.step` | The assembly for other CAD programs |
 | `stl/` | Printable parts, already in print orientation |
 | `assembly.md` | Illustrated build guide (images in `images/`) |
@@ -63,7 +63,7 @@ Times and weights come from Bambu Studio 2.9.1 (PLA Basic). In total it is about
 | `03_skid` | 1 | gray | flange (dome up) | 2 |
 | `03_ball_caster` | optional | gray | flange (upside down) | 2, replaces the skid, needs a steel ball |
 | `04_battery_holder` | 1 | gray | floor | 2 |
-| `05_pillar_x4` | 4 | gray | end face | – (pilot hole Ø 2.5, the M3 cuts its own thread) |
+| `05_pillar_x4` | 4 | gray | end face | – (pilot hole Ø 2.8, the M3 cuts its own thread) |
 | `06_electronics_deck` | 1 | gray | bottom side | 4 (UNO) |
 | `07_head` | 1 | orange | **face** (45° chamfer at the bed) | 12 |
 | `08_head_back_cover` | 1 | orange | outside | – |

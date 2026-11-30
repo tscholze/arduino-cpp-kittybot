@@ -14,7 +14,7 @@ Verdrahtung: [wiring_De.md](wiring_De.md) · Firmware: [firmware/README_De.md](f
 
 | Datei | Inhalt |
 |---|---|
-| `kittybot.sc` | SolidCraft-Design: komplette Baugruppe mit allen Parametern und Referenzkörpern `Ref_*` für Motoren, Räder, UNO, Akku und Kugel. Kugelrolle und Stahlkugel sind unterdrückt (`KR_*`, `Ref_Kugel`), aktiv ist die gedruckte Gleitkufe (`GK_*`). Die hinteren Ohren des Akkuhalters (`AH_Ohr1/2`, `AH_Ins1/2`) und die Pfoten (`PF_*`) sind ebenfalls unterdrückt. Motorhalter, Motoren und Räder rückt das Feature `Achse_vor` um `axle_x` (10 mm) nach vorne. Die Säulen haben statt Einschmelzmuttern ein Kernloch `tap_d` (2,5 mm, `S*_Kernloch`), die oberen Mutterbohrungen `S*_o` sind unterdrückt |
+| `kittybot.sc` | SolidCraft-Design: komplette Baugruppe mit allen Parametern und Referenzkörpern `Ref_*` für Motoren, Räder, UNO, Akku und Kugel. Kugelrolle und Stahlkugel sind unterdrückt (`KR_*`, `Ref_Kugel`), aktiv ist die gedruckte Gleitkufe (`GK_*`). Die hinteren Ohren des Akkuhalters (`AH_Ohr1/2`, `AH_Ins1/2`) und die Pfoten (`PF_*`) sind ebenfalls unterdrückt. Motorhalter, Motoren und Räder rückt das Feature `Achse_vor` um `axle_x` (10 mm) nach vorne. Die Säulen haben statt Einschmelzmuttern ein Kernloch `tap_d` (2,8 mm, `S*_Kernloch`), die oberen Mutterbohrungen `S*_o` sind unterdrückt |
 | `kittybot_assembly.step` | Baugruppe für andere CAD-Programme |
 | `stl/` | Druckteile, schon in Druckausrichtung |
 | `assembly_De.md` | Bebilderte Aufbauanleitung (Bilder in `images/`) |
@@ -63,7 +63,7 @@ In Bambu Studio heißen die Platten englisch: Gray 1–3, Orange 1–3, White un
 | `03_skid` | 1 | grau | Flansch (Kuppel oben) | 2 |
 | `03_ball_caster` | optional | grau | Flansch (Kopf über) | 2, Ersatz für die Gleitkufe, braucht eine Stahlkugel |
 | `04_battery_holder` | 1 | grau | Boden | 2 |
-| `05_pillar_x4` | 4 | grau | Stirnseite | – (Kernloch Ø 2,5, M3 schneidet selbst) |
+| `05_pillar_x4` | 4 | grau | Stirnseite | – (Kernloch Ø 2,8, M3 schneidet selbst) |
 | `06_electronics_deck` | 1 | grau | Unterseite | 4 (UNO) |
 | `07_head` | 1 | orange | **Gesicht** (45°-Fase am Bett) | 12 |
 | `08_head_back_cover` | 1 | orange | Außenseite | – |
