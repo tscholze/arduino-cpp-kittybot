@@ -105,7 +105,7 @@ Achte auf die Lochreihen: Die **vorderen** Fußschrauben gehen durch die **2. Lo
 
 > **Pfoten vorerst weggelassen:** Für die Adafruit-Räder sitzen die Motorhalter 10 mm weiter vorne. Ihre vorderen Schrauben brauchen jetzt die Löcher, an denen bisher die Pfoten hingen.
 
-> **Wichtig:** Die Gleitkufe muss **vor** dem Akkuhalter rein, denn ihre Schrauben liegen später unter dem Boden des Akkuhalters.
+> **Wichtig:** Die Gleitkufe muss **vor** dem Akkuhalter rein, denn ihre Schrauben liegen später unter dem Boden des Akkuhalters. Nimm dafür Flachkopfschrauben (ISO 7380): Ihre Köpfe sitzen in den zwei Löchern Ø 7 im Boden des Akkuhalters. So liegt der Halter flach auf der Bodenplatte, und die Köpfe bleiben unter dem Akku-Shield. Zylinderkopfschrauben (DIN 912) sind hier zu hoch.
 
 Die Gleitkufe ist komplett gedruckt und rutscht auf glatten Böden. Schleif die Kuppel mit feinem Schleifpapier glatt, dann gleitet sie besser. Auf Teppich bremst sie stärker als eine Kugel.
 

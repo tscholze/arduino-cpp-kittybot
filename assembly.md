@@ -105,7 +105,7 @@ Watch the rows of holes: the **front** foot screws go through the **2nd row of h
 
 > **Paws left out for now:** For the Adafruit wheels, the motor mounts sit 10 mm further forward. Their front screws now need the holes the paws used to hang from.
 
-> **Important:** The skid must go on **before** the battery holder, because its screws end up under the battery holder's floor.
+> **Important:** The skid must go on **before** the battery holder, because its screws end up under the battery holder's floor. Use button-head screws (ISO 7380): their heads sit in the two Ø 7 holes in the holder's floor, so the holder lies flat on the base plate and the heads stay below the battery shield. Cylinder-head screws (DIN 912) are too tall here.
 
 The skid is fully printed and slides on smooth floors. Smooth the dome with fine sandpaper and it glides better. On carpet it drags more than a ball would.
 
