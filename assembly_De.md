@@ -25,8 +25,8 @@ Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter
 
 | Teil                                                  | Anzahl  |
 | ----------------------------------------------------- | ------- |
-| Einschmelzmuttern M3 (für Loch Ø 4,0)                 | 34      |
-| M3 × 8 Linsenkopf                                     | 38      |
+| Einschmelzmuttern M3 (für Loch Ø 4,0)                 | 38      |
+| M3 × 8 Linsenkopf                                     | 42      |
 | M3 × 6 + Kunststoffscheibe (UNO)                      | 4       |
 | M3 × 25 Linsenkopf + Mutter M3 (Motoren)              | je 4    |
 | M3 × 10 + Mutter M3 (Schwanzhalter)                   | 2       |
@@ -40,7 +40,7 @@ Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter
 
 Druck **zuerst den Passtest** (`fit_test.stl`, ca. 20 min) und prüf damit deine echten Bauteile. Details stehen in der [README](README_De.md#1-passtest-zuerst-ca-20-min).
 
-Danach `kittybot_plates.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 8 Platten verteilt, eine Farbe pro Platte. In Bambu Studio heißen sie englisch (Gray 1, Orange 1, White, Pink …). Einstellungen: PLA, 0,2 mm, 3 Wände, 15 % Gyroid, keine Stützen. Insgesamt ca. 9,1 h und 301 g.
+Danach `kittybot_plates.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 8 Platten verteilt, eine Farbe pro Platte. In Bambu Studio heißen sie englisch (Gray 1, Orange 1, White, Pink …). Einstellungen: PLA, 0,2 mm, 3 Wände, 15 % Gyroid, keine Stützen. Insgesamt ca. 9,4 h und 306 g.
 
 |                             Grau 1                              |                              Grau 2                              |                Grau 3                 |                Orange 1                |
 | :-------------------------------------------------------------: | :--------------------------------------------------------------: | :-----------------------------------: | :------------------------------------: |
@@ -48,18 +48,19 @@ Danach `kittybot_plates.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 8
 | Bodenplatte, Akkuhalter, Motorhalter L, Schwanzhalter, 4 Säulen | Deck, Motorhalter R, Hals, 2 Ringklemmen, HC-Klemme, Servo-Dummy |              Gleitkufe                |        Rumpf, 2 Ohren, Schwanz         |
 |                          **Orange 2**                           |                           **Orange 3**                           |               **Weiß**                |                **Rosa**                |
 |             ![Orange 2](images/01_plate_5.png)              |              ![Orange 3](images/01_plate_6.png)              |  ![Weiß](images/01_plate_7.png)   |   ![Rosa](images/01_plate_8.png)   |
-|                              Kopf                               |                         Kopf-Rückdeckel                          |    2 Augenlinsen, 2 Schnurrhaare     |                  Nase                  |
+|                              Kopf                               |                         Kopf-Rückdeckel                          | 2 Augenlinsen, 2 Schnurrhaare, Pfoten |                  Nase                  |
 
 ---
 
 ## Schritt 2 – Einschmelzmuttern setzen
 
-Setz alle 34 Einschmelzmuttern **vor** dem Zusammenbau. Mutter auf das Ø-4-Loch legen, mit dem Lötkolben (ca. 220 °C) gerade und ohne Druck einsinken lassen, bis sie bündig ist. Kurz abkühlen lassen.
+Setz alle 38 Einschmelzmuttern **vor** dem Zusammenbau. Mutter auf das Ø-4-Loch legen, mit dem Lötkolben (ca. 220 °C) gerade und ohne Druck einsinken lassen, bis sie bündig ist. Kurz abkühlen lassen.
 
 | Teil                       | Muttern | Wofür                                                                    |
 | -------------------------- | ------- | ------------------------------------------------------------------------ |
 | Motorhalter links / rechts | je 2    | im Fuß (unten). Die Motorschrauben bekommen normale Muttern (Schritt 3)  |
 | Gleitkufe                  | 2       | oben im Flansch                                                          |
+| Pfoten                     | 4       | oben im Flansch                                                          |
 | Akkuhalter                 | 2       | in den beiden vorderen Ohren (unten)                                     |
 | Deck                       | 4       | UNO-Bosse                                                                |
 | Hals                       | 6       | 2 unten (Deck), 4 oben (Kopf)                                            |
@@ -92,18 +93,17 @@ Setz alle 34 Einschmelzmuttern **vor** dem Zusammenbau. Mutter auf das Ø-4-Loch
 
 Stell beide Motorhalter auf die Bodenplatte und schraub sie **von unten** mit je **2× M3 × 8** durch das Raster in die Fuß-Muttern. Die Halter stehen mittig, die Wellen fluchten miteinander.
 
-Achte auf die Lochreihen: Die **vorderen** Fußschrauben gehen durch die **2. Lochreihe von vorne**, die **hinteren** durch die **6. Reihe**. So sitzen die Achsen weit genug vorne und die Räder haben hinten Platz bis zur Verbreiterung der Platte.
+Achte auf die Lochreihen: Die **vorderen** Fußschrauben gehen durch die **3. Lochreihe von vorne**, die **hinteren** durch die **7. Reihe**.
 
 ---
 
-## Schritt 5 – Gleitkufe unter die Bodenplatte
+## Schritt 5 – Gleitkufe und Pfoten unter die Bodenplatte
 
-![Gleitkufe unter die Bodenplatte](images/04_skid.png)
+![Gleitkufe und Pfoten unter die Bodenplatte](images/04_skid.png)
 
 1. Halte die **Gleitkufe** hinten unter die Bodenplatte, die Kuppel zeigt nach unten.
 2. Schraub sie **von oben** mit **2× M3 × 8** fest.
-
-> **Pfoten vorerst weggelassen:** Für die Adafruit-Räder sitzen die Motorhalter 10 mm weiter vorne. Ihre vorderen Schrauben brauchen jetzt die Löcher, an denen bisher die Pfoten hingen.
+3. Halte die **Pfoten** vorne unter die Bodenplatte und schraub sie **von oben** mit **4× M3 × 8** fest.
 
 > **Wichtig:** Die Gleitkufe muss **vor** dem Akkuhalter rein, denn ihre Schrauben liegen später unter dem Boden des Akkuhalters. Nimm dafür Flachkopfschrauben (ISO 7380): Ihre Köpfe sitzen in den zwei Löchern Ø 7 im Boden des Akkuhalters. So liegt der Halter flach auf der Bodenplatte, und die Köpfe bleiben unter dem Akku-Shield. Zylinderkopfschrauben (DIN 912) sind hier zu hoch.
 
@@ -253,7 +253,7 @@ Das **Oberteil ist fertig**.
 | -------------------- | ------ | -------------------------- |
 | 3 Motoren            | –      | 4× M3 × 25 + Mutter        |
 | 4 Motorhalter        | 4      | –                          |
-| 5 Gleitkufe          | 2      | –                          |
+| 5 Gleitkufe, Pfoten  | 6      | –                          |
 | 6 Akkuhalter         | 2      | –                          |
 | 7 Säulen, Hals       | 6      | 4× M3 × 6 (UNO)            |
 | 8 Kopf innen/außen   | 8      | –                          |
@@ -261,4 +261,4 @@ Das **Oberteil ist fertig**.
 | 10 Schwanz           | –      | 2× M3 × 10 + Mutter, 3× M2 |
 | 11 Rumpf             | 4      | –                          |
 | 12 Säulen unten      | 4      | –                          |
-| **Summe**            | **38** |                            |
+| **Summe**            | **42** |                            |

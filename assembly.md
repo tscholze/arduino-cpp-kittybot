@@ -25,8 +25,8 @@ This guide takes you through 13 steps from printing to the finished robot. First
 
 | Part                                                  | Qty     |
 | ----------------------------------------------------- | ------- |
-| M3 heat-set inserts (for a Ø 4.0 hole)                | 34      |
-| M3 × 8 button head                                    | 38      |
+| M3 heat-set inserts (for a Ø 4.0 hole)                | 38      |
+| M3 × 8 button head                                    | 42      |
 | M3 × 6 + plastic washer (UNO)                         | 4       |
 | M3 × 25 button head + M3 nut (motors)                 | 4 each  |
 | M3 × 10 + M3 nut (tail mount)                         | 2       |
@@ -40,7 +40,7 @@ This guide takes you through 13 steps from printing to the finished robot. First
 
 Print the **fit test first** (`fit_test.stl`, about 20 min) and use it to check your actual components. Details are in the [README](README.md#1-fit-test-first-about-20-min).
 
-Then open `kittybot_plates.3mf` in Bambu Studio. The parts are already spread over 8 plates, one colour per plate. Settings: PLA, 0.2 mm, 3 walls, 15 % gyroid, no supports. About 9.1 h and 301 g in total.
+Then open `kittybot_plates.3mf` in Bambu Studio. The parts are already spread over 8 plates, one colour per plate. Settings: PLA, 0.2 mm, 3 walls, 15 % gyroid, no supports. About 9.4 h and 306 g in total.
 
 |                             Gray 1                              |                              Gray 2                               |                 Gray 3                 |                Orange 1                |
 | :-------------------------------------------------------------: | :---------------------------------------------------------------: | :------------------------------------: | :------------------------------------: |
@@ -48,18 +48,19 @@ Then open `kittybot_plates.3mf` in Bambu Studio. The parts are already spread ov
 | Base plate, battery holder, motor mount L, tail mount, 4 pillars | Deck, motor mount R, neck, 2 ring clamps, HC clamp, servo dummy |                  Skid                  |       Body shell, 2 ears, tail         |
 |                          **Orange 2**                           |                           **Orange 3**                            |               **White**                |                **Pink**                |
 |               ![Orange 2](images/01_plate_5.png)                |                ![Orange 3](images/01_plate_6.png)                 |    ![White](images/01_plate_7.png)     |     ![Pink](images/01_plate_8.png)     |
-|                              Head                               |                          Head back cover                          |        2 eye lenses, 2 whiskers        |                  Nose                  |
+|                              Head                               |                          Head back cover                          |    2 eye lenses, 2 whiskers, paws     |                  Nose                  |
 
 ---
 
 ## Step 2 – Set the heat-set inserts
 
-Set all 34 heat-set inserts **before** assembly. Place the insert on the Ø 4 hole and let it sink in straight and without pressure using the soldering iron (about 220 °C) until it is flush. Let it cool briefly.
+Set all 38 heat-set inserts **before** assembly. Place the insert on the Ø 4 hole and let it sink in straight and without pressure using the soldering iron (about 220 °C) until it is flush. Let it cool briefly.
 
 | Part                       | Inserts | Where                                                                       |
 | -------------------------- | ------- | --------------------------------------------------------------------------- |
 | Motor mount left / right   | 2 each  | in the foot (bottom). The motor screws use regular nuts (step 3)            |
 | Skid                       | 2       | top of the flange                                                           |
+| Paws                       | 4       | top of the flange                                                           |
 | Battery holder             | 2       | in the two front ears (bottom)                                              |
 | Deck                       | 4       | UNO bosses                                                                  |
 | Neck                       | 6       | 2 at the bottom (deck), 4 at the top (head)                                 |
@@ -92,18 +93,17 @@ Set all 34 heat-set inserts **before** assembly. Place the insert on the Ø 4 ho
 
 Place both motor mounts on the base plate and screw them **from below** with **2× M3 × 8** each through the grid into the inserts in the feet. The mounts sit in the middle and the shafts line up.
 
-Watch the rows of holes: the **front** foot screws go through the **2nd row of holes from the front**, the **rear** ones through the **6th row**. That puts the axles far enough forward that the wheels have room at the back before the plate gets wider.
+Watch the rows of holes: the **front** foot screws go through the **3rd row of holes from the front**, the **rear** ones through the **7th row**.
 
 ---
 
-## Step 5 – Skid under the base plate
+## Step 5 – Skid and paws under the base plate
 
-![Skid under the base plate](images/04_skid.png)
+![Skid and paws under the base plate](images/04_skid.png)
 
 1. Hold the **skid** under the rear of the base plate with the dome facing down.
 2. Screw it on **from above** with **2× M3 × 8**.
-
-> **Paws left out for now:** For the Adafruit wheels, the motor mounts sit 10 mm further forward. Their front screws now need the holes the paws used to hang from.
+3. Hold the **paws** under the front of the base plate and screw them on **from above** with **4× M3 × 8**.
 
 > **Important:** The skid must go on **before** the battery holder, because its screws end up under the battery holder's floor. Use button-head screws (ISO 7380): their heads sit in the two Ø 7 holes in the holder's floor, so the holder lies flat on the base plate and the heads stay below the battery shield. Cylinder-head screws (DIN 912) are too tall here.
 
@@ -253,7 +253,7 @@ The **upper assembly is done**.
 | -------------------- | ------ | -------------------------- |
 | 3 Motors             | –      | 4× M3 × 25 + nut           |
 | 4 Motor mounts       | 4      | –                          |
-| 5 Skid               | 2      | –                          |
+| 5 Skid, paws         | 6      | –                          |
 | 6 Battery holder     | 2      | –                          |
 | 7 Pillars, neck      | 6      | 4× M3 × 6 (UNO)            |
 | 8 Head inside/outside| 8      | –                          |
@@ -261,4 +261,4 @@ The **upper assembly is done**.
 | 10 Tail              | –      | 2× M3 × 10 + nut, 3× M2    |
 | 11 Body shell        | 4      | –                          |
 | 12 Pillars below     | 4      | –                          |
-| **Total**            | **38** |                            |
+| **Total**            | **42** |                            |

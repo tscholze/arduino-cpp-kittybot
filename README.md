@@ -14,7 +14,7 @@ Wiring: [wiring.md](wiring.md) · Firmware: [firmware/README.md](firmware/README
 
 | File | Contents |
 |---|---|
-| `kittybot.sc` | SolidCraft design: the complete assembly with all parameters and reference bodies `Ref_*` for motors, wheels, UNO, battery and ball. The model's feature and body names are German. The ball caster and steel ball are suppressed (`KR_*`, `Ref_Kugel`); the printed skid (`GK_*`) is active. The battery holder's rear ears (`AH_Ohr1/2`, `AH_Ins1/2`) and the paws (`PF_*`) are suppressed as well. The feature `Achse_vor` moves the motor mounts, motors and wheels forward by `axle_x` (10 mm). Instead of heat-set inserts, the pillars have a pilot hole `tap_d` (2.8 mm, `S*_Kernloch`); the upper insert holes `S*_o` are suppressed |
+| `kittybot.sc` | SolidCraft design: the complete assembly with all parameters and reference bodies `Ref_*` for motors, wheels, UNO, battery and ball. The model's feature and body names are German. The ball caster and steel ball are suppressed (`KR_*`, `Ref_Kugel`); the printed skid (`GK_*`) is active. The battery holder's rear ears (`AH_Ohr1/2`, `AH_Ins1/2`) are suppressed as well. The feature `Achse_vor` can move the motor mounts, motors and wheels forward by `axle_x`; it is set to 0 mm, so they sit in their original position. Instead of heat-set inserts, the pillars have a pilot hole `tap_d` (2.8 mm, `S*_Kernloch`); the upper insert holes `S*_o` are suppressed |
 | `kittybot_assembly.step` | The assembly for other CAD programs |
 | `stl/` | Printable parts, already in print orientation |
 | `assembly.md` | Illustrated build guide (images in `images/`) |
@@ -51,10 +51,10 @@ PLA, 0.2 mm layers, **3 walls** (important for the heat-set inserts), 15–20 % 
 | Orange 1 | 2 Orange | Body shell, 2 ears, tail | 2.1 h / 91 g |
 | Orange 2 | 2 Orange | Head | 1.7 h / 70 g |
 | Orange 3 | 2 Orange | Head back cover | 0.6 h / 22 g |
-| White | 3 White | 2 eye lenses, 2 whiskers | 0.1 h / 4 g |
+| White | 3 White | 2 eye lenses, 2 whiskers, paws | 0.4 h / 10 g |
 | Pink | 4 Pink | Nose | < 0.1 h / 0.4 g |
 
-Times and weights come from Bambu Studio 2.9.1 (PLA Basic). In total it is about 9.1 h and 301 g. Print a plate with "Print plate" after loading the matching colour. The filament colours in the project are only placeholders; you can switch them to your own spools.
+Times and weights come from Bambu Studio 2.9.1 (PLA Basic). In total it is about 9.4 h and 306 g. Print a plate with "Print plate" after loading the matching colour. The filament colours in the project are only placeholders; you can switch them to your own spools.
 
 | File | Qty | Colour | Lies on the bed on … | Inserts |
 |---|---|---|---|---|
@@ -78,14 +78,14 @@ Times and weights come from Bambu Studio 2.9.1 (PLA Basic). In total it is about
 | `17_tail_mount` | 1 | gray | flange | – |
 | `18_servo_dummy` | 1 | any | bottom side (tabs overhang 4.7 mm freely) | – |
 | `19_tail` | 1 | orange | side | – |
-| `20_paws` | – | white | currently unused: does not fit the motor mounts since they moved forward | – |
+| `20_paws` | 1 | white | underside (domes up) | 4 |
 
 ## 3. Parts to buy
 
 | Part | Qty |
 |---|---|
-| M3 heat-set inserts (for a Ø 4.0 hole, about 5.7 mm long) | 34 |
-| M3 × 8 button head (ISO 7380) | 38 |
+| M3 heat-set inserts (for a Ø 4.0 hole, about 5.7 mm long) | 38 |
+| M3 × 8 button head (ISO 7380) | 42 |
 | M3 × 6 (UNO, with plastic washer) | 4 |
 | M3 × 25 button head (through motor and mount) + M3 nut | 4 each |
 | M3 × 10 + M3 nut (tail mount) | 2 |
@@ -103,7 +103,7 @@ In short:
 
 1. Press **heat-set inserts** into all Ø 4 holes (table above).
 2. Screw the **motors** to the outside of the motor mounts: M3 × 25 through motor and mount, nuts on the inside in the hex pockets. The white motor clip sits in the cutout at the rear of the mount. The inner shaft passes through the Ø 8 hole and stays free, e.g. for encoder discs.
-3. **Lower chassis:** Motor mounts onto the base plate from below. Front foot screws go into the 2nd row of holes from the front, rear ones into the 6th. Then fit the skid from above **first**, and **only then** the battery holder from below, because it covers the skid's screws. Insert the battery; micro-USB and switch face backwards.
+3. **Lower chassis:** Motor mounts onto the base plate from below. Front foot screws go into the 3rd row of holes from the front, rear ones into the 7th. Then fit the skid and the paws from above **first**, and **only then** the battery holder from below, because it covers the skid's screws. Insert the battery; micro-USB and switch face backwards.
 4. **Upper assembly:** Screw the pillars under the deck from above (self-tapping, no inserts), UNO + shield onto the deck, neck from below. Fit out the head, screw it onto the neck, add back cover and ears. Tail mount onto the body shell (nuts inside). Wire everything, then put the body shell on and screw it through the deck from below.
 5. **Join:** Connect the plugs (motors, EXT_PWR, eye power), place the upper assembly on the lower chassis, screw the pillars through the base plate from below. Plug in the USB cable, push on the wheels.
 
