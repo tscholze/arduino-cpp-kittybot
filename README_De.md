@@ -14,7 +14,7 @@ Verdrahtung: [wiring_De.md](wiring_De.md) · Firmware: [firmware/README_De.md](f
 
 | Datei | Inhalt |
 |---|---|
-| `kittybot.sc` | SolidCraft-Design: komplette Baugruppe mit allen Parametern und Referenzkörpern `Ref_*` für Motoren, Räder, UNO, Akku und Kugel. Kugelrolle und Stahlkugel sind unterdrückt (`KR_*`, `Ref_Kugel`), aktiv ist die gedruckte Gleitkufe (`GK_*`). Die hinteren Ohren des Akkuhalters (`AH_Ohr1/2`, `AH_Ins1/2`) sind ebenfalls unterdrückt. Das Feature `Achse_vor` kann Motorhalter, Motoren und Räder um `axle_x` nach vorne rücken; es steht auf 0 mm, sie sitzen also an ihrer ursprünglichen Position. Die Säulen haben statt Einschmelzmuttern ein Kernloch `tap_d` (2,8 mm, `S*_Kernloch`), die oberen Mutterbohrungen `S*_o` sind unterdrückt |
+| `kittybot.sc` | SolidCraft-Design: komplette Baugruppe mit allen Parametern und Referenzkörpern `Ref_*` für Motoren, Räder, UNO, Akku und Kugel. Kugelrolle und Stahlkugel sind unterdrückt (`KR_*`, `Ref_Kugel`), aktiv ist die gedruckte Gleitkufe (`GK_*`). Die hinteren Ohren des Akkuhalters (`AH_Ohr1/2`, `AH_Ins1/2`) sind ebenfalls unterdrückt. Das Feature `Achse_vor` kann Motorhalter, Motoren und Räder um `axle_x` nach vorne rücken; es steht auf 0 mm, sie sitzen also an ihrer ursprünglichen Position. Die Säulen haben statt Einschmelzmuttern ein Kernloch `tap_d` (2,8 mm, `S*_Kernloch`), die oberen Mutterbohrungen `S*_o` sind unterdrückt. Alle früheren Löcher für Einschmelzmuttern sind jetzt Kernlöcher Ø 2,8 (`ins_d` = `tap_d`); nur die Füße der Motorhalter behalten ihre Durchgangslöcher Ø 4 für Muttern. Der UNO ist um 180° gedreht (USB-B zeigt nach rechts, Fenster `USB_Fenster` rechts). Der Akkuhalter hat 4 Schraubsockel für das Shield (`AH_Sockel*`, Lochabstand `sh_dx` × `sh_dy`, Höhe `sh_h`) |
 | `kittybot_assembly.step` | Baugruppe für andere CAD-Programme |
 | `stl/` | Druckteile, schon in Druckausrichtung |
 | `assembly_De.md` | Bebilderte Aufbauanleitung (Bilder in `images/`) |
@@ -32,37 +32,37 @@ Verdrahtung: [wiring_De.md](wiring_De.md) · Firmware: [firmware/README_De.md](f
 | TT-Motor: Welle Ø 8 + 2 Löcher + Freistich | Motor anhalten, Löcher fluchten? | `tt_dx` (20), `tt_dy` (17,5), `tt_shaft` |
 | Augen-Tasche Ø 32,6 / Loch Ø 29 | Ring liegt in der Tasche, LEDs sichtbar | `ring_od` (32), `eye_d` (29) |
 | 2 Löcher Ø 16,6, Abstand 26 | HC-SR04-Kapseln stecken durch | `hc_pitch` (26), `hc_d` (16) |
-| 3 Bosse Ø 3,9 / 4,0 / 4,1 | welches Loch passt zu deinen Einschmelzmuttern | `ins_d` (4,0) |
+| 3 Bosse Ø 3,9 / 4,0 / 4,1 | nur für Einschmelzmuttern, der Roboter braucht keine mehr | – |
 | 3 Schlitze 3,2 / 3,4 / 3,6 + Zapfen 3 mm | Steckspiel der Ohren | Ohr-Schlitze 3,4 |
 
 Weicht etwas ab, den Parameter in SolidCraft ändern (`set_parameter`). Löcher, Bosse und Klemmen wandern mit. Danach die STLs neu exportieren.
 
 ## 2. Druckteile
 
-PLA, 0,2 mm Schicht, **3 Wände** (wichtig für die Einschmelzmuttern), 15–20 % Gyroid, keine Stützen. Alle STLs liegen schon richtig herum.
+PLA, 0,2 mm Schicht, **3 Wände** (wichtig für die selbstschneidenden Schrauben), 15–20 % Gyroid, keine Stützen. Alle STLs liegen schon richtig herum.
 
 **Schneller:** `kittybot_plates.3mf` in Bambu Studio öffnen. Alle Teile liegen dort schon in der richtigen Anzahl auf 8 Platten, eine Farbe pro Platte. Jedes Teil bleibt im inneren 165 × 165-mm-Bereich, mit mindestens 5 mm Abstand. Eingestellt sind A1 mini 0.4, 0,20 mm Standard, 3 Wände und 15 % Gyroid.
 
 | Platte | Filament | Teile | ca. Zeit / Gewicht |
 |---|---|---|---|
-| Grau 1 | 1 Grau | Bodenplatte, Akkuhalter, Motorhalter links, Schwanzhalter, 4 Säulen | 2,3 h / 62 g |
+| Grau 1 | 1 Grau | Bodenplatte, Akkuhalter, Motorhalter links, Schwanzhalter, 4 Säulen | 2,4 h / 62 g |
 | Grau 2 | 1 Grau | Elektronikdeck, Motorhalter rechts, Hals, 2 Ringklemmen, HC-SR04-Klemme, Servo-Dummy | 2,0 h / 50 g |
 | Grau 3 | 1 Grau | Gleitkufe | 0,2 h / 3 g |
-| Orange 1 | 2 Orange | Rumpf, 2 Ohren, Schwanz | 2,1 h / 91 g |
+| Orange 1 | 2 Orange | Rumpf, 2 Ohren, Schwanz | 2,1 h / 90 g |
 | Orange 2 | 2 Orange | Kopf | 1,7 h / 70 g |
 | Orange 3 | 2 Orange | Kopf-Rückdeckel | 0,6 h / 22 g |
 | Weiß | 3 Weiß | 2 Augenlinsen, 2 Schnurrhaare, Pfoten | 0,4 h / 10 g |
 | Rosa | 4 Rosa | Nase | < 0,1 h / 0,4 g |
 
-In Bambu Studio heißen die Platten englisch: Gray 1–3, Orange 1–3, White und Pink. Zeiten und Gewichte stammen aus Bambu Studio 2.9.1 (PLA Basic). Zusammen sind es etwa 9,4 h und 306 g. Druck eine Platte mit „Platte drucken“ und leg vorher die passende Farbe ein. Die Filamentfarben im Projekt sind nur Platzhalter, du kannst sie auf deine Rollen umstellen.
+In Bambu Studio heißen die Platten englisch: Gray 1–3, Orange 1–3, White und Pink. Zeiten und Gewichte stammen aus Bambu Studio 2.9.1 (PLA Basic). Zusammen sind es etwa 9,5 h und 308 g. Druck eine Platte mit „Platte drucken“ und leg vorher die passende Farbe ein. Die Filamentfarben im Projekt sind nur Platzhalter, du kannst sie auf deine Rollen umstellen.
 
-| Datei | Anzahl | Farbe | Liegt beim Druck auf … | Inserts |
+| Datei | Anzahl | Farbe | Liegt beim Druck auf … | M3-Kernlöcher |
 |---|---|---|---|---|
 | `01_base_plate` | 1 | grau | Unterseite | – |
-| `02_motor_mount_left/right` | je 1 | grau | Motorseite (Muttertaschen oben) | 2 + 2 Muttern M3 |
+| `02_motor_mount_left/right` | je 1 | grau | Motorseite (Muttertaschen oben) | – (Durchgangslöcher Ø 4 und Muttertaschen, alle mit Mutter M3) |
 | `03_skid` | 1 | grau | Flansch (Kuppel oben) | 2 |
-| `03_ball_caster` | optional | grau | Flansch (Kopf über) | 2, Ersatz für die Gleitkufe, braucht eine Stahlkugel |
-| `04_battery_holder` | 1 | grau | Boden | 2 |
+| `03_ball_caster` | optional | grau | Flansch (Kopf über) | 2, Ersatz für die Gleitkufe, braucht eine Stahlkugel. Hat noch die alten Löcher Ø 4 für Einschmelzmuttern |
+| `04_battery_holder` | 1 | grau | Boden | 2 + 4 (Shield-Sockel) |
 | `05_pillar_x4` | 4 | grau | Stirnseite | – (Kernloch Ø 2,8, M3 schneidet selbst) |
 | `06_electronics_deck` | 1 | grau | Unterseite | 4 (UNO) |
 | `07_head` | 1 | orange | **Gesicht** (45°-Fase am Bett) | 12 |
@@ -84,11 +84,12 @@ In Bambu Studio heißen die Platten englisch: Gray 1–3, Orange 1–3, White un
 
 | Teil | Anzahl |
 |---|---|
-| Einschmelzmuttern M3 (für Loch Ø 4,0, ca. 5,7 mm lang) | 38 |
-| M3 × 8 Linsenkopf (ISO 7380) | 42 |
-| M3 × 6 (UNO, mit Kunststoffscheibe) | 4 |
-| M3 × 25 Linsenkopf (durch Motor und Halter) + Mutter M3 | je 4 |
-| M3 × 10 + Mutter M3 (Schwanzhalter) | 2 |
+| M3 × 8 Linsenkopf (ISO 7380) | 36 |
+| M3 × 6 Linsenkopf (UNO mit Kunststoffscheibe, Akku-Shield) | 8 |
+| M3 × 10 Linsenkopf (Akkuhalter; Schwanzhalter mit Mutter) | 4 |
+| M3 × 12 Linsenkopf (Füße der Motorhalter, mit Mutter) | 4 |
+| M3 × 25 Linsenkopf (durch Motor und Halter, mit Mutter) | 4 |
+| Mutter M3 | 10 |
 | optional: Stahlkugel Ø 12,7 mm (½″) für die Kugelrolle | 1 |
 | 2× M2-Blechschraube (Servo/Dummy), 1× M2 (Schwanz ↔ Horn) | 3 |
 | Widerstand 330 Ω, Elko 470 µF / 10 V | je 1 |
@@ -101,15 +102,15 @@ In Bambu Studio heißen die Platten englisch: Gray 1–3, Orange 1–3, White un
 
 Kurzfassung:
 
-1. **Einschmelzmuttern** in alle Ø-4-Löcher setzen (Tabelle oben).
+1. **Keine Einschmelzmuttern:** Alle Schrauben schneiden ihr Gewinde selbst in Kernlöcher Ø 2,8. Langsam und gerade eindrehen und aufhören, sobald der Kopf anliegt.
 2. **Motoren** außen an die Motorhalter schrauben: M3 × 25 durch Motor und Halter, Muttern innen in die Sechskanttaschen. Die weiße Motorklammer liegt in der Aussparung hinten am Halter. Die innere Welle steckt durch das Ø-8-Loch und bleibt frei, z. B. für Encoderscheiben.
-3. **Unterbau:** Motorhalter von unten auf die Bodenplatte. Vordere Fußschrauben in die 3. Lochreihe von vorne, hintere in die 7. Dann **zuerst** Gleitkufe und Pfoten von oben, **danach** den Akkuhalter von unten, denn er verdeckt die Schrauben der Gleitkufe. Akku einsetzen, Micro-USB und Schalter zeigen nach hinten.
-4. **Oberteil:** Säulen von oben unter das Deck schrauben (selbstschneidend, keine Einschmelzmuttern), UNO + Shield aufs Deck, Hals von unten. Kopf bestücken, auf den Hals schrauben, Rückdeckel und Ohren einsetzen. Schwanzhalter auf den Rumpf (Muttern innen). Verkabeln, dann Rumpf aufsetzen und von unten durchs Deck schrauben.
+3. **Unterbau:** Motorhalter von unten mit M3 × 12 auf die Bodenplatte, Muttern oben auf die Füße. Vordere Fußschrauben in die 3. Lochreihe von vorne, hintere in die 7. Dann **zuerst** Gleitkufe und Pfoten von oben, **danach** den Akkuhalter von unten, denn er verdeckt die Schrauben der Gleitkufe. Akku einsetzen, Micro-USB und Schalter zeigen nach hinten.
+4. **Oberteil:** Säulen von oben unter das Deck schrauben (selbstschneidend, keine Einschmelzmuttern), UNO + Shield aufs Deck (USB-B zeigt nach rechts), Hals von unten. Kopf bestücken, auf den Hals schrauben, Rückdeckel und Ohren einsetzen. Schwanzhalter auf den Rumpf (Muttern innen). Verkabeln, dann Rumpf aufsetzen und von unten durchs Deck schrauben.
 5. **Zusammensetzen:** Steckverbinder (Motoren, EXT_PWR, Augen-Strom) verbinden, Oberteil auf den Unterbau setzen, Säulen von unten durch die Bodenplatte schrauben. USB-Kabel stecken, Räder aufdrücken.
 
 ## Modulares Raster
 
-Bodenplatte, Deck und Rumpfflanken haben **M3-Durchgangslöcher (Ø 3,4) im 10-mm-Raster**. Referenz ist die Radachse: Die Löcher liegen bei x = 0, ±10, ±20 … und y = ±5, ±15, ±25 …. Eigene Module bekommen Einschmelzmuttern an Rasterpunkten und werden von der Gegenseite angeschraubt.
+Bodenplatte, Deck und Rumpfflanken haben **M3-Durchgangslöcher (Ø 3,4) im 10-mm-Raster**. Referenz ist die Radachse: Die Löcher liegen bei x = 0, ±10, ±20 … und y = ±5, ±15, ±25 …. Eigene Module bekommen Kernlöcher Ø 2,8 (oder Muttertaschen) an Rasterpunkten und werden von der Gegenseite angeschraubt.
 
 Freie Rasterflächen für Erweiterungen:
 - **Deck vorne** zwischen Hals und Rumpf

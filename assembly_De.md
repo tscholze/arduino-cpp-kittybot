@@ -8,28 +8,29 @@ Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter
 
 > **Warum diese Reihenfolge?** Einige Schrauben sind später nicht mehr erreichbar. Die Gleitkufe wird unter dem Akkuhalter verschraubt, und der Rumpf wird von unten durchs Deck geschraubt. Halte dich deshalb an die Reihenfolge.
 
-**Farben in den Bildern:** Gelbe Blöcke = TT-Motoren, grün = Akku-Shield, blau = UNO mit L293D-Shield. **Rot** sind Schrauben und Muttern: Die Linie mit der Pfeilspitze zeigt, durch welches Loch die Schraube geht und in welcher Einschmelzmutter oder welchem Kernloch sie endet. Das sind vereinfachte Platzhalter. Die echten Bauteile sehen anders aus, haben aber dieselbe Größe.
+**Farben in den Bildern:** Gelbe Blöcke = TT-Motoren, grün = Akku-Shield, blau = UNO mit L293D-Shield. **Rot** sind Schrauben und Muttern: Die Linie mit der Pfeilspitze zeigt, durch welches Loch die Schraube geht und in welchem Kernloch oder welcher Mutter sie endet. Das sind vereinfachte Platzhalter. Die echten Bauteile sehen anders aus, haben aber dieselbe Größe.
 
 ---
 
 ## Was du brauchst
 
 **Werkzeug**
-- Lötkolben mit Einschmelzspitze für M3 (oder eine normale Spitze bei ca. 220 °C)
+- Lötkolben (für die Kabel)
 - Innensechskant 2 mm (für M3-Linsenkopf ISO 7380), dazu ein **L-Schlüssel** 2 mm für enge Stellen
 - Kleiner Kreuzschlitz-Schraubendreher (M2-Schrauben am Servo)
 - Seitenschneider, Abisolierzange, Lötzinn, Schrumpfschlauch
-- Optional: Sekundenkleber für Nase und Ohren, etwas Schaumstoff
+- Optional: Sekundenkleber für Nase und Ohren
 
 **Zukaufteile** (komplette Liste in der [README](README_De.md#3-zukaufteile))
 
 | Teil                                                  | Anzahl  |
 | ----------------------------------------------------- | ------- |
-| Einschmelzmuttern M3 (für Loch Ø 4,0)                 | 38      |
-| M3 × 8 Linsenkopf                                     | 42      |
-| M3 × 6 + Kunststoffscheibe (UNO)                      | 4       |
-| M3 × 25 Linsenkopf + Mutter M3 (Motoren)              | je 4    |
-| M3 × 10 + Mutter M3 (Schwanzhalter)                   | 2       |
+| M3 × 8 Linsenkopf                                     | 36      |
+| M3 × 6 Linsenkopf (UNO + Kunststoffscheibe, Akku-Shield) | 8    |
+| M3 × 10 Linsenkopf (Akkuhalter, Schwanzhalter)        | 4       |
+| M3 × 12 Linsenkopf (Füße der Motorhalter)             | 4       |
+| M3 × 25 Linsenkopf (Motoren)                          | 4       |
+| Mutter M3                                             | 10      |
 | M2-Schrauben (Servo, Schwanz)                         | 3       |
 | 2-polige Steckverbinder, z. B. JST-XH oder Dupont     | 4 Paare |
 | 330 Ω, 470 µF / 10 V, USB-A→B-Kabel, ca. 30 cm (optional: 2× 100 nF) | je 1    |
@@ -40,7 +41,7 @@ Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter
 
 Druck **zuerst den Passtest** (`fit_test.stl`, ca. 20 min) und prüf damit deine echten Bauteile. Details stehen in der [README](README_De.md#1-passtest-zuerst-ca-20-min).
 
-Danach `kittybot_plates.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 8 Platten verteilt, eine Farbe pro Platte. In Bambu Studio heißen sie englisch (Gray 1, Orange 1, White, Pink …). Einstellungen: PLA, 0,2 mm, 3 Wände, 15 % Gyroid, keine Stützen. Insgesamt ca. 9,4 h und 306 g.
+Danach `kittybot_plates.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 8 Platten verteilt, eine Farbe pro Platte. In Bambu Studio heißen sie englisch (Gray 1, Orange 1, White, Pink …). Einstellungen: PLA, 0,2 mm, 3 Wände, 15 % Gyroid, keine Stützen. Insgesamt ca. 9,5 h und 308 g.
 
 |                             Grau 1                              |                              Grau 2                              |                Grau 3                 |                Orange 1                |
 | :-------------------------------------------------------------: | :--------------------------------------------------------------: | :-----------------------------------: | :------------------------------------: |
@@ -52,22 +53,21 @@ Danach `kittybot_plates.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 8
 
 ---
 
-## Schritt 2 – Einschmelzmuttern setzen
+## Schritt 2 – Keine Einschmelzmuttern: Kernlöcher
 
-Setz alle 38 Einschmelzmuttern **vor** dem Zusammenbau. Mutter auf das Ø-4-Loch legen, mit dem Lötkolben (ca. 220 °C) gerade und ohne Druck einsinken lassen, bis sie bündig ist. Kurz abkühlen lassen.
+Der KittyBot braucht **keine Einschmelzmuttern**. Überall, wo eine Schraube in einem Druckteil endet, ist ein **Kernloch Ø 2,8**. Die M3-Linsenkopfschraube schneidet darin ihr Gewinde selbst. Dreh langsam und gerade ein und hör auf, sobald der Kopf anliegt, sonst überdrehst du das Gewinde im Kunststoff. Ist ein Loch bei deinem Drucker zu eng, bohr es mit 2,8–2,9 mm auf.
 
-| Teil                       | Muttern | Wofür                                                                    |
-| -------------------------- | ------- | ------------------------------------------------------------------------ |
-| Motorhalter links / rechts | je 2    | im Fuß (unten). Die Motorschrauben bekommen normale Muttern (Schritt 3)  |
-| Gleitkufe                  | 2       | oben im Flansch                                                          |
-| Pfoten                     | 4       | oben im Flansch                                                          |
-| Akkuhalter                 | 2       | in den beiden vorderen Ohren (unten)                                     |
-| Deck                       | 4       | UNO-Bosse                                                                |
-| Hals                       | 6       | 2 unten (Deck), 4 oben (Kopf)                                            |
-| Kopf                       | 12      | 4 Augen-Bosse, 2 HC-Bosse, 2 Schnurrhaar-Bosse, 4 Ecksäulen (Rückdeckel) |
-| Rumpf                      | 4       | in den 4 Rumpfsäulen (unten)                                             |
-
-> **Tipp:** Die Muttern im Kopf und im Rumpf liegen tief. Arbeite mit einer langen, schlanken Spitze und dreh das Teil so, dass das Loch nach oben zeigt.
+| Teil                       | Kernlöcher | Wofür                                                                    |
+| -------------------------- | ---------- | ------------------------------------------------------------------------ |
+| Motorhalter links / rechts | –          | die Füße haben Durchgangslöcher Ø 4: M3 × 12 mit Mutter oben (Schritt 4) |
+| Gleitkufe                  | 2          | oben im Flansch                                                          |
+| Pfoten                     | 4          | oben im Flansch                                                          |
+| Akkuhalter                 | 2 + 4      | 2 in den vorderen Ohren (unten), 4 Sockel für das Akku-Shield            |
+| Säulen                     | je 2       | durchgehend, oben und unten                                              |
+| Deck                       | 4          | UNO-Sockel                                                               |
+| Hals                       | 6          | 2 unten (Deck), 4 oben (Kopf)                                            |
+| Kopf                       | 12         | 4 Augen-Bosse, 2 HC-Bosse, 2 Schnurrhaar-Bosse, 4 Ecksäulen (Rückdeckel) |
+| Rumpf                      | 4          | in den 4 Rumpfsäulen (unten)                                             |
 
 ---
 
@@ -91,7 +91,7 @@ Setz alle 38 Einschmelzmuttern **vor** dem Zusammenbau. Mutter auf das Ø-4-Loch
 
 ![Motorhalter auf die Bodenplatte](images/03_motor_mounts.png)
 
-Stell beide Motorhalter auf die Bodenplatte und schraub sie **von unten** mit je **2× M3 × 8** durch das Raster in die Fuß-Muttern. Die Halter stehen mittig, die Wellen fluchten miteinander.
+Stell beide Motorhalter auf die Bodenplatte und schraub sie **von unten** mit je **2× M3 × 12** durch das Raster und die Füße. Oben auf dem Fuß kommt auf jede Schraube eine **Mutter M3**, dann festziehen. Die Halter stehen mittig, die Wellen fluchten miteinander.
 
 Achte auf die Lochreihen: Die **vorderen** Fußschrauben gehen durch die **3. Lochreihe von vorne**, die **hinteren** durch die **7. Reihe**.
 
@@ -117,10 +117,11 @@ Die Gleitkufe ist komplett gedruckt und rutscht auf glatten Böden. Schleif die 
 
 ![Akkuhalter und Akku](images/05_battery.png)
 
-1. Setz den **Akkuhalter** hinten auf die Bodenplatte und schraub ihn **von unten** mit **2× M3 × 8** in die beiden vorderen Ohren. Hinten hat er keine Ohren. Dort halten ihn später die zwei hinteren Säulen, die durch seine runden Aussparungen gehen.
-2. Leg die 18650-Zelle in das Akku-Shield und leg das Shield in den Halter. **Die lange Seite mit Micro-USB und Schalter zeigt nach hinten.** Die Rückwand des Halters ist an beiden Enden offen, dort liegen die beiden Buchsen frei. USB-A an der kurzen Seite bleibt zwischen den Ecknoppen frei.
+1. Setz den **Akkuhalter** hinten auf die Bodenplatte und schraub ihn **von unten** mit **2× M3 × 10** in die beiden vorderen Ohren. Hinten hat er keine Ohren. Dort halten ihn später die zwei hinteren Säulen, die durch seine runden Aussparungen gehen.
+2. Leg die 18650-Zelle in das Akku-Shield, setz das Shield auf die vier Sockel im Halter und schraub es mit **4× M3 × 6** fest. **Die lange Seite mit Micro-USB und Schalter zeigt nach hinten.** Die Rückwand des Halters ist an beiden Enden offen, dort liegen die beiden Buchsen frei. USB-A an der kurzen Seite bleibt zwischen den Ecknoppen frei.
 3. Löte oder steck zwei Kabelpaare an die **5V/GND**-Stifte des Akku-Shields: eins für die Motorversorgung (EXT_PWR), eins für die Augen. Beide bekommen am Ende eine **Steckerhälfte**, siehe Schritt 12.
-4. Leg einen Streifen Schaumstoff oben auf das Shield. Das Deck drückt es später fest.
+
+> **Vor dem Druck prüfen:** Die Lage der Sockel ist geschätzt (93 × 23 mm Mitte zu Mitte, 3 mm vom Rand einer 99 × 29 mm großen Platine). Miss die Löcher an deinem Shield nach. Weichen sie ab, ändere `sh_dy` und `sh_dx` in `kittybot.sc` und exportiere den Akkuhalter neu.
 
 Der **Unterbau ist fertig**. Leg ihn zur Seite.
 
@@ -133,7 +134,7 @@ Der **Unterbau ist fertig**. Leg ihn zur Seite.
 Das Deck ist die Basis des Oberteils. Die Reihenfolge ist hier wichtig, weil der Hals später zwei Säulen-Schrauben verdeckt.
 
 1. **Säulen:** Schraub die 4 Säulen **von oben** mit **4× M3 × 8** unter das Deck: zwei vorne (dort, wo später der Hals sitzt), zwei hinten nahe der Mitte. Die Säulen brauchen keine Einschmelzmuttern. Sie haben ein durchgehendes Kernloch Ø 2,8, in das die M3-Schraube ihr Gewinde selbst schneidet. Dreh langsam und gerade ein und hör auf, sobald der Kopf anliegt, sonst überdrehst du das Gewinde im Kunststoff. Hast du M3 × 10, halten sie noch etwas fester. Ist das Loch bei deinem Drucker trotzdem zu eng, bohr es mit 2,8–2,9 mm auf.
-2. **UNO:** Leg den UNO mit Kunststoffscheiben auf die vier Bosse und schraub ihn mit **4× M3 × 6** fest. Die **USB-B-Buchse zeigt nach links**. Steck das L293D-Shield auf und **zieh den PWR-Jumper** ab.
+2. **UNO:** Leg den UNO mit Kunststoffscheiben auf die vier Bosse und schraub ihn mit **4× M3 × 6** fest. Die **USB-B-Buchse zeigt nach rechts**. Steck das L293D-Shield auf und **zieh den PWR-Jumper** ab.
 3. **Hals:** Setz den Hals vorne auf das Deck und schraub ihn **von unten** mit **2× M3 × 8** fest.
 
 Jetzt hast du die Säulen unten und kannst das Deck darauf abstellen.
@@ -166,7 +167,7 @@ Jetzt hast du die Säulen unten und kannst das Deck darauf abstellen.
 ![Kopf auf den Hals](images/09_head_mount.png)
 
 1. Fädel die Kopfkabel durch den Kanal im Hals und den Schlitz im Deck nach unten.
-2. Setz den Kopf auf den Hals und schraub ihn **von innen** mit **4× M3 × 8** durch den Kopfboden in die oberen Hals-Muttern. Der Kopf ist hinten noch offen, also kommst du gut dran.
+2. Setz den Kopf auf den Hals und schraub ihn **von innen** mit **4× M3 × 8** durch den Kopfboden in die oberen Kernlöcher des Halses. Der Kopf ist hinten noch offen, also kommst du gut dran.
 3. Setz den **Rückdeckel** von hinten in den Kopf und schraub ihn mit **4× M3 × 8** in die Ecksäulen.
 4. Steck die **Ohren** von oben durch die Schlitze im Kopf in die Taschen des Rückdeckels. Wackeln sie, hilft ein Tropfen Kleber.
 
@@ -216,7 +217,7 @@ Das **Oberteil ist fertig**.
    - Akku 5V/GND ↔ Augen
 2. Setz das Oberteil ab. Die Säulen stehen auf der Bodenplatte, keine Kabel dürfen eingeklemmt sein.
 3. Leg den Roboter auf die Seite und schraub die 4 Säulen **von unten** mit **4× M3 × 8** durch die Bodenplatte fest. Auch hier schneidet die Schraube ihr Gewinde selbst, also nicht zu fest anziehen.
-4. Steck das **USB-Kabel** von der USB-A-Buchse des Akku-Shields in die USB-B-Buchse des UNO. Sie ist durch das Fenster links im Rumpf erreichbar. Sitzt die USB-A-Buchse an der rechten Seite, führst du das Kabel hinten um den Roboter herum. Dafür reichen ca. 30 cm.
+4. Steck das **USB-Kabel** von der USB-A-Buchse des Akku-Shields in die USB-B-Buchse des UNO. Sie ist durch das Fenster rechts im Rumpf erreichbar. Sitzt die USB-A-Buchse an der linken Seite, führst du das Kabel hinten um den Roboter herum. Dafür reichen ca. 30 cm.
 
 > **Zum Öffnen später:** Die 4 Schrauben unter der Bodenplatte lösen, Oberteil anheben, Steckverbinder trennen. Den Rumpf musst du dafür nicht abnehmen.
 
@@ -252,13 +253,13 @@ Das **Oberteil ist fertig**.
 | Schritt              | M3 × 8 | andere                     |
 | -------------------- | ------ | -------------------------- |
 | 3 Motoren            | –      | 4× M3 × 25 + Mutter        |
-| 4 Motorhalter        | 4      | –                          |
+| 4 Motorhalter        | –      | 4× M3 × 12 + Mutter        |
 | 5 Gleitkufe, Pfoten  | 6      | –                          |
-| 6 Akkuhalter         | 2      | –                          |
+| 6 Akkuhalter         | –      | 2× M3 × 10, 4× M3 × 6 (Shield) |
 | 7 Säulen, Hals       | 6      | 4× M3 × 6 (UNO)            |
 | 8 Kopf innen/außen   | 8      | –                          |
 | 9 Kopf, Rückdeckel   | 8      | –                          |
 | 10 Schwanz           | –      | 2× M3 × 10 + Mutter, 3× M2 |
 | 11 Rumpf             | 4      | –                          |
 | 12 Säulen unten      | 4      | –                          |
-| **Summe**            | **42** |                            |
+| **Summe**            | **36** |                            |

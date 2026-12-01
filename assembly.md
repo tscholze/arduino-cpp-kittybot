@@ -8,28 +8,29 @@ This guide takes you through 13 steps from printing to the finished robot. First
 
 > **Why this order?** Some screws can no longer be reached later. The skid is screwed on underneath the battery holder, and the body shell is screwed on through the deck from below. So stick to the order.
 
-**Colours in the images:** yellow blocks = TT motors, green = battery shield, blue = UNO with L293D shield. **Red** marks screws and nuts: the line with the arrowhead shows which hole the screw goes through and which heat-set insert or pilot hole it ends in. These are simplified placeholders. The real components look different but have the same size.
+**Colours in the images:** yellow blocks = TT motors, green = battery shield, blue = UNO with L293D shield. **Red** marks screws and nuts: the line with the arrowhead shows which hole the screw goes through and which pilot hole or nut it ends in. These are simplified placeholders. The real components look different but have the same size.
 
 ---
 
 ## What you need
 
 **Tools**
-- Soldering iron with an M3 heat-set tip (or a regular tip at about 220 °C)
+- Soldering iron (for the wires)
 - 2 mm hex key (for M3 button heads ISO 7380), plus a 2 mm **L-shaped key** for tight spots
 - Small Phillips screwdriver (M2 screws on the servo)
 - Side cutters, wire stripper, solder, heat-shrink tubing
-- Optional: superglue for nose and ears, a bit of foam
+- Optional: superglue for nose and ears
 
 **Parts to buy** (full list in the [README](README.md#3-parts-to-buy))
 
 | Part                                                  | Qty     |
 | ----------------------------------------------------- | ------- |
-| M3 heat-set inserts (for a Ø 4.0 hole)                | 38      |
-| M3 × 8 button head                                    | 42      |
-| M3 × 6 + plastic washer (UNO)                         | 4       |
-| M3 × 25 button head + M3 nut (motors)                 | 4 each  |
-| M3 × 10 + M3 nut (tail mount)                         | 2       |
+| M3 × 8 button head                                    | 36      |
+| M3 × 6 button head (UNO + plastic washer, battery shield) | 8   |
+| M3 × 10 button head (battery holder, tail mount)      | 4       |
+| M3 × 12 button head (motor mount feet)                | 4       |
+| M3 × 25 button head (motors)                          | 4       |
+| M3 nut                                                | 10      |
 | M2 screws (servo, tail)                               | 3       |
 | 2-pin connectors, e.g. JST-XH or Dupont               | 4 pairs |
 | 330 Ω, 470 µF / 10 V, USB-A → B cable about 30 cm (optional: 2× 100 nF) | 1 each  |
@@ -40,7 +41,7 @@ This guide takes you through 13 steps from printing to the finished robot. First
 
 Print the **fit test first** (`fit_test.stl`, about 20 min) and use it to check your actual components. Details are in the [README](README.md#1-fit-test-first-about-20-min).
 
-Then open `kittybot_plates.3mf` in Bambu Studio. The parts are already spread over 8 plates, one colour per plate. Settings: PLA, 0.2 mm, 3 walls, 15 % gyroid, no supports. About 9.4 h and 306 g in total.
+Then open `kittybot_plates.3mf` in Bambu Studio. The parts are already spread over 8 plates, one colour per plate. Settings: PLA, 0.2 mm, 3 walls, 15 % gyroid, no supports. About 9.5 h and 308 g in total.
 
 |                             Gray 1                              |                              Gray 2                               |                 Gray 3                 |                Orange 1                |
 | :-------------------------------------------------------------: | :---------------------------------------------------------------: | :------------------------------------: | :------------------------------------: |
@@ -52,22 +53,21 @@ Then open `kittybot_plates.3mf` in Bambu Studio. The parts are already spread ov
 
 ---
 
-## Step 2 – Set the heat-set inserts
+## Step 2 – No heat-set inserts: pilot holes
 
-Set all 38 heat-set inserts **before** assembly. Place the insert on the Ø 4 hole and let it sink in straight and without pressure using the soldering iron (about 220 °C) until it is flush. Let it cool briefly.
+The KittyBot needs **no heat-set inserts**. Wherever a screw ends in a printed part, there is a **Ø 2.8 pilot hole**. The M3 button-head screw cuts its own thread in it. Turn it in slowly and straight and stop as soon as the head is seated, otherwise you strip the thread in the plastic. If a hole is too tight on your printer, drill it out with a 2.8–2.9 mm bit.
 
-| Part                       | Inserts | Where                                                                       |
-| -------------------------- | ------- | --------------------------------------------------------------------------- |
-| Motor mount left / right   | 2 each  | in the foot (bottom). The motor screws use regular nuts (step 3)            |
-| Skid                       | 2       | top of the flange                                                           |
-| Paws                       | 4       | top of the flange                                                           |
-| Battery holder             | 2       | in the two front ears (bottom)                                              |
-| Deck                       | 4       | UNO bosses                                                                  |
-| Neck                       | 6       | 2 at the bottom (deck), 4 at the top (head)                                 |
-| Head                       | 12      | 4 eye bosses, 2 HC bosses, 2 whisker bosses, 4 corner posts (back cover)    |
-| Body shell                 | 4       | in the 4 body posts (bottom)                                                |
-
-> **Tip:** The inserts in the head and in the body shell sit deep. Use a long, slim tip and turn the part so that the hole faces up.
+| Part                       | Pilot holes | Where                                                                    |
+| -------------------------- | ----------- | ------------------------------------------------------------------------ |
+| Motor mount left / right   | –           | the feet have Ø 4 through holes: M3 × 12 with a nut on top (step 4)      |
+| Skid                       | 2           | top of the flange                                                        |
+| Paws                       | 4           | top of the flange                                                        |
+| Battery holder             | 2 + 4       | 2 in the front ears (bottom), 4 risers for the battery shield            |
+| Pillars                    | 2 each      | through hole, top and bottom                                             |
+| Deck                       | 4           | UNO risers                                                               |
+| Neck                       | 6           | 2 at the bottom (deck), 4 at the top (head)                              |
+| Head                       | 12          | 4 eye bosses, 2 HC bosses, 2 whisker bosses, 4 corner posts (back cover) |
+| Body shell                 | 4           | in the 4 body posts (bottom)                                             |
 
 ---
 
@@ -91,7 +91,7 @@ Set all 38 heat-set inserts **before** assembly. Place the insert on the Ø 4 ho
 
 ![Motor mounts onto the base plate](images/03_motor_mounts.png)
 
-Place both motor mounts on the base plate and screw them **from below** with **2× M3 × 8** each through the grid into the inserts in the feet. The mounts sit in the middle and the shafts line up.
+Place both motor mounts on the base plate and screw them **from below** with **2× M3 × 12** each through the grid and the feet. Put an **M3 nut** on each screw on top of the foot and tighten it. The mounts sit in the middle and the shafts line up.
 
 Watch the rows of holes: the **front** foot screws go through the **3rd row of holes from the front**, the **rear** ones through the **7th row**.
 
@@ -117,10 +117,11 @@ The skid is fully printed and slides on smooth floors. Smooth the dome with fine
 
 ![Battery holder and battery](images/05_battery.png)
 
-1. Place the **battery holder** on the rear of the base plate and screw it **from below** with **2× M3 × 8** into the two front ears. It has no ears at the back. There it is held later by the two rear pillars, which pass through its round cutouts.
-2. Put the 18650 cell into the battery shield and lay the shield in the holder. **The long side with micro-USB and switch faces backwards.** The holder's back wall is open at both ends, leaving both sockets free. USB-A on the short side stays free between the corner nubs.
+1. Place the **battery holder** on the rear of the base plate and screw it **from below** with **2× M3 × 10** into the two front ears. It has no ears at the back. There it is held later by the two rear pillars, which pass through its round cutouts.
+2. Put the 18650 cell into the battery shield, lay the shield on the four risers in the holder and screw it down with **4× M3 × 6**. **The long side with micro-USB and switch faces backwards.** The holder's back wall is open at both ends, leaving both sockets free. USB-A on the short side stays free between the corner nubs.
 3. Solder or plug two pairs of wires onto the battery shield's **5V/GND** pins: one for the motor supply (EXT_PWR), one for the eyes. Both get a **connector half** at the end, see step 12.
-4. Put a strip of foam on top of the shield. The deck will press it down later.
+
+> **Check before printing:** The riser positions are estimated (93 × 23 mm centre to centre, 3 mm in from each edge of a 99 × 29 mm board). Measure the holes on your shield. If they differ, change `sh_dy` and `sh_dx` in `kittybot.sc` and re-export the battery holder.
 
 The **lower chassis is done**. Set it aside.
 
@@ -133,7 +134,7 @@ The **lower chassis is done**. Set it aside.
 The deck is the base of the upper assembly. The order matters here because the neck later covers two of the pillar screws.
 
 1. **Pillars:** Screw the 4 pillars under the deck **from above** with **4× M3 × 8**: two at the front (where the neck will sit), two at the rear near the centre. The pillars don't need heat-set inserts. They have a Ø 2.8 pilot hole running all the way through, into which the M3 screw cuts its own thread. Turn the screw in slowly and straight, and stop as soon as the head is seated, or you will strip the thread in the plastic. If you have M3 × 10, they hold a little better. If your printer makes the hole too tight anyway, drill it out with a 2.8–2.9 mm bit.
-2. **UNO:** Place the UNO with plastic washers on the four bosses and screw it down with **4× M3 × 6**. The **USB-B socket faces left**. Plug on the L293D shield and **remove the PWR jumper**.
+2. **UNO:** Place the UNO with plastic washers on the four bosses and screw it down with **4× M3 × 6**. The **USB-B socket faces right**. Plug on the L293D shield and **remove the PWR jumper**.
 3. **Neck:** Place the neck on the front of the deck and screw it on **from below** with **2× M3 × 8**.
 
 Now the pillars are underneath and you can stand the deck on them.
@@ -166,7 +167,7 @@ Now the pillars are underneath and you can stand the deck on them.
 ![Head onto the neck](images/09_head_mount.png)
 
 1. Thread the head wires down through the channel in the neck and the slot in the deck.
-2. Place the head on the neck and screw it **from the inside** with **4× M3 × 8** through the head's floor into the upper neck inserts. The head is still open at the back, so you can reach in easily.
+2. Place the head on the neck and screw it **from the inside** with **4× M3 × 8** through the head's floor into the upper pilot holes of the neck. The head is still open at the back, so you can reach in easily.
 3. Fit the **back cover** into the head from behind and screw it into the corner posts with **4× M3 × 8**.
 4. Push the **ears** from above through the slots in the head into the pockets of the back cover. If they wobble, a drop of glue helps.
 
@@ -216,7 +217,7 @@ The **upper assembly is done**.
    - Battery 5V/GND ↔ eyes
 2. Set the upper assembly down. The pillars stand on the base plate; no wires may be pinched.
 3. Lay the robot on its side and screw the 4 pillars on **from below** with **4× M3 × 8** through the base plate. Here, too, the screw cuts its own thread, so don't overtighten.
-4. Plug the **USB cable** from the battery shield's USB-A socket into the UNO's USB-B socket. You can reach it through the window on the left of the body shell. If the USB-A socket is on the right side, run the cable around the back of the robot. About 30 cm is enough for that.
+4. Plug the **USB cable** from the battery shield's USB-A socket into the UNO's USB-B socket. You can reach it through the window on the right of the body shell. If the USB-A socket is on the left side, run the cable around the back of the robot. About 30 cm is enough for that.
 
 > **To open it later:** Undo the 4 screws under the base plate, lift off the upper assembly, disconnect the plugs. You don't need to remove the body shell.
 
@@ -252,13 +253,13 @@ The **upper assembly is done**.
 | Step                 | M3 × 8 | other                      |
 | -------------------- | ------ | -------------------------- |
 | 3 Motors             | –      | 4× M3 × 25 + nut           |
-| 4 Motor mounts       | 4      | –                          |
+| 4 Motor mounts       | –      | 4× M3 × 12 + nut           |
 | 5 Skid, paws         | 6      | –                          |
-| 6 Battery holder     | 2      | –                          |
+| 6 Battery holder     | –      | 2× M3 × 10, 4× M3 × 6 (shield) |
 | 7 Pillars, neck      | 6      | 4× M3 × 6 (UNO)            |
 | 8 Head inside/outside| 8      | –                          |
 | 9 Head, back cover   | 8      | –                          |
 | 10 Tail              | –      | 2× M3 × 10 + nut, 3× M2    |
 | 11 Body shell        | 4      | –                          |
 | 12 Pillars below     | 4      | –                          |
-| **Total**            | **42** |                            |
+| **Total**            | **36** |                            |

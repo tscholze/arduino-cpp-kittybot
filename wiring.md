@@ -10,7 +10,7 @@
 |---|---|---|
 | Battery shield **5V** pin | L293D **EXT_PWR +M** | Motor power |
 | Battery shield **GND** pin | L293D **EXT_PWR GND** | |
-| Battery shield **USB-A** | UNO **USB-B** | USB-A → B cable, powers the logic. 15 cm is enough if USB-A is on the left, otherwise about 30 cm (around the back) |
+| Battery shield **USB-A** | UNO **USB-B** | USB-A → B cable, powers the logic. 15 cm is enough if USB-A is on the right, otherwise about 30 cm (around the back) |
 | Battery shield **5V** pin | both NeoPixel rings **5V** | Not through the UNO: 16 LEDs draw up to ~1 A |
 | L293D **PWR jumper** | **remove** | Separates motor and logic supply |
 
