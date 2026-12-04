@@ -106,7 +106,7 @@ Kurzfassung:
 2. **Motoren** außen an die Motorhalter schrauben: M3 × 25 durch Motor und Halter, Muttern innen in die Sechskanttaschen. Die weiße Motorklammer liegt in der Aussparung hinten am Halter. Die innere Welle steckt durch das Ø-8-Loch und bleibt frei, z. B. für Encoderscheiben.
 3. **Unterbau:** Motorhalter von unten mit M3 × 12 auf die Bodenplatte, Muttern oben auf die Füße. Vordere Fußschrauben in die 3. Lochreihe von vorne, hintere in die 7. Dann **zuerst** Gleitkufe und Pfoten von oben, **danach** den Akkuhalter von unten, denn er verdeckt die Schrauben der Gleitkufe. Akku einsetzen, Micro-USB und Schalter zeigen nach hinten.
 4. **Oberteil:** Säulen von oben unter das Deck schrauben (selbstschneidend, keine Einschmelzmuttern), UNO + Shield aufs Deck (USB-B zeigt nach rechts), Hals von unten. Kopf bestücken, auf den Hals schrauben, Rückdeckel und Ohren einsetzen. Schwanzhalter auf den Rumpf (Muttern innen). Verkabeln, dann Rumpf aufsetzen und von unten durchs Deck schrauben.
-5. **Zusammensetzen:** Steckverbinder (Motoren, EXT_PWR, Augen-Strom) verbinden, Oberteil auf den Unterbau setzen, Säulen von unten durch die Bodenplatte schrauben. USB-Kabel stecken, Räder aufdrücken.
+5. **Zusammensetzen:** Steckverbinder (Motoren, EXT_PWR) verbinden, Oberteil auf den Unterbau setzen, Säulen von unten durch die Bodenplatte schrauben. USB-Kabel stecken, Räder aufdrücken.
 
 ## Modulares Raster
 

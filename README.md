@@ -106,7 +106,7 @@ In short:
 2. Screw the **motors** to the outside of the motor mounts: M3 × 25 through motor and mount, nuts on the inside in the hex pockets. The white motor clip sits in the cutout at the rear of the mount. The inner shaft passes through the Ø 8 hole and stays free, e.g. for encoder discs.
 3. **Lower chassis:** Motor mounts onto the base plate from below with M3 × 12, nuts on top of the feet. Front foot screws go into the 3rd row of holes from the front, rear ones into the 7th. Then fit the skid and the paws from above **first**, and **only then** the battery holder from below, because it covers the skid's screws. Insert the battery; micro-USB and switch face backwards.
 4. **Upper assembly:** Screw the pillars under the deck from above (self-tapping, no inserts), UNO + shield onto the deck (USB-B faces right), neck from below. Fit out the head, screw it onto the neck, add back cover and ears. Tail mount onto the body shell (nuts inside). Wire everything, then put the body shell on and screw it through the deck from below.
-5. **Join:** Connect the plugs (motors, EXT_PWR, eye power), place the upper assembly on the lower chassis, screw the pillars through the base plate from below. Plug in the USB cable, push on the wheels.
+5. **Join:** Connect the plugs (motors, EXT_PWR), place the upper assembly on the lower chassis, screw the pillars through the base plate from below. Plug in the USB cable, push on the wheels.
 
 ## Modular grid
 

@@ -62,7 +62,7 @@ const uint16_t SONAR_FAR         = 999;    // „nichts in Sicht“
 
 // ---------- Augen (2 × NeoPixel-Ring mit 8 LEDs) ----------
 const uint8_t EYE_LEDS       = 8;
-const uint8_t EYE_BRIGHTNESS = 70;  // 0–255. ~27 % schont den Akku (16 LEDs ziehen sonst bis 1 A)
+const uint8_t EYE_BRIGHTNESS = 70;  // 0–255. ~27 %: Die Ringe hängen am 5V des UNO (USB, 500 mA). Nicht viel höher, 16 LEDs ziehen sonst bis 1 A
 // Lage der LED 0 je Ring, von vorn gesehen: Grad im Uhrzeigersinn, 0 = oben.
 // Mit dem Augentest (Befehl „e“) prüfen: LED 0 leuchtet rot, LED 1 grün.
 const int16_t EYE_LED0_ANGLE[2] = {0, 0};        // {linkes Auge, rechtes Auge}

@@ -32,7 +32,7 @@ This guide takes you through 13 steps from printing to the finished robot. First
 | M3 × 25 button head (motors)                          | 4       |
 | M3 nut                                                | 10      |
 | M2 screws (servo, tail)                               | 3       |
-| 2-pin connectors, e.g. JST-XH or Dupont               | 4 pairs |
+| 2-pin connectors, e.g. JST-XH or Dupont               | 3 pairs |
 | 330 Ω, 470 µF / 10 V, USB-A → B cable about 30 cm (optional: 2× 100 nF) | 1 each  |
 
 ---
@@ -119,7 +119,7 @@ The skid is fully printed and slides on smooth floors. Smooth the dome with fine
 
 1. Place the **battery holder** on the rear of the base plate and screw it **from below** with **2× M3 × 10** into the two front ears. It has no ears at the back. There it is held later by the two rear pillars, which pass through its round cutouts.
 2. Put the 18650 cell into the battery shield, lay the shield on the four risers in the holder and screw it down with **4× M3 × 6**. **The long side with micro-USB and switch faces backwards.** The holder's back wall is open at both ends, leaving both sockets free. USB-A on the short side stays free between the corner nubs.
-3. Solder or plug two pairs of wires onto the battery shield's **5V/GND** pins: one for the motor supply (EXT_PWR), one for the eyes. Both get a **connector half** at the end, see step 12.
+3. Solder or plug one pair of wires onto the battery shield's **5V/GND** pins for the motor supply (EXT_PWR). It gets a **connector half** at the end, see step 12. The eyes get their power from the UNO, not from here.
 
 > **Check before printing:** The riser positions are estimated (93 × 23 mm centre to centre, 3 mm in from each edge of a 99 × 29 mm board). Measure the holes on your shield. If they differ, change `sh_dy` and `sh_dx` in `kittybot.sc` and re-export the battery holder.
 
@@ -196,7 +196,7 @@ The deck stands on its pillars on the table. The lower chassis is not attached y
 1. **Head wires** to the UNO or the shield, see the [wiring diagram](wiring.md):
    - Ring DIN → **A0** through the **330 Ω resistor**
    - HC-SR04 TRIG → **A1**, ECHO → **A2**, VCC → **5V**, GND → **GND**
-   - Ring 5V/GND gets a **connector half**; the mating half comes from the battery (step 6)
+   - Ring 5V → **5V**, ring GND → **GND** on the UNO / motor shield, right next to the sensor
 2. **Servo** to the **SER1** header.
 3. **Prepare the connections to the lower chassis:** Connect a short wire (about 10 cm) with a connector half to each of **M3**, **M4** and **EXT_PWR**. Route them down through the slots in the deck.
 4. Place the **body shell** on the deck from above. It has to fit behind the head.
@@ -210,11 +210,10 @@ The **upper assembly is done**.
 
 ![Upper assembly onto the lower chassis](images/12_joining.png)
 
-1. Hold the upper assembly over the lower chassis and plug the four connectors together:
+1. Hold the upper assembly over the lower chassis and plug the three connectors together:
    - Left motor ↔ M3
    - Right motor ↔ M4
    - Battery 5V/GND ↔ EXT_PWR
-   - Battery 5V/GND ↔ eyes
 2. Set the upper assembly down. The pillars stand on the base plate; no wires may be pinched.
 3. Lay the robot on its side and screw the 4 pillars on **from below** with **4× M3 × 8** through the base plate. Here, too, the screw cuts its own thread, so don't overtighten.
 4. Plug the **USB cable** from the battery shield's USB-A socket into the UNO's USB-B socket. You can reach it through the window on the right of the body shell. If the USB-A socket is on the left side, run the cable around the back of the robot. About 30 cm is enough for that.

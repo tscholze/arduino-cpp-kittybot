@@ -32,7 +32,7 @@ Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter
 | M3 × 25 Linsenkopf (Motoren)                          | 4       |
 | Mutter M3                                             | 10      |
 | M2-Schrauben (Servo, Schwanz)                         | 3       |
-| 2-polige Steckverbinder, z. B. JST-XH oder Dupont     | 4 Paare |
+| 2-polige Steckverbinder, z. B. JST-XH oder Dupont     | 3 Paare |
 | 330 Ω, 470 µF / 10 V, USB-A→B-Kabel, ca. 30 cm (optional: 2× 100 nF) | je 1    |
 
 ---
@@ -119,7 +119,7 @@ Die Gleitkufe ist komplett gedruckt und rutscht auf glatten Böden. Schleif die 
 
 1. Setz den **Akkuhalter** hinten auf die Bodenplatte und schraub ihn **von unten** mit **2× M3 × 10** in die beiden vorderen Ohren. Hinten hat er keine Ohren. Dort halten ihn später die zwei hinteren Säulen, die durch seine runden Aussparungen gehen.
 2. Leg die 18650-Zelle in das Akku-Shield, setz das Shield auf die vier Sockel im Halter und schraub es mit **4× M3 × 6** fest. **Die lange Seite mit Micro-USB und Schalter zeigt nach hinten.** Die Rückwand des Halters ist an beiden Enden offen, dort liegen die beiden Buchsen frei. USB-A an der kurzen Seite bleibt zwischen den Ecknoppen frei.
-3. Löte oder steck zwei Kabelpaare an die **5V/GND**-Stifte des Akku-Shields: eins für die Motorversorgung (EXT_PWR), eins für die Augen. Beide bekommen am Ende eine **Steckerhälfte**, siehe Schritt 12.
+3. Löte oder steck ein Kabelpaar an die **5V/GND**-Stifte des Akku-Shields für die Motorversorgung (EXT_PWR). Es bekommt am Ende eine **Steckerhälfte**, siehe Schritt 12. Die Augen bekommen ihren Strom vom UNO, nicht von hier.
 
 > **Vor dem Druck prüfen:** Die Lage der Sockel ist geschätzt (93 × 23 mm Mitte zu Mitte, 3 mm vom Rand einer 99 × 29 mm großen Platine). Miss die Löcher an deinem Shield nach. Weichen sie ab, ändere `sh_dy` und `sh_dx` in `kittybot.sc` und exportiere den Akkuhalter neu.
 
@@ -196,7 +196,7 @@ Das Deck steht dabei auf seinen Säulen auf dem Tisch. Der Unterbau ist noch nic
 1. **Kopfkabel** an den UNO bzw. das Shield, siehe [Verdrahtungsplan](wiring_De.md):
    - Ring DIN → **A0** über den **330-Ω-Widerstand**
    - HC-SR04 TRIG → **A1**, ECHO → **A2**, VCC → **5V**, GND → **GND**
-   - Ring 5V/GND bekommt eine **Steckerhälfte**, das Gegenstück kommt vom Akku (Schritt 6)
+   - Ring 5V → **5V**, Ring GND → **GND** am UNO bzw. Motorshield, direkt neben dem Sensor
 2. **Servo** an den Stecker **SER1**.
 3. **Übergänge zum Unterbau vorbereiten:** Schließ an **M3**, **M4** und **EXT_PWR** je ein kurzes Kabel (ca. 10 cm) mit Steckerhälfte an. Führ sie durch die Schlitze im Deck nach unten.
 4. Setz den **Rumpf** von oben auf das Deck. Er muss hinter den Kopf passen.
@@ -210,11 +210,10 @@ Das **Oberteil ist fertig**.
 
 ![Oberteil auf den Unterbau](images/12_joining.png)
 
-1. Halt das Oberteil über den Unterbau und steck die vier Steckverbinder zusammen:
+1. Halt das Oberteil über den Unterbau und steck die drei Steckverbinder zusammen:
    - Motor links ↔ M3
    - Motor rechts ↔ M4
    - Akku 5V/GND ↔ EXT_PWR
-   - Akku 5V/GND ↔ Augen
 2. Setz das Oberteil ab. Die Säulen stehen auf der Bodenplatte, keine Kabel dürfen eingeklemmt sein.
 3. Leg den Roboter auf die Seite und schraub die 4 Säulen **von unten** mit **4× M3 × 8** durch die Bodenplatte fest. Auch hier schneidet die Schraube ihr Gewinde selbst, also nicht zu fest anziehen.
 4. Steck das **USB-Kabel** von der USB-A-Buchse des Akku-Shields in die USB-B-Buchse des UNO. Sie ist durch das Fenster rechts im Rumpf erreichbar. Sitzt die USB-A-Buchse an der linken Seite, führst du das Kabel hinten um den Roboter herum. Dafür reichen ca. 30 cm.
