@@ -95,4 +95,4 @@ If only the servo dummy is fitted, you can set `TAIL_ENABLED = false`. It isn't 
 | `Tail.*` | smooth swinging. At rest the servo is switched off so it doesn't hum |
 | `Console.*` | serial commands and tests |
 
-No timer conflict: motors M1/M2 use Timer 2, the servo Timer 1, `millis()` Timer 0. You must therefore not use `tone()`, because it also needs Timer 2. The eyes only send data when something changes. That keeps the servo twitching that NeoPixel otherwise causes to a minimum.
+No timer conflict: the motors on M3/M4 use the PWM outputs of Timer 0, whose clock `millis()` also runs on (the motor library leaves it unchanged). The servo uses Timer 1. Timer 2 stays free, so `tone()` works too. To switch back to M1/M2, set `MOTOR_LEFT_PORT`/`MOTOR_RIGHT_PORT` in `config.h`. The eyes only send data when something changes. That keeps the servo twitching that NeoPixel otherwise causes to a minimum.

@@ -4,8 +4,10 @@
 
 namespace {
 // 1 kHz PWM: mehr Drehmoment bei kleinem Tempo als die 8/64 kHz (der L293D schaltet langsam).
-AF_DCMotor motorL(MOTOR_LEFT_PORT, MOTOR12_1KHZ);
-AF_DCMotor motorR(MOTOR_RIGHT_PORT, MOTOR12_1KHZ);
+// M1/M2 laufen an Timer 2, M3/M4 an Timer 0 (dort lässt AFMotor den Vorteiler und damit millis() in Ruhe).
+constexpr uint8_t pwmFreq(uint8_t port) { return port <= 2 ? MOTOR12_1KHZ : MOTOR34_1KHZ; }
+AF_DCMotor motorL(MOTOR_LEFT_PORT, pwmFreq(MOTOR_LEFT_PORT));
+AF_DCMotor motorR(MOTOR_RIGHT_PORT, pwmFreq(MOTOR_RIGHT_PORT));
 
 int targetL = 0, targetR = 0;
 int currentL = 0, currentR = 0;

@@ -20,15 +20,15 @@ All GNDs are common. The USB cable and EXT_PWR GND already take care of that. Th
 
 | Component | Pin on component | Arduino / shield | Note |
 |---|---|---|---|
-| Left TT motor | 2 wires | **M1** | If it turns the wrong way: swap the wires |
-| Right TT motor | 2 wires | **M2** | |
+| Left TT motor | 2 wires | **M3** | If it turns the wrong way: swap the wires |
+| Right TT motor | 2 wires | **M4** | |
 | Left eye (NeoPixel ring) | DIN | **A0** through **330 Ω** | 470 µF capacitor across 5V/GND at the ring |
 | Left eye → right eye | DOUT → DIN | – | 16 LEDs on one pin: index 0–7 left, 8–15 right |
 | HC-SR04 | VCC / TRIG / ECHO / GND | **5V** / **A1** / **A2** / **GND** | The analog pins A0–A5 are broken out on the shield as solder pads / header |
 | SG90 tail (optional) | signal / + / – | servo header **SER1 (D9)** | On some clones the labels are swapped (D9/D10). Both are free |
 
-**Used by the L293D shield:** D3, D5, D6, D11 (motor PWM), D4, D7, D8, D12 (shift register).
-**Free for extensions:** D2, D10 (if only one servo), D13, A3, A4/SDA, A5/SCL (e.g. an I²C display or a line follower).
+**Used by the L293D shield:** D5, D6 (PWM for M3/M4), D4, D7, D8, D12 (shift register). M1/M2 stay unused, so their PWM pins D3 and D11 are free.
+**Free for extensions:** D2, D3, D10 (if only one servo), D11, D13, A3, A4/SDA, A5/SCL (e.g. an I²C display or a line follower).
 
 ## Notes
 

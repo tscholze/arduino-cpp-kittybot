@@ -20,9 +20,10 @@ const uint8_t PIN_RANDOM = A3;  // offen lassen, das Rauschen dient als Zufallss
 // true:  Sie fährt nach dem Aufwachen sofort los.
 const bool AUTO_START = false;
 
-// ---------- Motoren (L293D: M1 = links, M2 = rechts) ----------
-const uint8_t MOTOR_LEFT_PORT  = 1;
-const uint8_t MOTOR_RIGHT_PORT = 2;
+// ---------- Motoren (L293D: M3 = links, M4 = rechts) ----------
+// Ports 1–4 möglich. M1/M2 nutzen Timer 2 (D3/D11), M3/M4 Timer 0 (D5/D6).
+const uint8_t MOTOR_LEFT_PORT  = 3;
+const uint8_t MOTOR_RIGHT_PORT = 4;
 const bool MOTOR_INVERT_LEFT   = false;  // dreht ein Rad falsch herum: auf true (oder Adern tauschen)
 const bool MOTOR_INVERT_RIGHT  = false;
 const uint8_t MOTOR_TRIM_LEFT  = 100;    // %. Zieht die Katze nach rechts, links verringern

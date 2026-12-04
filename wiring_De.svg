@@ -43,8 +43,8 @@
   <text x="490" y="236" text-anchor="middle" fill="#c1121f" font-weight="bold">PWR-Jumper ENTFERNEN</text>
   <text x="490" y="252" text-anchor="middle" fill="#555">(Motoren über EXT_PWR,</text>
   <text x="490" y="267" text-anchor="middle" fill="#555">Logik über USB)</text>
-  <text x="490" y="392" text-anchor="middle" fill="#555">belegt: D3 D4 D5 D6 D7 D8 D11 D12</text>
-  <text x="490" y="408" text-anchor="middle" fill="#555">frei: D2 D10 D13 A3 A4 A5</text>
+  <text x="490" y="392" text-anchor="middle" fill="#555">belegt: D4 D5 D6 D7 D8 D12</text>
+  <text x="490" y="408" text-anchor="middle" fill="#555">frei: D2 D3 D10 D11 D13 A3 A4 A5</text>
   <!-- linke Anschlüsse -->
   <circle cx="360" cy="280" r="4" fill="#d62828"/><text x="368" y="284">EXT_PWR +M</text>
   <circle cx="360" cy="305" r="4" fill="#222"/><text x="368" y="309">EXT_PWR GND</text>
@@ -60,8 +60,8 @@
   <!-- oben: Servo -->
   <circle cx="490" cy="160" r="4" fill="#e09f3e"/><text x="498" y="176">SER1 (D9)</text>
   <!-- unten: Motoren -->
-  <circle cx="420" cy="450" r="4" fill="#e9c46a"/><text x="420" y="440" text-anchor="middle">M1</text>
-  <circle cx="560" cy="450" r="4" fill="#e9c46a"/><text x="560" y="440" text-anchor="middle">M2</text>
+  <circle cx="420" cy="450" r="4" fill="#e9c46a"/><text x="420" y="440" text-anchor="middle">M3</text>
+  <circle cx="560" cy="450" r="4" fill="#e9c46a"/><text x="560" y="440" text-anchor="middle">M4</text>
 
   <!-- Strom Akku → Shield -->
   <line x1="240" y1="280" x2="360" y2="280" stroke="#d62828" stroke-width="3"/>
@@ -121,7 +121,7 @@
   <text x="560" y="552" text-anchor="middle" font-weight="bold" font-size="12">TT-Motor</text>
   <text x="560" y="567" text-anchor="middle" font-size="12">rechts</text>
   <text x="490" y="612" text-anchor="middle" fill="#555" font-size="12">optional: je 100 nF Keramik direkt an die Motorkontakte (Entstörung)</text>
-  <text x="490" y="628" text-anchor="middle" fill="#555" font-size="12">Dreht ein Rad falsch herum: die zwei Adern an M1 bzw. M2 tauschen</text>
+  <text x="490" y="628" text-anchor="middle" fill="#555" font-size="12">Dreht ein Rad falsch herum: die zwei Adern an M3 bzw. M4 tauschen</text>
 
   <!-- Legende -->
   <g transform="translate(40,450)">

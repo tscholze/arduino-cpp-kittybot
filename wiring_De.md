@@ -20,15 +20,15 @@ Alle GND sind gemeinsam. Über das USB-Kabel und EXT_PWR GND ist das bereits geg
 
 | Bauteil | Pin am Bauteil | Arduino / Shield | Hinweis |
 |---|---|---|---|
-| TT-Motor links | 2 Adern | **M1** | Dreht er falsch: Adern tauschen |
-| TT-Motor rechts | 2 Adern | **M2** | |
+| TT-Motor links | 2 Adern | **M3** | Dreht er falsch: Adern tauschen |
+| TT-Motor rechts | 2 Adern | **M4** | |
 | Auge links (NeoPixel-Ring) | DIN | **A0** über **330 Ω** | 470 µF Elko zwischen 5V/GND am Ring |
 | Auge links → Auge rechts | DOUT → DIN | – | 16 LEDs an einem Pin: Index 0–7 links, 8–15 rechts |
 | HC-SR04 | VCC / TRIG / ECHO / GND | **5V** / **A1** / **A2** / **GND** | Analogpins A0–A5 sind auf dem Shield als Lötpads/Stiftleiste herausgeführt |
 | SG90 Schwanz (optional) | Signal / + / – | Servo-Stecker **SER1 (D9)** | Bei manchen Klonen ist die Beschriftung vertauscht (D9/D10). Beide sind frei |
 
-**Vom L293D-Shield belegt:** D3, D5, D6, D11 (PWM der Motoren), D4, D7, D8, D12 (Schieberegister).
-**Frei für Erweiterungen:** D2, D10 (wenn nur ein Servo), D13, A3, A4/SDA, A5/SCL (z. B. I²C-Display oder Linienfolger).
+**Vom L293D-Shield belegt:** D5, D6 (PWM für M3/M4), D4, D7, D8, D12 (Schieberegister). M1/M2 bleiben frei, deshalb sind auch ihre PWM-Pins D3 und D11 frei.
+**Frei für Erweiterungen:** D2, D3, D10 (wenn nur ein Servo), D11, D13, A3, A4/SDA, A5/SCL (z. B. I²C-Display oder Linienfolger).
 
 ## Hinweise
 

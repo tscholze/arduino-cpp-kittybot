@@ -198,7 +198,7 @@ The deck stands on its pillars on the table. The lower chassis is not attached y
    - HC-SR04 TRIG → **A1**, ECHO → **A2**, VCC → **5V**, GND → **GND**
    - Ring 5V/GND gets a **connector half**; the mating half comes from the battery (step 6)
 2. **Servo** to the **SER1** header.
-3. **Prepare the connections to the lower chassis:** Connect a short wire (about 10 cm) with a connector half to each of **M1**, **M2** and **EXT_PWR**. Route them down through the slots in the deck.
+3. **Prepare the connections to the lower chassis:** Connect a short wire (about 10 cm) with a connector half to each of **M3**, **M4** and **EXT_PWR**. Route them down through the slots in the deck.
 4. Place the **body shell** on the deck from above. It has to fit behind the head.
 5. Screw it **from below** with **4× M3 × 8** through the deck into the body posts. There are only 30 mm of space under the deck, so use the **L-shaped key**.
 
@@ -211,8 +211,8 @@ The **upper assembly is done**.
 ![Upper assembly onto the lower chassis](images/12_joining.png)
 
 1. Hold the upper assembly over the lower chassis and plug the four connectors together:
-   - Left motor ↔ M1
-   - Right motor ↔ M2
+   - Left motor ↔ M3
+   - Right motor ↔ M4
    - Battery 5V/GND ↔ EXT_PWR
    - Battery 5V/GND ↔ eyes
 2. Set the upper assembly down. The pillars stand on the base plate; no wires may be pinched.

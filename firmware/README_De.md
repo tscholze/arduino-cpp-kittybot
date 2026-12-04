@@ -95,4 +95,4 @@ Ist nur der Servo-Dummy eingebaut, kannst du `TAIL_ENABLED = false` setzen. Nöt
 | `Tail.*` | weiches Schwingen. In Ruhe wird der Servo abgeschaltet, damit er nicht brummt |
 | `Console.*` | serielle Befehle und Tests |
 
-Kein Timer-Konflikt: Die Motoren M1/M2 nutzen Timer 2, der Servo Timer 1, `millis()` Timer 0. `tone()` darfst du deshalb nicht verwenden, weil es ebenfalls Timer 2 braucht. Die Augen senden nur, wenn sich etwas ändert. Das hält das Zucken des Servos klein, das NeoPixel sonst auslöst.
+Kein Timer-Konflikt: Die Motoren an M3/M4 nutzen die PWM-Ausgänge von Timer 0, auf dessen Takt auch `millis()` läuft (die Motor-Bibliothek lässt ihn unverändert). Der Servo nutzt Timer 1. Timer 2 bleibt frei, damit funktioniert auch `tone()`. Zurück auf M1/M2 stellst du `MOTOR_LEFT_PORT`/`MOTOR_RIGHT_PORT` in `config.h` um. Die Augen senden nur, wenn sich etwas ändert. Das hält das Zucken des Servos klein, das NeoPixel sonst auslöst.

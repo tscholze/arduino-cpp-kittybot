@@ -1,7 +1,7 @@
 #pragma once
 #include <Arduino.h>
 
-// Antrieb: zwei TT-Motoren am L293D-Shield (M1 links, M2 rechts).
+// Antrieb: zwei TT-Motoren am L293D-Shield (M3 links, M4 rechts).
 // Geschwindigkeiten -255 … 255, positiv = vorwärts.
 namespace Drive {
 void begin();

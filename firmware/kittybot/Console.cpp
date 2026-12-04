@@ -51,7 +51,7 @@ void testMotors() {
   step(F("  rechts rückwärts"), 0, -SPEED_CRUISE);
   step(F("  beide vorwärts"), SPEED_CRUISE, SPEED_CRUISE);
   Serial.println(F("Falsches Rad oder falsche Richtung? In config.h MOTOR_INVERT_LEFT/RIGHT"));
-  Serial.println(F("auf true setzen oder die Motoradern an M1/M2 tauschen."));
+  Serial.println(F("auf true setzen oder die Motoradern an M3/M4 tauschen."));
 }
 
 void lookStep(const __FlashStringHelper *text, float side, float up) {

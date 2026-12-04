@@ -198,7 +198,7 @@ Das Deck steht dabei auf seinen Säulen auf dem Tisch. Der Unterbau ist noch nic
    - HC-SR04 TRIG → **A1**, ECHO → **A2**, VCC → **5V**, GND → **GND**
    - Ring 5V/GND bekommt eine **Steckerhälfte**, das Gegenstück kommt vom Akku (Schritt 6)
 2. **Servo** an den Stecker **SER1**.
-3. **Übergänge zum Unterbau vorbereiten:** Schließ an **M1**, **M2** und **EXT_PWR** je ein kurzes Kabel (ca. 10 cm) mit Steckerhälfte an. Führ sie durch die Schlitze im Deck nach unten.
+3. **Übergänge zum Unterbau vorbereiten:** Schließ an **M3**, **M4** und **EXT_PWR** je ein kurzes Kabel (ca. 10 cm) mit Steckerhälfte an. Führ sie durch die Schlitze im Deck nach unten.
 4. Setz den **Rumpf** von oben auf das Deck. Er muss hinter den Kopf passen.
 5. Schraub ihn **von unten** mit **4× M3 × 8** durch das Deck in die Rumpfsäulen. Unter dem Deck sind nur 30 mm Platz, nimm deshalb den **L-Schlüssel**.
 
@@ -211,8 +211,8 @@ Das **Oberteil ist fertig**.
 ![Oberteil auf den Unterbau](images/12_joining.png)
 
 1. Halt das Oberteil über den Unterbau und steck die vier Steckverbinder zusammen:
-   - Motor links ↔ M1
-   - Motor rechts ↔ M2
+   - Motor links ↔ M3
+   - Motor rechts ↔ M4
    - Akku 5V/GND ↔ EXT_PWR
    - Akku 5V/GND ↔ Augen
 2. Setz das Oberteil ab. Die Säulen stehen auf der Bodenplatte, keine Kabel dürfen eingeklemmt sein.
