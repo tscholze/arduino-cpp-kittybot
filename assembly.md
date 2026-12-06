@@ -184,7 +184,7 @@ Now the pillars are underneath and you can stand the deck on them.
 ![Tail mount, servo and tail](images/10_tail.png)
 
 1. Place the **tail mount** on the top rear of the body shell. Screw it on from above with **2× M3 × 10**; the **nuts** go on the inside.
-2. Put the **servo dummy** or a real **SG90** into the pocket and fasten it with **2× M2**. The servo cable runs through the slot into the body shell.
+2. Put the **servo dummy** or a real **SG90** into the pocket and fasten it with **2× M2**. The servo cable comes out on the right-hand end (in driving direction). It goes down through the notch at the bottom of the pocket and then through the wide hole into the body shell.
 3. Push the **tail** on. With an SG90, the single-arm servo horn goes into the tail's slot, secured with **1× M2**.
 
 > With a real SG90, only fit the tail in step 13. There the firmware centres the servo (command `z`).

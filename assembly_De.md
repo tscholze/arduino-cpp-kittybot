@@ -184,7 +184,7 @@ Jetzt hast du die Säulen unten und kannst das Deck darauf abstellen.
 ![Schwanzhalter, Servo und Schwanz](images/10_tail.png)
 
 1. Setz den **Schwanzhalter** hinten oben auf den Rumpf. Schraub ihn mit **2× M3 × 10** von oben fest, die **Muttern** kommen von innen.
-2. Setz den **Servo-Dummy** oder einen echten **SG90** in die Tasche und befestige ihn mit **2× M2**. Das Servokabel läuft durch den Schlitz in den Rumpf.
+2. Setz den **Servo-Dummy** oder einen echten **SG90** in die Tasche und befestige ihn mit **2× M2**. Das Servokabel kommt am rechten Ende heraus (in Fahrtrichtung). Es läuft durch die Kerbe unten in der Tasche nach unten und dann durch das breite Loch in den Rumpf.
 3. Steck den **Schwanz** auf. Beim SG90 kommt das einarmige Servohorn in den Schlitz des Schwanzes, gesichert mit **1× M2**.
 
 > Bei einem echten SG90 steckst du den Schwanz erst in Schritt 13 auf. Dort stellt die Firmware den Servo auf Mitte (Befehl `z`).
