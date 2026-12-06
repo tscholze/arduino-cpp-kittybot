@@ -76,7 +76,9 @@ Set all 50 heat-set inserts **before** assembly. Place the insert on the Ø 4 ho
 
 ![Motors onto the motor mounts](images/02_motors.png)
 
-1. First solder the wires (about 20 cm) to the motor terminals. You won't reach them easily later. Optionally add a 100 nF capacitor across each motor's terminals (see [noise suppression](wiring.md#notes)). If you don't have one, leave it out.
+> **Cables in the pictures:** violet = motor wires, red/black = 5 V/GND from the battery, cyan = head bundle (rings + HC-SR04), pink = servo, dark grey = USB cable, white blocks = connector halves. The routes are drawn schematically; the pins on your shields may sit a little differently.
+
+1. First solder the wires (about 20 cm) to the motor terminals. You won't reach them easily later. The wires leave the motor at its rear end (violet in the picture). Optionally add a 100 nF capacitor across each motor's terminals (see [noise suppression](wiring.md#notes)). If you don't have one, leave it out.
 2. Press one **M3 nut** into each of the two hex pockets on the inside of the mount.
 3. Place each motor on the **outside** of its motor mount. The gearbox with the shaft is at the front, the motor points backwards. The inner shaft passes through the Ø 8 hole in the mount.
 4. The white retaining clip at the motor end sits in the cutout at the rear end of the mount. The motor must lie flat against the mount.
@@ -121,6 +123,7 @@ The skid is fully printed and slides on smooth floors. Smooth the dome with fine
 1. Place the **battery holder** on the rear of the base plate and screw it **from below** with **2× M3 × 8** into the two front ears. It has no ears at the back. There it is held later by the two rear pillars, which pass through its round cutouts.
 2. Put the 18650 cell into the battery shield, lay the shield on the four risers in the holder and screw it down with **4× M3 × 6**. **The long side with micro-USB and switch faces backwards.** The holder has no side walls, so micro-USB, switch and USB-A stay freely accessible.
 3. Solder or plug one pair of wires onto the battery shield's **5V/GND** pins for the motor supply (EXT_PWR). It gets a **connector half** at the end, see step 12. The eyes get their power from the UNO, not from here.
+4. **Lay the cables** (see picture): the battery pair (red/black) goes straight up on the left side (+Y) and ends below the rear left slot of the deck. The motor wires (violet) run from the rear motor ends up between motor and battery holder, then forward over the motors to the middle. Their connector halves end there, below the slot in front of the UNO. Leave all three loose; the deck comes on top later.
 
 > **Check before printing:** The riser positions are estimated (93 × 23 mm centre to centre, 3 mm in from each edge of a 99 × 29 mm board). Measure the holes on your shield. If they differ, change `sh_dy` and `sh_dx` in `kittybot.sc` and re-export the battery holder.
 
@@ -152,7 +155,7 @@ Now the pillars are underneath and you can stand the deck on them.
 2. Solder the wires to the NeoPixel rings. The left ring gets DIN, 5V and GND, plus DOUT → DIN to the right ring. The **470 µF capacitor** goes across 5V/GND of the left ring.
 3. Place a ring on each lens with the LEDs facing forward. The **ring clamp** goes on top, with the wire running through the notch. **2× M3 × 8** each into the eye bosses.
 4. **HC-SR04:** Place the sensor on the four pads with the transducers facing forward; the transducers poke through the holes. The **HC clamp** goes on top, with the pin header sticking out through the window. **2× M3 × 8**.
-5. Route all wires (rings: 5V, GND, DIN; HC-SR04: VCC, TRIG, ECHO, GND) to the cable hole at the bottom of the head. Leave them about 25 cm long.
+5. Route all wires (rings: 5V, GND, DIN; HC-SR04: VCC, TRIG, ECHO, GND) to the cable hole at the bottom of the head. Leave them about 25 cm long. In the picture the bundle is cyan: ring wires along the inside down to the hole, HC-SR04 wires straight back, and the short DOUT → DIN jumper between the rings at the top.
 
 ### Outside: nose and whiskers
 
@@ -167,7 +170,7 @@ Now the pillars are underneath and you can stand the deck on them.
 
 ![Head onto the neck](images/09_head_mount.png)
 
-1. Thread the head wires down through the channel in the neck and the slot in the deck.
+1. Thread the head wires down through the channel in the neck and the slot in the deck (cyan). Under the deck the bundle later runs back to the slot just in front of the UNO and comes up there to the pin headers (step 11).
 2. Place the head on the neck and screw it **from the inside** with **4× M3 × 8** through the head's floor into the upper neck inserts. The head is still open at the back, so you can reach in easily.
 3. Fit the **back cover** into the head from behind and screw it into the corner posts with **4× M3 × 8**.
 4. Push the **ears** from above through the slots in the head into the pockets of the back cover. If they wobble, a drop of glue helps.
@@ -192,6 +195,15 @@ Now the pillars are underneath and you can stand the deck on them.
 
 ![Body shell onto the deck](images/11_body_shell.png)
 
+![Cable routes on the deck (body shell and head hidden)](images/11_wiring.png)
+
+**Cable routes on the deck:**
+
+- **Head bundle (cyan):** from the neck down through the slot under the neck, under the deck backwards, and up again through the slot in front of the UNO to A0–A2 and 5V/GND on the UNO's front edge.
+- **M3/M4 (violet):** from the terminal on the left edge of the shield down beside the UNO, along the deck to the slot in front of the UNO, and through it downwards. The connector halves hang below the deck.
+- **EXT_PWR (red/black):** from the terminal at the front right corner, along the front of the UNO to the rear left slot (above the battery), and through it downwards.
+- **Servo (pink):** from the hole in the top of the body shell straight down to SER1.
+
 The deck stands on its pillars on the table. The lower chassis is not attached yet.
 
 1. **Head wires** to the UNO or the shield, see the [wiring diagram](wiring.md):
@@ -215,9 +227,10 @@ The **upper assembly is done**.
    - Left motor ↔ M3
    - Right motor ↔ M4
    - Battery 5V/GND ↔ EXT_PWR
-2. Set the upper assembly down. The pillars stand on the base plate; no wires may be pinched.
+   The pairs line up vertically: the two motor connectors below the slot in front of the UNO, the battery connector below the rear left slot.
+2. Set the upper assembly down. The pillars stand on the base plate; no wires may be pinched. Push the plugged connectors into the space above the motors.
 3. Lay the robot on its side and screw the 4 pillars on **from below** with **4× M3 × 8** through the base plate.
-4. Plug the **USB cable** from the battery shield's USB-A socket into the UNO's USB-B socket. You can reach it through the window on the right of the body shell. If the USB-A socket is on the left side, run the cable around the back of the robot. About 30 cm is enough for that.
+4. Plug the **USB cable** from the battery shield's USB-A socket into the UNO's USB-B socket. You can reach it through the window on the right of the body shell. If the USB-A socket is on the left side, run the cable around the back of the robot. About 30 cm is enough for that. The step 13 picture shows the cable (dark grey) on the right side.
 
 > **To open it later:** Undo the 4 screws under the base plate, lift off the upper assembly, disconnect the plugs. You don't need to remove the body shell.
 

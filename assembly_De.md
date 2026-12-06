@@ -76,7 +76,9 @@ Setz alle 50 Einschmelzmuttern **vor** dem Zusammenbau. Mutter auf das Ø-4-Loch
 
 ![Motoren an die Motorhalter](images/02_motors.png)
 
-1. Löte zuerst die Kabel (ca. 20 cm) an die Motorkontakte. Später kommst du nicht mehr gut dran. Optional kommt dabei je ein 100-nF-Kondensator mit an die Kontakte (siehe [Entstörung](wiring_De.md#hinweise)). Hast du keinen, lass ihn weg.
+> **Kabel in den Bildern:** violett = Motorkabel, rot/schwarz = 5 V/GND vom Akku, cyan = Kopfkabel (Ringe + HC-SR04), pink = Servo, dunkelgrau = USB-Kabel, weiße Klötzchen = Steckerhälften. Die Wege sind schematisch gezeichnet; die Stifte auf deinen Shields können etwas anders sitzen.
+
+1. Löte zuerst die Kabel (ca. 20 cm) an die Motorkontakte. Später kommst du nicht mehr gut dran. Die Kabel gehen am hinteren Motorende ab (im Bild violett). Optional kommt dabei je ein 100-nF-Kondensator mit an die Kontakte (siehe [Entstörung](wiring_De.md#hinweise)). Hast du keinen, lass ihn weg.
 2. Drück je eine **M3-Mutter** in die beiden Sechskanttaschen auf der Innenseite des Halters.
 3. Leg jeden Motor **außen** an seinen Motorhalter. Der Getriebekasten mit der Welle sitzt vorne, der Motor zeigt nach hinten. Die innere Welle steckt durch das Ø-8-Loch im Halter.
 4. Die weiße Halteklammer am Motorende liegt in der Aussparung am hinteren Ende des Halters. Der Motor muss flach am Halter anliegen.
@@ -121,6 +123,7 @@ Die Gleitkufe ist komplett gedruckt und rutscht auf glatten Böden. Schleif die 
 1. Setz den **Akkuhalter** hinten auf die Bodenplatte und schraub ihn **von unten** mit **2× M3 × 8** in die beiden vorderen Ohren. Hinten hat er keine Ohren. Dort halten ihn später die zwei hinteren Säulen, die durch seine runden Aussparungen gehen.
 2. Leg die 18650-Zelle in das Akku-Shield, setz das Shield auf die vier Sockel im Halter und schraub es mit **4× M3 × 6** fest. **Die lange Seite mit Micro-USB und Schalter zeigt nach hinten.** Der Halter hat keine Seitenwände, Micro-USB, Schalter und USB-A bleiben also frei zugänglich.
 3. Löte oder steck ein Kabelpaar an die **5V/GND**-Stifte des Akku-Shields für die Motorversorgung (EXT_PWR). Es bekommt am Ende eine **Steckerhälfte**, siehe Schritt 12. Die Augen bekommen ihren Strom vom UNO, nicht von hier.
+4. **Kabel legen** (siehe Bild): Das Akku-Kabelpaar (rot/schwarz) geht auf der linken Seite (+Y) gerade nach oben und endet unter dem hinteren linken Schlitz im Deck. Die Motorkabel (violett) laufen von den hinteren Motorenden zwischen Motor und Akkuhalter nach oben und dann über die Motoren nach vorne zur Mitte. Dort enden ihre Steckerhälften, unter dem Schlitz vor dem UNO. Lass alle drei lose liegen, das Deck kommt später darüber.
 
 > **Vor dem Druck prüfen:** Die Lage der Sockel ist geschätzt (93 × 23 mm Mitte zu Mitte, 3 mm vom Rand einer 99 × 29 mm großen Platine). Miss die Löcher an deinem Shield nach. Weichen sie ab, ändere `sh_dy` und `sh_dx` in `kittybot.sc` und exportiere den Akkuhalter neu.
 
@@ -152,7 +155,7 @@ Jetzt hast du die Säulen unten und kannst das Deck darauf abstellen.
 2. Löte die Kabel an die NeoPixel-Ringe. Der linke Ring bekommt DIN, 5V und GND, dazu DOUT → DIN zum rechten Ring. Den **470-µF-Elko** setzt du an 5V/GND des linken Rings.
 3. Leg je einen Ring mit den LEDs nach vorne auf die Linse. Darüber kommt die **Ringklemme**, das Kabel läuft durch die Kerbe. Je **2× M3 × 8** in die Augen-Bosse.
 4. **HC-SR04:** Leg den Sensor mit den Kapseln nach vorne auf die vier Pads, die Kapseln stecken durch die Löcher. Die **HC-Klemme** darüber, die Stiftleiste schaut durch das Fenster. **2× M3 × 8**.
-5. Führ alle Kabel (Ringe: 5V, GND, DIN; HC-SR04: VCC, TRIG, ECHO, GND) zum Kabelloch unten im Kopf. Lass sie ca. 25 cm lang.
+5. Führ alle Kabel (Ringe: 5V, GND, DIN; HC-SR04: VCC, TRIG, ECHO, GND) zum Kabelloch unten im Kopf. Lass sie ca. 25 cm lang. Im Bild ist das Bündel cyan: Ringkabel innen an der Wand entlang nach unten zum Loch, HC-SR04-Kabel gerade nach hinten, oben die kurze Brücke DOUT → DIN zwischen den Ringen.
 
 ### Außen: Nase und Schnurrhaare
 
@@ -167,7 +170,7 @@ Jetzt hast du die Säulen unten und kannst das Deck darauf abstellen.
 
 ![Kopf auf den Hals](images/09_head_mount.png)
 
-1. Fädel die Kopfkabel durch den Kanal im Hals und den Schlitz im Deck nach unten.
+1. Fädel die Kopfkabel durch den Kanal im Hals und den Schlitz im Deck nach unten (cyan). Unter dem Deck läuft das Bündel später nach hinten zum Schlitz direkt vor dem UNO und kommt dort wieder hoch zu den Stiftleisten (Schritt 11).
 2. Setz den Kopf auf den Hals und schraub ihn **von innen** mit **4× M3 × 8** durch den Kopfboden in die oberen Hals-Muttern. Der Kopf ist hinten noch offen, also kommst du gut dran.
 3. Setz den **Rückdeckel** von hinten in den Kopf und schraub ihn mit **4× M3 × 8** in die Ecksäulen.
 4. Steck die **Ohren** von oben durch die Schlitze im Kopf in die Taschen des Rückdeckels. Wackeln sie, hilft ein Tropfen Kleber.
@@ -192,6 +195,15 @@ Jetzt hast du die Säulen unten und kannst das Deck darauf abstellen.
 
 ![Rumpf auf das Deck](images/11_body_shell.png)
 
+![Kabelwege auf dem Deck (Rumpf und Kopf ausgeblendet)](images/11_wiring.png)
+
+**Kabelwege auf dem Deck:**
+
+- **Kopfkabel (cyan):** vom Hals durch den Schlitz unter dem Hals nach unten, unter dem Deck nach hinten und durch den Schlitz vor dem UNO wieder hoch zu A0–A2 und 5V/GND an der Vorderkante des UNO.
+- **M3/M4 (violett):** von der Klemme am linken Rand des Shields neben dem UNO nach unten, über das Deck zum Schlitz vor dem UNO und durch ihn nach unten. Die Steckerhälften hängen unter dem Deck.
+- **EXT_PWR (rot/schwarz):** von der Klemme an der vorderen rechten Ecke vorne am UNO entlang zum hinteren linken Schlitz (über dem Akku) und durch ihn nach unten.
+- **Servo (pink):** vom Loch oben im Rumpf gerade nach unten zu SER1.
+
 Das Deck steht dabei auf seinen Säulen auf dem Tisch. Der Unterbau ist noch nicht dran.
 
 1. **Kopfkabel** an den UNO bzw. das Shield, siehe [Verdrahtungsplan](wiring_De.md):
@@ -215,9 +227,10 @@ Das **Oberteil ist fertig**.
    - Motor links ↔ M3
    - Motor rechts ↔ M4
    - Akku 5V/GND ↔ EXT_PWR
-2. Setz das Oberteil ab. Die Säulen stehen auf der Bodenplatte, keine Kabel dürfen eingeklemmt sein.
+   Die Paare liegen senkrecht übereinander: die beiden Motorstecker unter dem Schlitz vor dem UNO, der Akkustecker unter dem hinteren linken Schlitz.
+2. Setz das Oberteil ab. Die Säulen stehen auf der Bodenplatte, keine Kabel dürfen eingeklemmt sein. Schieb die gesteckten Verbinder in den Raum über den Motoren.
 3. Leg den Roboter auf die Seite und schraub die 4 Säulen **von unten** mit **4× M3 × 8** durch die Bodenplatte fest.
-4. Steck das **USB-Kabel** von der USB-A-Buchse des Akku-Shields in die USB-B-Buchse des UNO. Sie ist durch das Fenster rechts im Rumpf erreichbar. Sitzt die USB-A-Buchse an der linken Seite, führst du das Kabel hinten um den Roboter herum. Dafür reichen ca. 30 cm.
+4. Steck das **USB-Kabel** von der USB-A-Buchse des Akku-Shields in die USB-B-Buchse des UNO. Sie ist durch das Fenster rechts im Rumpf erreichbar. Sitzt die USB-A-Buchse an der linken Seite, führst du das Kabel hinten um den Roboter herum. Dafür reichen ca. 30 cm. Das Bild in Schritt 13 zeigt das Kabel (dunkelgrau) an der rechten Seite.
 
 > **Zum Öffnen später:** Die 4 Schrauben unter der Bodenplatte lösen, Oberteil anheben, Steckverbinder trennen. Den Rumpf musst du dafür nicht abnehmen.
 
