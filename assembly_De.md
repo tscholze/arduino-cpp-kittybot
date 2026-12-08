@@ -30,7 +30,7 @@ Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter
 | M3 × 6 Linsenkopf (UNO + Kunststoffscheibe, Akku-Shield) | 8    |
 | M3 × 25 Linsenkopf + Mutter M3 (Motoren)              | je 4    |
 | M3 × 10 + Mutter M3 (Schwanzhalter)                   | je 2    |
-| M2-Schrauben (Servo, Schwanz)                         | 3       |
+| M2-Schrauben: 2× für den Servo, 1× M2 × 10 für den Schwanz | 3  |
 | 2-polige Steckverbinder, z. B. JST-XH oder Dupont     | 3 Paare |
 | 330 Ω, 470 µF / 10 V, USB-A→B-Kabel, ca. 30 cm (optional: 2× 100 nF) | je 1    |
 
@@ -40,7 +40,7 @@ Diese Anleitung führt dich in 13 Schritten vom Drucken bis zum fertigen Roboter
 
 Druck **zuerst den Passtest** (`fit_test.stl`, ca. 20 min) und prüf damit deine echten Bauteile. Details stehen in der [README](README_De.md#1-passtest-zuerst-ca-20-min).
 
-Danach `kittybot_plates.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 8 Platten verteilt, eine Farbe pro Platte. In Bambu Studio heißen sie englisch (Gray 1, Orange 1, White, Pink …). Einstellungen: PLA, 0,2 mm, 3 Wände, 15 % Gyroid, keine Stützen. Insgesamt ca. 9,3 h und 304 g.
+Danach `kittybot_plates.3mf` in Bambu Studio öffnen. Die Teile sind schon auf 8 Platten verteilt, eine Farbe pro Platte. In Bambu Studio heißen sie englisch (Gray 1, Orange 1, White, Pink …). Einstellungen: PLA, 0,2 mm, 3 Wände, 15 % Gyroid, keine Stützen. Insgesamt ca. 9,4 h und 306 g.
 
 |                             Grau 1                              |                              Grau 2                              |                Grau 3                 |                Orange 1                |
 | :-------------------------------------------------------------: | :--------------------------------------------------------------: | :-----------------------------------: | :------------------------------------: |
@@ -185,7 +185,13 @@ Jetzt hast du die Säulen unten und kannst das Deck darauf abstellen.
 
 1. Setz den **Schwanzhalter** hinten oben auf den Rumpf. Schraub ihn mit **2× M3 × 10** von oben fest, die **Muttern** kommen von innen.
 2. Setz den **Servo-Dummy** oder einen echten **SG90** in die Tasche und befestige ihn mit **2× M2**. Das Servokabel kommt am rechten Ende heraus (in Fahrtrichtung). Es läuft durch die Kerbe unten in der Tasche nach unten und dann durch das breite Loch in den Rumpf.
-3. Steck den **Schwanz** auf. Beim SG90 kommt das einarmige Servohorn in den Schlitz des Schwanzes, gesichert mit **1× M2**.
+3. Setz den **Schwanz** auf:
+   - Nimm das **einarmige Servohorn** aus dem Zubehörtütchen des SG90. Steck den Schwanz nicht direkt auf die weiße Servowelle, er passt nur auf das Horn.
+   - Steck das Horn auf die Servowelle. Die kleine Hornschraube brauchst du nicht.
+   - Setz den Schwanz so darauf, dass das Horn in der Tasche an seiner Unterseite liegt: die runde Nabe in der runden Vertiefung, der Arm im Kanal.
+   - Schraub ihn von oben mit **1× M2 × 10** fest. Die Schraube geht durch das Loch im Schwanz und durch das Horn in die Servowelle.
+
+   ![Unterseite des Schwanzes mit der Horn-Tasche](images/10_tail_horn.png)
 
 > Bei einem echten SG90 steckst du den Schwanz erst in Schritt 13 auf. Dort stellt die Firmware den Servo auf Mitte (Befehl `z`).
 

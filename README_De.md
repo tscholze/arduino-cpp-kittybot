@@ -48,13 +48,13 @@ PLA, 0,2 mm Schicht, **3 Wände** (wichtig für die Einschmelzmuttern), 15–20 
 | Grau 1 | 1 Grau | Bodenplatte, Akkuhalter, Motorhalter links, Schwanzhalter, 4 Säulen | 2,3 h / 59 g |
 | Grau 2 | 1 Grau | Elektronikdeck, Motorhalter rechts, Hals, 2 Ringklemmen, HC-SR04-Klemme, Servo-Dummy | 2,0 h / 50 g |
 | Grau 3 | 1 Grau | Gleitkufe | 0,2 h / 3 g |
-| Orange 1 | 2 Orange | Rumpf, 2 Ohren, Schwanz | 2,1 h / 90 g |
+| Orange 1 | 2 Orange | Rumpf, 2 Ohren, Schwanz | 2,2 h / 92 g |
 | Orange 2 | 2 Orange | Kopf | 1,7 h / 70 g |
 | Orange 3 | 2 Orange | Kopf-Rückdeckel | 0,6 h / 22 g |
 | Weiß | 3 Weiß | 2 Augenlinsen, 2 Schnurrhaare, Pfoten | 0,4 h / 10 g |
 | Rosa | 4 Rosa | Nase | < 0,1 h / 0,4 g |
 
-In Bambu Studio heißen die Platten englisch: Gray 1–3, Orange 1–3, White und Pink. Zeiten und Gewichte stammen aus Bambu Studio 2.9.1 (PLA Basic). Zusammen sind es etwa 9,3 h und 304 g. Druck eine Platte mit „Platte drucken“ und leg vorher die passende Farbe ein. Die Filamentfarben im Projekt sind nur Platzhalter, du kannst sie auf deine Rollen umstellen.
+In Bambu Studio heißen die Platten englisch: Gray 1–3, Orange 1–3, White und Pink. Zeiten und Gewichte stammen aus Bambu Studio 2.9.1 (PLA Basic). Zusammen sind es etwa 9,4 h und 306 g. Druck eine Platte mit „Platte drucken“ und leg vorher die passende Farbe ein. Die Filamentfarben im Projekt sind nur Platzhalter, du kannst sie auf deine Rollen umstellen.
 
 | Datei | Anzahl | Farbe | Liegt beim Druck auf … | Inserts |
 |---|---|---|---|---|
@@ -90,7 +90,7 @@ In Bambu Studio heißen die Platten englisch: Gray 1–3, Orange 1–3, White un
 | M3 × 25 Linsenkopf (durch Motor und Halter) + Mutter M3 | je 4 |
 | M3 × 10 + Mutter M3 (Schwanzhalter) | je 2 |
 | optional: Stahlkugel Ø 12,7 mm (½″) für die Kugelrolle | 1 |
-| 2× M2-Blechschraube (Servo/Dummy), 1× M2 (Schwanz ↔ Horn) | 3 |
+| 2× M2-Blechschraube (Servo/Dummy), 1× M2 × 10 (Schwanz ↔ Horn ↔ Servowelle) | 3 |
 | Widerstand 330 Ω, Elko 470 µF / 10 V | je 1 |
 | optional: 2× 100 nF Keramik (Motor-Entstörung, siehe Verdrahtung) | 2 |
 | USB-A→B-Kabel, ca. 30 cm | 1 |
@@ -121,7 +121,7 @@ Die Innenwellen der Motoren sind frei für Encoder. Das L293D-Shield hat noch M3
 
 ## Maße & Schwerpunkt
 
-Montiert misst der Roboter ca. 187 × 118 × 180 mm (L × B × H, mit Schwanz). Bodenfreiheit: ca. 11 mm unter der Platte, 3 mm neben der Kuppel der Gleitkufe. Weil die Räder (Ø 59,8) kleiner sind als die ursprünglich geplanten Ø 65, die Motorhalter aber gleich geblieben sind, neigt sich der Roboter um etwa 1,5° nach vorne. Beim Fahren stört das nicht.
+Montiert misst der Roboter ca. 188 × 118 × 183 mm (L × B × H, mit Schwanz). Bodenfreiheit: ca. 11 mm unter der Platte, 3 mm neben der Kuppel der Gleitkufe. Weil die Räder (Ø 59,8) kleiner sind als die ursprünglich geplanten Ø 65, die Motorhalter aber gleich geblieben sind, neigt sich der Roboter um etwa 1,5° nach vorne. Beim Fahren stört das nicht.
 
 Der Schwerpunkt liegt geschätzt bei x ≈ −27 mm, also zwischen Radachse (x = +10) und Gleitkufe (x = −90). Die Katze kippt deshalb nicht nach vorne.
 

@@ -48,13 +48,13 @@ PLA, 0.2 mm layers, **3 walls** (important for the heat-set inserts), 15–20 % 
 | Gray 1 | 1 Gray | Base plate, battery holder, left motor mount, tail mount, 4 pillars | 2.3 h / 59 g |
 | Gray 2 | 1 Gray | Electronics deck, right motor mount, neck, 2 ring clamps, HC-SR04 clamp, servo dummy | 2.0 h / 50 g |
 | Gray 3 | 1 Gray | Skid | 0.2 h / 3 g |
-| Orange 1 | 2 Orange | Body shell, 2 ears, tail | 2.1 h / 90 g |
+| Orange 1 | 2 Orange | Body shell, 2 ears, tail | 2.2 h / 92 g |
 | Orange 2 | 2 Orange | Head | 1.7 h / 70 g |
 | Orange 3 | 2 Orange | Head back cover | 0.6 h / 22 g |
 | White | 3 White | 2 eye lenses, 2 whiskers, paws | 0.4 h / 10 g |
 | Pink | 4 Pink | Nose | < 0.1 h / 0.4 g |
 
-Times and weights come from Bambu Studio 2.9.1 (PLA Basic). In total it is about 9.3 h and 304 g. Print a plate with "Print plate" after loading the matching colour. The filament colours in the project are only placeholders; you can switch them to your own spools.
+Times and weights come from Bambu Studio 2.9.1 (PLA Basic). In total it is about 9.4 h and 306 g. Print a plate with "Print plate" after loading the matching colour. The filament colours in the project are only placeholders; you can switch them to your own spools.
 
 | File | Qty | Colour | Lies on the bed on … | Inserts |
 |---|---|---|---|---|
@@ -90,7 +90,7 @@ Times and weights come from Bambu Studio 2.9.1 (PLA Basic). In total it is about
 | M3 × 25 button head (through motor and mount) + M3 nut | 4 each |
 | M3 × 10 + M3 nut (tail mount) | 2 each |
 | optional: steel ball Ø 12.7 mm (½″) for the ball caster | 1 |
-| 2× M2 self-tapping screw (servo/dummy), 1× M2 (tail ↔ horn) | 3 |
+| 2× M2 self-tapping screw (servo/dummy), 1× M2 × 10 (tail ↔ horn ↔ servo shaft) | 3 |
 | 330 Ω resistor, 470 µF / 10 V electrolytic capacitor | 1 each |
 | optional: 2× 100 nF ceramic (motor noise suppression, see wiring) | 2 |
 | USB-A → B cable, about 30 cm | 1 |
@@ -121,7 +121,7 @@ The motors' inner shafts are free for encoders. The L293D shield still has M3/M4
 
 ## Dimensions & centre of gravity
 
-Assembled, the robot measures about 187 × 118 × 180 mm (L × W × H, including the tail). Ground clearance: about 11 mm under the plate, 3 mm next to the skid's dome. The wheels (Ø 59.8) are smaller than the originally planned Ø 65 while the motor mounts stayed the same, so the robot leans forward by about 1.5°. This does not affect driving.
+Assembled, the robot measures about 188 × 118 × 183 mm (L × W × H, including the tail). Ground clearance: about 11 mm under the plate, 3 mm next to the skid's dome. The wheels (Ø 59.8) are smaller than the originally planned Ø 65 while the motor mounts stayed the same, so the robot leans forward by about 1.5°. This does not affect driving.
 
 The estimated centre of gravity is at x ≈ −27 mm, between the wheel axle (x = +10) and the skid (x = −90). So the cat does not tip forward.
 

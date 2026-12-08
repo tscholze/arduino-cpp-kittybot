@@ -30,7 +30,7 @@ This guide takes you through 13 steps from printing to the finished robot. First
 | M3 × 6 button head (UNO + plastic washer, battery shield) | 8   |
 | M3 × 25 button head + M3 nut (motors)                 | 4 each  |
 | M3 × 10 + M3 nut (tail mount)                         | 2 each  |
-| M2 screws (servo, tail)                               | 3       |
+| M2 screws: 2× for the servo, 1× M2 × 10 for the tail  | 3       |
 | 2-pin connectors, e.g. JST-XH or Dupont               | 3 pairs |
 | 330 Ω, 470 µF / 10 V, USB-A → B cable about 30 cm (optional: 2× 100 nF) | 1 each  |
 
@@ -40,7 +40,7 @@ This guide takes you through 13 steps from printing to the finished robot. First
 
 Print the **fit test first** (`fit_test.stl`, about 20 min) and use it to check your actual components. Details are in the [README](README.md#1-fit-test-first-about-20-min).
 
-Then open `kittybot_plates.3mf` in Bambu Studio. The parts are already spread over 8 plates, one colour per plate. Settings: PLA, 0.2 mm, 3 walls, 15 % gyroid, no supports. About 9.3 h and 304 g in total.
+Then open `kittybot_plates.3mf` in Bambu Studio. The parts are already spread over 8 plates, one colour per plate. Settings: PLA, 0.2 mm, 3 walls, 15 % gyroid, no supports. About 9.4 h and 306 g in total.
 
 |                             Gray 1                              |                              Gray 2                               |                 Gray 3                 |                Orange 1                |
 | :-------------------------------------------------------------: | :---------------------------------------------------------------: | :------------------------------------: | :------------------------------------: |
@@ -185,7 +185,13 @@ Now the pillars are underneath and you can stand the deck on them.
 
 1. Place the **tail mount** on the top rear of the body shell. Screw it on from above with **2× M3 × 10**; the **nuts** go on the inside.
 2. Put the **servo dummy** or a real **SG90** into the pocket and fasten it with **2× M2**. The servo cable comes out on the right-hand end (in driving direction). It goes down through the notch at the bottom of the pocket and then through the wide hole into the body shell.
-3. Push the **tail** on. With an SG90, the single-arm servo horn goes into the tail's slot, secured with **1× M2**.
+3. Fit the **tail**:
+   - Take the **single-arm horn** from the SG90's accessory bag. Do not push the tail straight onto the white servo shaft; it only fits onto the horn.
+   - Push the horn onto the servo shaft. Leave out the small horn screw for now.
+   - Set the tail on top so that the horn sits in the pocket on the tail's underside: the round hub in the round recess, the arm in the channel.
+   - Screw it down from above with **1× M2 × 10**. The screw goes through the hole in the tail and the horn into the servo shaft.
+
+   ![Underside of the tail with the horn pocket](images/10_tail_horn.png)
 
 > With a real SG90, only fit the tail in step 13. There the firmware centres the servo (command `z`).
 
