@@ -16,5 +16,5 @@
   <text x="240" y="128" font-family="Helvetica, Arial, sans-serif" font-size="68" font-weight="900" fill="#f2a33a" letter-spacing="3">PROTOTYP</text>
   <text x="242" y="176" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">In Arbeit – nie für die Produktion gedacht. Zum Basteln.</text>
   <text x="242" y="214" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#c9cfdb">Teile, Code und Doku werden sich künftig stark ändern.</text>
-  <text x="1168" y="252" font-family="Menlo, Consolas, monospace" font-size="16" fill="#7d8799" text-anchor="end">kittybot / 0_prototype</text>
+  <text x="1168" y="252" font-family="Menlo, Consolas, monospace" font-size="16" fill="#7d8799" text-anchor="end">kittybot v0.1 / 0_prototype</text>
 </svg>

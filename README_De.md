@@ -2,6 +2,8 @@
 
 🇬🇧 [English version](README.md)
 
+**Version 0.1** · Prototyp 0 · [Änderungen](CHANGELOG_De.md)
+
 ![Prototyp – in Arbeit, nie für die Produktion gedacht, wird sich stark ändern](.github/prototype_banner_De.svg)
 
 > [!CAUTION]
@@ -82,7 +84,7 @@ Alles für den aktuellen Prototyp liegt in **[`0_prototype/`](0_prototype/)**:
 
 ## 🔮 Wie es weitergeht
 
-Das hier ist **Prototyp 0**. Künftige Versionen kommen daneben in neue Ordner und können ganz anders aussehen. Rechne mit neu konstruierten Teilen, anderer Elektronik, neuen Funktionen und Änderungen, die alles Bisherige brechen. Nichts hier ist endgültig, und nichts bleibt garantiert kompatibel.
+Das hier ist **Prototyp 0, Version 0.1**. Künftige Versionen kommen daneben in neue Ordner und können ganz anders aussehen. Rechne mit neu konstruierten Teilen, anderer Elektronik, neuen Funktionen und Änderungen, die alles Bisherige brechen. Nichts hier ist endgültig, und nichts bleibt garantiert kompatibel.
 
 ## 📄 Lizenz
 

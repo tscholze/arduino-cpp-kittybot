@@ -1,4 +1,4 @@
-# KittyBot – Build Guide 🐱
+# KittyBot v0.1 – Build Guide 🐱
 
 🇩🇪 [Deutsche Version](assembly_De.md)
 

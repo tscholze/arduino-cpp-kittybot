@@ -4,6 +4,9 @@
 
 #include <Arduino.h>
 
+// Version von Prototyp 0 (Hardware, Doku und Firmware gemeinsam)
+#define KITTYBOT_VERSION "0.1"
+
 struct Rgb {
   uint8_t r, g, b;
 };

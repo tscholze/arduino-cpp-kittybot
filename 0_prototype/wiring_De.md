@@ -1,4 +1,4 @@
-# KittyBot – Verdrahtungsplan
+# KittyBot v0.1 – Verdrahtungsplan
 
 🇬🇧 [English version](wiring.md)
 

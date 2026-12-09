@@ -1,4 +1,4 @@
-# KittyBot – Firmware
+# KittyBot – Firmware v0.1
 
 🇬🇧 [English version](README.md)
 
@@ -26,6 +26,8 @@ arduino-cli compile --fqbn arduino:avr:uno kittybot
 ```bash
 arduino-cli upload --fqbn arduino:avr:uno -p /dev/cu.usbserial-XXXX kittybot
 ```
+
+Die Version (`KITTYBOT_VERSION`, derzeit 0.1) steht in `config.h` und wird beim Start ausgegeben.
 
 Speicherbedarf: 19,4 KB Flash (60 %), 629 Byte RAM (30 %).
 

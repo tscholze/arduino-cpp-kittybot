@@ -18,7 +18,7 @@ void idle(uint32_t ms) {
 }
 
 void printHelp() {
-  Serial.println(F("\nKittyBot – Befehle (Enter nach jedem Befehl ist ok):"));
+  Serial.println(F("\nKittyBot v" KITTYBOT_VERSION " – Befehle (Enter nach jedem Befehl ist ok):"));
   Serial.println(F("  1        herumstreunen"));
   Serial.println(F("  0        sitzen"));
   Serial.println(F("  n        schlafen"));
@@ -134,7 +134,8 @@ void handle(char c) {
 
 void Console::begin() {
   Serial.begin(115200);
-  Serial.println(F("\nKittyBot bereit. Hand 1 s vor die Schnauze halten oder „1“ senden."));
+  Serial.print(F("\nKittyBot v" KITTYBOT_VERSION " (Prototyp)"));
+  Serial.println(F(" bereit. Hand 1 s vor die Schnauze halten oder „1“ senden."));
   printHelp();
 }
 

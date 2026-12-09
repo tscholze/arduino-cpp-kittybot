@@ -1,4 +1,4 @@
-# KittyBot – Wiring
+# KittyBot v0.1 – Wiring
 
 🇩🇪 [Deutsche Version](wiring_De.md)
 

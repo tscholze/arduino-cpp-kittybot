@@ -1,4 +1,4 @@
-# KittyBot 🐱 – Prototype 0: build details
+# KittyBot 🐱 – Prototype 0 (v0.1): build details
 
 🇩🇪 [Deutsche Version](README_De.md)
 

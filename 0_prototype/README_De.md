@@ -1,4 +1,4 @@
-# KittyBot 🐱 – Prototyp 0: Bauanleitung im Detail
+# KittyBot 🐱 – Prototyp 0 (v0.1): Bauanleitung im Detail
 
 🇬🇧 [English version](README.md)
 

@@ -1,4 +1,4 @@
-# KittyBot – Firmware
+# KittyBot – Firmware v0.1
 
 🇩🇪 [Deutsche Version](README_De.md)
 
@@ -26,6 +26,8 @@ arduino-cli compile --fqbn arduino:avr:uno kittybot
 ```bash
 arduino-cli upload --fqbn arduino:avr:uno -p /dev/cu.usbserial-XXXX kittybot
 ```
+
+The version (`KITTYBOT_VERSION`, currently 0.1) is in `config.h` and is printed when the board starts.
 
 Memory use: 19.4 KB flash (60 %), 629 bytes RAM (30 %).
 

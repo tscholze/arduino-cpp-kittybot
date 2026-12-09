@@ -1,4 +1,4 @@
-# KittyBot – Aufbauanleitung 🐱
+# KittyBot v0.1 – Aufbauanleitung 🐱
 
 🇬🇧 [English version](assembly.md)
 

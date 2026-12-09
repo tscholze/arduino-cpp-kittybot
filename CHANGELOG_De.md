@@ -1,0 +1,15 @@
+# Änderungen
+
+🇬🇧 [English version](CHANGELOG.md)
+
+KittyBot ist ein Prototyp. Jede Version kann Teile, Verdrahtung und Firmware ändern, ohne kompatibel zu bleiben.
+
+## 0.1 – Prototyp 0 (09.12.2026)
+
+Der erste vollständige Prototyp, in [`0_prototype/`](0_prototype/).
+
+- **CAD:** parametrisches SolidCraft-Design mit allen Druckteilen. Jedes Teil passt auf die Bambu Lab A1 mini (165 × 165 mm) und druckt ohne Stützen. Das modulare M3-Raster hat 10 mm Abstand.
+- **Druck:** Bambu-Studio-Projekt mit 8 Platten nach Farbe sortiert, ca. 9,4 h und 306 g PLA. Passtest-Streifen.
+- **Hardware:** ELEGOO UNO R3, L293D-Motorshield, 2× TT-Getriebemotor, 18650 Battery Shield V3, 2× NeoPixel-Ring, HC-SR04, SG90 für den Schwanz.
+- **Firmware v0.1:** streunen, ausweichen, Augen-Stimmungen, Schwanzwedeln, Schlafmodus, Testbefehle über die serielle Konsole.
+- **Doku:** bebilderte Aufbauanleitung, Verdrahtungsplan, Explosionsansichten und Zeichnungen, auf Englisch und Deutsch.
