@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <pattern id="hz" width="60" height="30" patternUnits="userSpaceOnUse">
+      <rect width="60" height="30" fill="#f2a33a"/>
+      <polygon points="0,30 30,0 60,0 30,30" fill="#1f2430"/>
+    </pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a3040"/><stop offset="1" stop-color="#161a23"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="18" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="30" fill="url(#hz)"/>
+  <rect x="0" y="270" width="1200" height="30" fill="url(#hz)"/>
+  <rect x="48" y="72" width="156" height="156" rx="16" fill="#f2a33a"/>
+  <text x="126" y="182" font-family="Helvetica, Arial, sans-serif" font-size="112" font-weight="900" fill="#1f2430" text-anchor="middle">!</text>
+  <text x="240" y="128" font-family="Helvetica, Arial, sans-serif" font-size="68" font-weight="900" fill="#f2a33a" letter-spacing="3">PROTOTYP</text>
+  <text x="242" y="176" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">In Arbeit – nie für die Produktion gedacht. Zum Basteln.</text>
+  <text x="242" y="214" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#c9cfdb">Teile, Code und Doku werden sich künftig stark ändern.</text>
+  <text x="1168" y="252" font-family="Menlo, Consolas, monospace" font-size="16" fill="#7d8799" text-anchor="end">kittybot / 0_prototype</text>
+</svg>

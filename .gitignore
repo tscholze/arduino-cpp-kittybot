@@ -2,7 +2,7 @@
 .DS_Store
 
 # Arduino / arduino-cli Build-Reste
-firmware/**/build/
+0_prototype/firmware/**/build/
 *.hex
 *.elf
 

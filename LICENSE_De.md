@@ -8,7 +8,7 @@ Das Projekt steht unter zwei Lizenzen:
 
 | Was | Lizenz |
 |---|---|
-| **Firmware**: alles in `firmware/` | [MIT](firmware/LICENSE) |
+| **Firmware**: alles in `0_prototype/firmware/` | [MIT](0_prototype/firmware/LICENSE) |
 | **Alles andere**: 3D-Modelle (`.sc`, `.step`, `.stl`, `.3mf`), Anleitungen, Verdrahtungsplan, Bilder | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 
 ## CC BY-NC-SA 4.0 – kurz gesagt
@@ -23,4 +23,4 @@ Rechtlich verbindlich ist nur der vollständige Lizenztext: <https://creativecom
 
 ## MIT – kurz gesagt
 
-Den Firmware-Code darfst du frei verwenden, auch kommerziell und in eigenen Projekten. Der Copyright-Hinweis aus [`firmware/LICENSE`](firmware/LICENSE) muss dabei erhalten bleiben. Es gibt keine Gewährleistung.
+Den Firmware-Code darfst du frei verwenden, auch kommerziell und in eigenen Projekten. Der Copyright-Hinweis aus [`0_prototype/firmware/LICENSE`](0_prototype/firmware/LICENSE) muss dabei erhalten bleiben. Es gibt keine Gewährleistung.

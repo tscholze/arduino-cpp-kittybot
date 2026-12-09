@@ -8,7 +8,7 @@ The project is released under two licenses:
 
 | What | License |
 |---|---|
-| **Firmware**: everything in `firmware/` | [MIT](firmware/LICENSE) |
+| **Firmware**: everything in `0_prototype/firmware/` | [MIT](0_prototype/firmware/LICENSE) |
 | **Everything else**: 3D models (`.sc`, `.step`, `.stl`, `.3mf`), guides, wiring diagram, images | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 
 ## CC BY-NC-SA 4.0 – in short
@@ -23,4 +23,4 @@ Only the full license text is legally binding: <https://creativecommons.org/lice
 
 ## MIT – in short
 
-You may use the firmware code freely, including commercially and in your own projects. The copyright notice from [`firmware/LICENSE`](firmware/LICENSE) must be kept. There is no warranty.
+You may use the firmware code freely, including commercially and in your own projects. The copyright notice from [`0_prototype/firmware/LICENSE`](0_prototype/firmware/LICENSE) must be kept. There is no warranty.
