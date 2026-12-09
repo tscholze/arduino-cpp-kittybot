@@ -1,9 +1,12 @@
-<p align="center"><img src=".github/kittybot_banner.png" alt="KittyBot – a tiny 3D-printed robot cat, prototype 0 v0.1" width="100%" **Version 0.1** · Prototype 0 · [Changelog](CHANGELOG.md)
+<p align="center">
+  <img src=".github/kittybot_banner.png" alt="KittyBot – a tiny 3D-printed robot cat, prototype 0 v0.1" width="100%"><br>
+  <b>Version 0.1</b> · Prototype 0 · <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 # KittyBot 🐱
 
 🇩🇪 [Deutsche Version](README_De.md)
+
 > [!CAUTION]
 > **KittyBot is a hobby prototype that is not meant for production and will change heavily in future versions.**
 

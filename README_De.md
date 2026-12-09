@@ -1,10 +1,11 @@
-<p align="center"><img src=".github/kittybot_banner_De.png" alt="KittyBot – eine kleine Roboterkatze aus dem 3D-Drucker, Prototyp 0 v0.1" width="100%"></p>
+<p align="center">
+  <img src=".github/kittybot_banner_De.png" alt="KittyBot – eine kleine Roboterkatze aus dem 3D-Drucker, Prototyp 0 v0.1" width="100%"><br>
+  <b>Version 0.1</b> · Prototyp 0 · <a href="CHANGELOG_De.md">Änderungen</a>
+</p>
 
 # KittyBot 🐱
 
 🇬🇧 [English version](README.md)
-
-**Version 0.1** · Prototyp 0 · [Änderungen](CHANGELOG_De.md)
 
 > [!CAUTION]
 > **KittyBot ist ein Bastel-Prototyp, der nicht für die Produktion gedacht ist und sich in künftigen Versionen stark ändern wird.**
