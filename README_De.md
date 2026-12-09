@@ -34,11 +34,11 @@ Jedes Teil ist in SolidCraft parametrisch konstruiert. So sieht die Katze in Ein
 
 ### Blaupause: Explosionsdarstellung mit Stückliste
 
-![KittyBot-Blaupause: Explosionsdarstellung mit 23 nummerierten Teilen und Stückliste](0_prototype/art/kittybot_blueprint.png)
+![KittyBot-Blaupause: Explosionsdarstellung mit 23 nummerierten Teilen und Stückliste](0_prototype/art/kittybot_blueprint_De.png)
 
 ### Technische Zeichnung: Seiten-, Vorder-, Draufsicht und Isometrie
 
-![Technische Zeichnung des KittyBot mit den Maßen 186,5 × 118 × 180,5 mm](0_prototype/art/kittybot_drawing.png)
+![Technische Zeichnung des KittyBot im Blaupausen-Stil mit den Maßen 188 × 136 × 182,5 mm](0_prototype/art/kittybot_drawing_De.png)
 
 Die SVG-Originale liegen in [`0_prototype/art/`](0_prototype/art/).
 

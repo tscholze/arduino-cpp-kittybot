@@ -38,7 +38,7 @@ Every part is modelled parametrically in SolidCraft. Here is how the cat comes a
 
 ### Technical drawing: side, front, top and isometric views
 
-![KittyBot technical drawing with dimensions 186.5 × 118 × 180.5 mm](0_prototype/art/kittybot_drawing.png)
+![KittyBot technical drawing in blueprint style with dimensions 188 × 136 × 182.5 mm](0_prototype/art/kittybot_drawing.png)
 
 The SVG originals are in [`0_prototype/art/`](0_prototype/art/).
 
