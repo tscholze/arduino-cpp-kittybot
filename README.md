@@ -1,13 +1,13 @@
+<p align="center"><img src=".github/kittybot_banner.png" alt="KittyBot – a tiny 3D-printed robot cat, prototype 0 v0.1" width="100%"></p>
+
 # KittyBot 🐱
 
 🇩🇪 [Deutsche Version](README_De.md)
 
 **Version 0.1** · Prototype 0 · [Changelog](CHANGELOG.md)
 
-![Prototype – work in progress, never meant for production, will change heavily](.github/prototype_banner.svg)
-
 > [!CAUTION]
-> **KittyBot is a prototype.** It is a hobby experiment, **never meant for production**, and not a kit or product. Parts, dimensions, wiring, firmware and docs **will change heavily** in future versions, often without notice and without backwards compatibility. Build it to tinker, learn and have fun, and expect rough edges.
+> **KittyBot is a hobby prototype that is not meant for production and will change heavily in future versions.**
 
 **A small, 3D-printed robot cat that roams your floor, dodges obstacles, blinks with glowing eyes and wags its tail.**
 
@@ -56,6 +56,8 @@ The SVG originals are in [`0_prototype/art/`](0_prototype/art/).
 | **Drive** | 2× TT gear motor with Ø 59.8 wheels + printed skid |
 | **Modular** | M3 grid every 10 mm on base, deck and body for your own add-ons |
 
+![Prototype – work in progress, never meant for production, will change heavily](.github/prototype_banner.svg)
+
 ## 🛠️ Build your own prototype
 
 Everything for the current prototype is in **[`0_prototype/`](0_prototype/)**:
@@ -103,6 +105,8 @@ KittyBot listens to one-letter commands over USB. You can use them to steer it, 
 | `w` `a` `s` `d` | drive by hand for 0.6 s, `q` = stop. Driving forward still stops in front of obstacles |
 | `+` / `-` | speed 50–150 % |
 | `i` | status: state, distance, speed, motor values |
+| `f0` … `f4` | 😺 set the eye mood: `f0` off, `f1` normal, `f2` happy, `f3` surprised, `f4` sleepy. `f` alone lists them. The mood stays until the cat changes state |
+| `c` | 😺 cycle through all moods, 2 s each, then back to normal |
 | `m` | 🔧 motor test, each wheel on its own. **Lift the cat up first!** |
 | `e` | 🔧 eye test: LED order, gaze directions, moods |
 | `u` | 🔧 ultrasonic raw values for 5 s (`999` = no echo) |

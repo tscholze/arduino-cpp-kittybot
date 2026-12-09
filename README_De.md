@@ -1,13 +1,13 @@
+<p align="center"><img src=".github/kittybot_banner_De.png" alt="KittyBot – eine kleine Roboterkatze aus dem 3D-Drucker, Prototyp 0 v0.1" width="100%"></p>
+
 # KittyBot 🐱
 
 🇬🇧 [English version](README.md)
 
 **Version 0.1** · Prototyp 0 · [Änderungen](CHANGELOG_De.md)
 
-![Prototyp – in Arbeit, nie für die Produktion gedacht, wird sich stark ändern](.github/prototype_banner_De.svg)
-
 > [!CAUTION]
-> **KittyBot ist ein Prototyp.** Er ist ein Bastelexperiment, **nie für die Produktion gedacht** und weder Bausatz noch Produkt. Teile, Maße, Verdrahtung, Firmware und Doku **werden sich künftig stark ändern**, oft ohne Ankündigung und ohne Rückwärtskompatibilität. Bau ihn zum Tüfteln, Lernen und Spaß haben, und rechne mit Ecken und Kanten.
+> **KittyBot ist ein Bastel-Prototyp, der nicht für die Produktion gedacht ist und sich in künftigen Versionen stark ändern wird.**
 
 **Eine kleine Roboterkatze aus dem 3D-Drucker: Sie streunt über den Boden, weicht Hindernissen aus, blinzelt mit leuchtenden Augen und wedelt mit dem Schwanz.**
 
@@ -56,6 +56,8 @@ Die SVG-Originale liegen in [`0_prototype/art/`](0_prototype/art/).
 | **Antrieb** | 2× TT-Getriebemotor mit Rädern Ø 59,8 + gedruckte Gleitkufe |
 | **Modular** | M3-Raster alle 10 mm auf Bodenplatte, Deck und Rumpf für eigene Erweiterungen |
 
+![Prototyp – in Arbeit, nie für die Produktion gedacht, wird sich stark ändern](.github/prototype_banner_De.svg)
+
 ## 🛠️ Bau dir deinen eigenen Prototyp
 
 Alles für den aktuellen Prototyp liegt in **[`0_prototype/`](0_prototype/)**:
@@ -103,6 +105,8 @@ KittyBot versteht Befehle aus einem Buchstaben über USB. Damit kannst du sie st
 | `w` `a` `s` `d` | von Hand fahren, je 0,6 s, `q` = stopp. Vorwärts hält sie trotzdem vor Hindernissen an |
 | `+` / `-` | Tempo 50–150 % |
 | `i` | Status: Zustand, Abstand, Tempo, Motorwerte |
+| `f0` … `f4` | 😺 Augen-Stimmung setzen: `f0` aus, `f1` normal, `f2` fröhlich, `f3` erschrocken, `f4` müde. `f` allein zeigt die Liste. Die Stimmung bleibt, bis die Katze den Zustand wechselt |
+| `c` | 😺 alle Stimmungen nacheinander zeigen, je 2 s, danach wieder normal |
 | `m` | 🔧 Motortest, jedes Rad einzeln. **Katze vorher hochheben!** |
 | `e` | 🔧 Augentest: LED-Reihenfolge, Blickrichtungen, Stimmungen |
 | `u` | 🔧 Ultraschall-Rohwerte 5 s lang (`999` = kein Echo) |

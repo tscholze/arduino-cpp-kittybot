@@ -25,6 +25,8 @@ void printHelp() {
   Serial.println(F(TXT("  w a s d  drive manually (0.6 s each), q = stop", "  w a s d  von Hand fahren (je 0,6 s), q = stopp")));
   Serial.println(F(TXT("  + / -    speed 50–150 %", "  + / -    Tempo 50–150 %")));
   Serial.println(F(TXT("  i        status", "  i        Status")));
+  Serial.println(F(TXT("  f0 … f4  set the eye mood (f alone lists them)", "  f0 … f4  Augen-Stimmung setzen (f allein zeigt die Liste)")));
+  Serial.println(F(TXT("  c        cycle through all moods", "  c        alle Stimmungen nacheinander zeigen")));
   Serial.println(F("Tests:"));
   Serial.println(F(TXT("  m        motors one by one (lift the cat up first!)", "  m        Motoren einzeln (Katze vorher hochheben!)")));
   Serial.println(F(TXT("  e        eyes: LED order, gaze directions, moods", "  e        Augen: LED-Reihenfolge, Blickrichtungen, Stimmungen")));
@@ -66,6 +68,51 @@ void moodStep(const __FlashStringHelper *text, Mood m) {
   idle(1800);
 }
 
+const Mood MOODS[] = {Mood::Off, Mood::Normal, Mood::Happy, Mood::Surprised, Mood::Sleepy};
+const uint8_t MOOD_COUNT = sizeof(MOODS) / sizeof(MOODS[0]);
+bool waitMood = false;  // nach „f“ wartet die Konsole auf die Ziffer
+
+const __FlashStringHelper *moodName(Mood m) {
+  switch (m) {
+    case Mood::Off:       return F(TXT("off", "aus"));
+    case Mood::Normal:    return F("normal");
+    case Mood::Happy:     return F(TXT("happy", "fröhlich"));
+    case Mood::Surprised: return F(TXT("surprised", "erschrocken"));
+    case Mood::Sleepy:    return F(TXT("sleepy", "müde"));
+  }
+  return F("?");
+}
+
+void listMoods() {
+  Serial.print(F(TXT("Moods:", "Stimmungen:")));
+  for (uint8_t i = 0; i < MOOD_COUNT; i++) {
+    Serial.print(F("  f"));
+    Serial.print(i);
+    Serial.print(' ');
+    Serial.print(moodName(MOODS[i]));
+  }
+  Serial.println();
+}
+
+void setMood(uint8_t i) {
+  Eyes::setMood(MOODS[i]);
+  Serial.print(F(TXT("Mood: ", "Stimmung: ")));
+  Serial.print(moodName(MOODS[i]));
+  Serial.println(F(TXT(" (until the cat changes state)", " (bis die Katze den Zustand wechselt)")));
+}
+
+void cycleMoods() {
+  Serial.println(F(TXT("All moods, 2 s each:", "Alle Stimmungen, je 2 s:")));
+  Eyes::look(0, 0);
+  for (uint8_t i = 0; i < MOOD_COUNT; i++) {
+    Serial.print(F("  "));
+    Serial.println(moodName(MOODS[i]));
+    Eyes::setMood(MOODS[i]);
+    idle(2000);
+  }
+  Eyes::setMood(Mood::Normal);
+}
+
 void testEyes() {
   Serial.println(F(TXT("Eye test 1/3: 4 s per eye, LED 0 red, LED 1 green, LED 2 blue.", "Augentest 1/3: je Auge 4 s LED 0 rot, LED 1 grün, LED 2 blau.")));
   Serial.println(F(TXT("  Left eye first, then the right one. If red is not at the top, enter the angle", "  Zuerst das linke Auge, dann das rechte. Steht Rot nicht oben, den Winkel in")));
@@ -98,7 +145,16 @@ void testSonar() {
 void handle(char c) {
   if (c == '\n' || c == '\r') return;
   if (c >= 'A' && c <= 'Z') c += 'a' - 'A';
+  if (waitMood) {
+    waitMood = false;
+    if (c >= '0' && c < '0' + MOOD_COUNT) {
+      setMood(c - '0');
+      return;
+    }
+  }
   switch (c) {
+    case 'f': waitMood = true; listMoods(); break;
+    case 'c': Behavior::sit(); cycleMoods(); Behavior::sit(); break;
     case '1': Behavior::roam(); break;
     case '0': Behavior::sit(); break;
     case 'n': Behavior::nap(); break;

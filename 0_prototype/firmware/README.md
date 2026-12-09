@@ -31,7 +31,7 @@ The version (`KITTYBOT_VERSION`, currently 0.1) is in `config.h` and is printed 
 
 The serial output is in English by default. For German output, set `KITTYBOT_LANG_DE` in `config.h` to `1` and upload again. Only one language is compiled in, so this costs no memory.
 
-Memory use: 19.3 KB flash (59 %), 629 bytes RAM (30 %).
+Memory use: 19.4 KB flash (61 %), 629 bytes RAM (30 %).
 
 ## What the cat does
 
@@ -57,6 +57,8 @@ After switching on, it stays seated at first. That way it doesn't drive off the 
 | `w` `a` `s` `d` | drive manually, 0.6 s each. `q` = stop. Forward still stops in front of obstacles |
 | `+` / `-` | speed 50–150 % |
 | `i` | status: state, distance, speed, motor values |
+| `f0` … `f4` | 😺 set the eye mood: `f0` off, `f1` normal, `f2` happy, `f3` surprised, `f4` sleepy. `f` alone lists them. The mood stays until the cat changes state |
+| `c` | 😺 cycle through all moods, 2 s each, then back to normal |
 | `m` | **motor test**: each wheel forwards and backwards on its own. Lift the cat up first! |
 | `e` | **eye test**: LED order, gaze directions, moods |
 | `u` | **ultrasonic**: raw values for 5 s |

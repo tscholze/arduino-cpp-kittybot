@@ -31,7 +31,7 @@ Die Version (`KITTYBOT_VERSION`, derzeit 0.1) steht in `config.h` und wird beim 
 
 Die serielle Ausgabe ist standardmäßig Englisch. Für deutsche Ausgaben setz `KITTYBOT_LANG_DE` in `config.h` auf `1` und spiel den Sketch neu auf. Es wird nur eine Sprache einkompiliert, das kostet also keinen Speicher.
 
-Speicherbedarf: 19,3 KB Flash (59 %), 629 Byte RAM (30 %).
+Speicherbedarf: 19,4 KB Flash (61 %), 629 Byte RAM (30 %).
 
 ## Was die Katze macht
 
@@ -57,6 +57,8 @@ Nach dem Einschalten bleibt sie erst sitzen. So fährt sie nicht vom Tisch, wenn
 | `w` `a` `s` `d` | von Hand fahren, je 0,6 s. `q` = stopp. Vorwärts hält sie trotzdem vor Hindernissen an |
 | `+` / `-` | Tempo 50–150 % |
 | `i` | Status: Zustand, Abstand, Tempo, Motorwerte |
+| `f0` … `f4` | 😺 Augen-Stimmung setzen: `f0` aus, `f1` normal, `f2` fröhlich, `f3` erschrocken, `f4` müde. `f` allein zeigt die Liste. Die Stimmung bleibt, bis die Katze den Zustand wechselt |
+| `c` | 😺 alle Stimmungen nacheinander zeigen, je 2 s, danach wieder normal |
 | `m` | **Motortest**: jedes Rad einzeln vor und zurück. Die Katze vorher hochheben! |
 | `e` | **Augentest**: LED-Reihenfolge, Blickrichtungen, Stimmungen |
 | `u` | **Ultraschall**: 5 s lang Rohwerte |
