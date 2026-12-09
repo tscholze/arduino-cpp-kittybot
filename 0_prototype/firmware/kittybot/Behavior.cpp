@@ -45,14 +45,14 @@ bool handHeld(uint32_t now) {
 
 const __FlashStringHelper *name(State s) {
   switch (s) {
-    case State::Wake:   return F("Aufwachen");
-    case State::Sit:    return F("Sitzen");
-    case State::Happy:  return F("Freuen");
-    case State::Roam:   return F("Streunen");
-    case State::Pause:  return F("Umschauen");
-    case State::Avoid:  return F("Ausweichen");
-    case State::Nap:    return F("Schlafen");
-    case State::Manual: return F("Manuell");
+    case State::Wake:   return F(TXT("Waking up", "Aufwachen"));
+    case State::Sit:    return F(TXT("Sitting", "Sitzen"));
+    case State::Happy:  return F(TXT("Happy", "Freuen"));
+    case State::Roam:   return F(TXT("Roaming", "Streunen"));
+    case State::Pause:  return F(TXT("Looking around", "Umschauen"));
+    case State::Avoid:  return F(TXT("Avoiding", "Ausweichen"));
+    case State::Nap:    return F(TXT("Sleeping", "Schlafen"));
+    case State::Manual: return F(TXT("Manual", "Manuell"));
   }
   return F("?");
 }
@@ -285,7 +285,7 @@ void Behavior::manual(char cmd) {
     case 'w':
       if (Sonar::cm() < DIST_AVOID) {
         Eyes::setMood(Mood::Surprised);
-        Serial.println(F("Hindernis vor der Schnauze"));
+        Serial.println(F(TXT("Obstacle in front of the snout", "Hindernis vor der Schnauze")));
         return;
       }
       drive(SPEED_CRUISE, SPEED_CRUISE);
@@ -302,21 +302,21 @@ void Behavior::manual(char cmd) {
 
 void Behavior::changeSpeed(int deltaPercent) {
   speedPct = constrain((int)speedPct + deltaPercent, 50, 150);
-  Serial.print(F("Tempo "));
+  Serial.print(F(TXT("Speed ", "Tempo ")));
   Serial.print(speedPct);
   Serial.println(F(" %"));
 }
 
 void Behavior::printStatus(Print &out) {
-  out.print(F("Zustand: "));
+  out.print(F(TXT("State: ", "Zustand: ")));
   out.print(name(state));
-  out.print(F(" | Abstand: "));
+  out.print(F(TXT(" | Distance: ", " | Abstand: ")));
   uint16_t d = Sonar::cm();
-  if (d == SONAR_FAR) out.print(F("frei"));
+  if (d == SONAR_FAR) out.print(F(TXT("clear", "frei")));
   else { out.print(d); out.print(F(" cm")); }
-  out.print(F(" | Tempo: "));
+  out.print(F(TXT(" | Speed: ", " | Tempo: ")));
   out.print(speedPct);
-  out.print(F(" % | Motoren L "));
+  out.print(F(TXT(" % | Motors L ", " % | Motoren L ")));
   out.print(Drive::left());
   out.print(F(" R "));
   out.println(Drive::right());

@@ -82,6 +82,39 @@ Alles für den aktuellen Prototyp liegt in **[`0_prototype/`](0_prototype/)**:
 | [`firmware/`](0_prototype/firmware/) | Arduino-Sketch |
 | `art/` | Explosionsansichten und Zeichnungen |
 
+## 🎮 Mit der Katze reden: der Serial Monitor
+
+KittyBot versteht Befehle aus einem Buchstaben über USB. Damit kannst du sie steuern, jedes Teil testen und sehen, was sie gerade denkt.
+
+1. Steck den UNO per USB-Kabel an den Computer.
+2. Öffne den Serial Monitor mit **115200 Baud**:
+   - **Arduino IDE:** *Werkzeuge → Serieller Monitor*, dann unten rechts 115200 Baud wählen.
+   - **Terminal:**
+     ```bash
+     arduino-cli monitor -p /dev/cu.usbserial-XXXX -c baudrate=115200
+     ```
+     Deinen Port findest du mit `arduino-cli board list`.
+3. Die Katze begrüßt dich mit `KittyBot v0.1 (prototype) ready.` und einer Befehlsliste. Die Ausgabe ist standardmäßig Englisch; auf Deutsch umstellen geht mit `KITTYBOT_LANG_DE` in `config.h`.
+4. Tipp einen Buchstaben und drück Enter. Das Zeilenende ist egal.
+
+| Taste | Was passiert |
+|---|---|
+| `1` / `0` / `n` | streunen / sitzen / schlafen |
+| `w` `a` `s` `d` | von Hand fahren, je 0,6 s, `q` = stopp. Vorwärts hält sie trotzdem vor Hindernissen an |
+| `+` / `-` | Tempo 50–150 % |
+| `i` | Status: Zustand, Abstand, Tempo, Motorwerte |
+| `m` | 🔧 Motortest, jedes Rad einzeln. **Katze vorher hochheben!** |
+| `e` | 🔧 Augentest: LED-Reihenfolge, Blickrichtungen, Stimmungen |
+| `u` | 🔧 Ultraschall-Rohwerte 5 s lang (`999` = kein Echo) |
+| `t` | 🔧 Schwanz einmal ganz hin und her |
+| `z` | 🔧 Schwanz-Servo zum Aufstecken des Horns auf Mitte halten, `0` löst ihn |
+| `h` | Hilfe erneut anzeigen |
+
+> [!TIP]
+> Beim ersten Start der Reihe nach `u` → `e` → `m` → `z`/`t` → `1` durchgehen. Was du dabei jeweils prüfst, steht in der [Firmware-Anleitung](0_prototype/firmware/README_De.md#erste-inbetriebnahme).
+>
+> **„Resource busy“ beim Hochladen?** Der Serial Monitor belegt noch den Port. Erst schließen, dann hochladen, danach wieder öffnen.
+
 ## 🔮 Wie es weitergeht
 
 Das hier ist **Prototyp 0, Version 0.1**. Künftige Versionen kommen daneben in neue Ordner und können ganz anders aussehen. Rechne mit neu konstruierten Teilen, anderer Elektronik, neuen Funktionen und Änderungen, die alles Bisherige brechen. Nichts hier ist endgültig, und nichts bleibt garantiert kompatibel.

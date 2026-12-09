@@ -29,7 +29,9 @@ arduino-cli upload --fqbn arduino:avr:uno -p /dev/cu.usbserial-XXXX kittybot
 
 Die Version (`KITTYBOT_VERSION`, derzeit 0.1) steht in `config.h` und wird beim Start ausgegeben.
 
-Speicherbedarf: 19,4 KB Flash (60 %), 629 Byte RAM (30 %).
+Die serielle Ausgabe ist standardmäßig Englisch. Für deutsche Ausgaben setz `KITTYBOT_LANG_DE` in `config.h` auf `1` und spiel den Sketch neu auf. Es wird nur eine Sprache einkompiliert, das kostet also keinen Speicher.
+
+Speicherbedarf: 19,3 KB Flash (59 %), 629 Byte RAM (30 %).
 
 ## Was die Katze macht
 

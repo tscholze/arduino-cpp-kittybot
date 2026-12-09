@@ -7,6 +7,17 @@
 // Version von Prototyp 0 (Hardware, Doku und Firmware gemeinsam)
 #define KITTYBOT_VERSION "0.1"
 
+// Sprache der seriellen Ausgabe: 0 = Englisch (Standard), 1 = Deutsch.
+// Es wird nur eine Sprache einkompiliert, das kostet also keinen Speicher.
+#ifndef KITTYBOT_LANG_DE
+#define KITTYBOT_LANG_DE 0
+#endif
+#if KITTYBOT_LANG_DE
+#define TXT(en, de) de
+#else
+#define TXT(en, de) en
+#endif
+
 struct Rgb {
   uint8_t r, g, b;
 };

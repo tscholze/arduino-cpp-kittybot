@@ -86,9 +86,15 @@ void Tail::holdCenter() {
 
 void Tail::sweepTest() {
   if (!TAIL_ENABLED) return;
+  TailMode before = mode_;
   attach();
   for (int a = TAIL_CENTER; a <= TAIL_CENTER + TAIL_SWING; a++) { writeAngle(a); delay(25); }
   for (int a = TAIL_CENTER + TAIL_SWING; a >= TAIL_CENTER - TAIL_SWING; a--) { writeAngle(a); delay(25); }
   for (int a = TAIL_CENTER - TAIL_SWING; a <= TAIL_CENTER; a++) { writeAngle(a); delay(25); }
-  mode_ = TailMode::Hold;
+  // Danach zurück in den vorigen Modus. In Ruhe schaltet update() den Servo nach
+  // 0,7 s ab. Würde er die Mitte weiter halten, ließe ihn jedes strip.show() der
+  // Augen (sperrt kurz die Interrupts) zucken und rattern.
+  mode_ = (before == TailMode::Hold) ? TailMode::Rest : before;
+  amp = 0;
+  restSince = 0;
 }

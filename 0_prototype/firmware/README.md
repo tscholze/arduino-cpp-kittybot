@@ -2,7 +2,7 @@
 
 🇩🇪 [Deutsche Version](README_De.md)
 
-Arduino sketch for the ELEGOO UNO R3 with the L293D motor shield. The pins are assigned as in [wiring.md](../wiring.md). Code comments and serial output are in German.
+Arduino sketch for the ELEGOO UNO R3 with the L293D motor shield. The pins are assigned as in [wiring.md](../wiring.md). The serial output is in English; the code comments are in German.
 
 ## Uploading
 
@@ -29,7 +29,9 @@ arduino-cli upload --fqbn arduino:avr:uno -p /dev/cu.usbserial-XXXX kittybot
 
 The version (`KITTYBOT_VERSION`, currently 0.1) is in `config.h` and is printed when the board starts.
 
-Memory use: 19.4 KB flash (60 %), 629 bytes RAM (30 %).
+The serial output is in English by default. For German output, set `KITTYBOT_LANG_DE` in `config.h` to `1` and upload again. Only one language is compiled in, so this costs no memory.
+
+Memory use: 19.3 KB flash (59 %), 629 bytes RAM (30 %).
 
 ## What the cat does
 

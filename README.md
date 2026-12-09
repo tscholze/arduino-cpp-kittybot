@@ -82,6 +82,39 @@ Everything for the current prototype is in **[`0_prototype/`](0_prototype/)**:
 | [`firmware/`](0_prototype/firmware/) | Arduino sketch |
 | `art/` | Exploded views and drawings |
 
+## 🎮 Talk to your cat: the serial monitor
+
+KittyBot listens to one-letter commands over USB. You can use them to steer it, test every part and see what it is thinking.
+
+1. Plug the UNO into your computer with a USB cable.
+2. Open the serial monitor at **115200 baud**:
+   - **Arduino IDE:** *Tools → Serial Monitor*, then pick 115200 baud at the bottom right.
+   - **Terminal:**
+     ```bash
+     arduino-cli monitor -p /dev/cu.usbserial-XXXX -c baudrate=115200
+     ```
+     Find your port with `arduino-cli board list`.
+3. The cat greets you with `KittyBot v0.1 (prototype) ready.` and a list of commands.
+4. Type a letter and press Enter. The line ending does not matter.
+
+| Key | What it does |
+|---|---|
+| `1` / `0` / `n` | roam / sit / sleep |
+| `w` `a` `s` `d` | drive by hand for 0.6 s, `q` = stop. Driving forward still stops in front of obstacles |
+| `+` / `-` | speed 50–150 % |
+| `i` | status: state, distance, speed, motor values |
+| `m` | 🔧 motor test, each wheel on its own. **Lift the cat up first!** |
+| `e` | 🔧 eye test: LED order, gaze directions, moods |
+| `u` | 🔧 ultrasonic raw values for 5 s (`999` = no echo) |
+| `t` | 🔧 sweep the tail once |
+| `z` | 🔧 hold the tail servo at centre for fitting the horn, `0` releases it |
+| `h` | show the help again |
+
+> [!TIP]
+> On the first start, go through `u` → `e` → `m` → `z`/`t` → `1`. The [firmware guide](0_prototype/firmware/README.md#first-start-up) explains what to check at each step.
+>
+> **"Resource busy" when uploading?** The serial monitor is still holding the port. Close it first, upload, then open it again.
+
 ## 🔮 What's next
 
 This is **prototype 0, version 0.1**. Future versions will live next to it in new folders and may look very different. Expect redesigned parts, other electronics, new features and breaking changes everywhere. Nothing here is final, and nothing is guaranteed to stay compatible.
