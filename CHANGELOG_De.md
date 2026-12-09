@@ -12,4 +12,7 @@ Der erste vollständige Prototyp, in [`0_prototype/`](0_prototype/).
 - **Druck:** Bambu-Studio-Projekt mit 8 Platten nach Farbe sortiert, ca. 9,4 h und 306 g PLA. Passtest-Streifen.
 - **Hardware:** ELEGOO UNO R3, L293D-Motorshield, 2× TT-Getriebemotor, 18650 Battery Shield V3, 2× NeoPixel-Ring, HC-SR04, SG90 für den Schwanz.
 - **Firmware v0.1:** streunen, ausweichen, Augen-Stimmungen, Schwanzwedeln, Schlafmodus, Testbefehle über die serielle Konsole.
+  - Serielle Ausgabe auf Englisch; mit `KITTYBOT_LANG_DE` = `1` in `config.h` auf Deutsch.
+  - Stimmungs-Befehle: `f0`–`f4` setzen die Augen-Stimmung (aus, normal, fröhlich, erschrocken, müde), `c` zeigt alle Stimmungen nacheinander.
+  - Der Schwanz-Servo schaltet sich nach dem Schwenk mit `t` ab, statt die Mitte zu halten und zu rattern.
 - **Doku:** bebilderte Aufbauanleitung, Verdrahtungsplan, Explosionsansichten und Zeichnungen, auf Englisch und Deutsch.
