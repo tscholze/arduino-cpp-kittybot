@@ -117,7 +117,7 @@ Freie Rasterflächen für Erweiterungen:
 - **Rumpfflanken** z. B. für Seitensensoren oder LED-Streifen
 - **Deck hinten links** neben dem UNO
 
-Die Innenwellen der Motoren sind frei für Encoder. Das L293D-Shield hat noch M3/M4 und SER2 frei.
+Die Innenwellen der Motoren sind frei für Encoder. Das L293D-Shield hat noch M1/M2 und SER2 frei.
 
 ## Maße & Schwerpunkt
 

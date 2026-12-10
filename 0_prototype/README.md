@@ -117,7 +117,7 @@ Free grid areas for extensions:
 - **Body flanks**, e.g. for side sensors or LED strips
 - **Rear left of the deck** next to the UNO
 
-The motors' inner shafts are free for encoders. The L293D shield still has M3/M4 and SER2 free.
+The motors' inner shafts are free for encoders. The L293D shield still has M1/M2 and SER2 free.
 
 ## Dimensions & centre of gravity
 
