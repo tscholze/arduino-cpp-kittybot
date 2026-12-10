@@ -9,3 +9,6 @@
 # Editor
 .vscode/
 *.swp
+
+# Claude Code (lokale Logs/Einstellungen)
+.claude/
