@@ -2,7 +2,7 @@
 
 🇬🇧 [English version](README.md)
 
-Arduino-Sketch für den ELEGOO UNO R3 mit L293D-Motorshield. Die Pins sind belegt wie in [wiring_De.md](../wiring_De.md).
+Arduino-Sketch für den ELEGOO UNO R3 mit L293D-Motorshield. Die Pins sind belegt wie in [wiring_De.md](../wiring_De.md). Die Kommentare im Code sind auf Englisch.
 
 ## Aufspielen
 
@@ -31,7 +31,7 @@ Die Version (`KITTYBOT_VERSION`, derzeit 0.1) steht in `config.h` und wird beim 
 
 Die serielle Ausgabe ist standardmäßig Englisch. Für deutsche Ausgaben setz `KITTYBOT_LANG_DE` in `config.h` auf `1` und spiel den Sketch neu auf. Es wird nur eine Sprache einkompiliert, das kostet also keinen Speicher.
 
-Speicherbedarf: 19,4 KB Flash (61 %), 629 Byte RAM (30 %).
+Speicherbedarf: 19,4 KB Flash (61 %), 646 Byte RAM (31 %).
 
 ## Was die Katze macht
 

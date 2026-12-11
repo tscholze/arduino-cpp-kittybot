@@ -3,24 +3,24 @@
 #include <AFMotor.h>
 
 namespace {
-// 1 kHz PWM: mehr Drehmoment bei kleinem Tempo als die 8/64 kHz (der L293D schaltet langsam).
-// M1/M2 laufen an Timer 2, M3/M4 an Timer 0 (dort lässt AFMotor den Vorteiler und damit millis() in Ruhe).
+// 1 kHz PWM: more torque at low speed than 8/64 kHz (the L293D switches slowly).
+// M1/M2 run on Timer 2, M3/M4 on Timer 0 (where AFMotor leaves the prescaler, and so millis(), alone).
 constexpr uint8_t pwmFreq(uint8_t port) { return port <= 2 ? MOTOR12_1KHZ : MOTOR34_1KHZ; }
 AF_DCMotor motorL(MOTOR_LEFT_PORT, pwmFreq(MOTOR_LEFT_PORT));
 AF_DCMotor motorR(MOTOR_RIGHT_PORT, pwmFreq(MOTOR_RIGHT_PORT));
 
 int targetL = 0, targetR = 0;
 int currentL = 0, currentR = 0;
-int outL = 9999, outR = 9999;  // zuletzt ans Shield gegeben
+int outL = 9999, outR = 9999;  // last values sent to the shield
 uint32_t lastStep = 0;
 
 int sign(int v) { return v > 0 ? 1 : (v < 0 ? -1 : 0); }
 
 int rampStep(int cur, int target) {
   if (cur == target) return cur;
-  // Aus dem Stand direkt auf die Anlaufschwelle springen, sonst brummt der Motor nur
+  // From standstill jump straight to the start threshold, otherwise the motor only hums
   if (cur == 0) return sign(target) * min(abs(target), SPEED_MIN);
-  // Unter der Schwelle Richtung 0 oder Richtungswechsel: gleich aus
+  // Below the threshold towards 0, or changing direction: off right away
   if (abs(cur) < SPEED_MIN && sign(target) != sign(cur)) return 0;
   int diff = target - cur;
   if (abs(diff) <= RAMP_STEP) cur = target;

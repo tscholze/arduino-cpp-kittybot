@@ -1,13 +1,13 @@
-// KittyBot – Firmware für ELEGOO UNO R3 + L293D-Motorshield
+// KittyBot – firmware for ELEGOO UNO R3 + L293D motor shield
 //
-// Benötigte Bibliotheken (Arduino-Bibliotheksverwalter):
+// Required libraries (Arduino Library Manager):
 //   - Adafruit Motor Shield library  (v1, AFMotor.h)
 //   - Adafruit NeoPixel
-//   - Servo (ist bei der Arduino-IDE dabei)
+//   - Servo (comes with the Arduino IDE)
 //
-// Alle Einstellungen stehen in config.h. Bedienung und Tests: siehe ../README.md (Deutsch: ../README_De.md)
+// All settings are in config.h. Usage and tests: see ../README.md (German: ../README_De.md)
 //
-// Copyright (c) 2026 Tobias Scholze – MIT-Lizenz, siehe ../LICENSE
+// Copyright (c) 2026 Tobias Scholze – MIT License, see ../LICENSE
 // SPDX-License-Identifier: MIT
 
 #include "config.h"

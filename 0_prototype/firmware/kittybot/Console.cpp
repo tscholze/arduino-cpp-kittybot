@@ -7,7 +7,7 @@
 #include "Tail.h"
 
 namespace {
-// Wartet, hält dabei aber Augen und Schwanz in Bewegung
+// Waits, but keeps eyes and tail moving meanwhile
 void idle(uint32_t ms) {
   uint32_t start = millis();
   while (millis() - start < ms) {
@@ -70,7 +70,7 @@ void moodStep(const __FlashStringHelper *text, Mood m) {
 
 const Mood MOODS[] = {Mood::Off, Mood::Normal, Mood::Happy, Mood::Surprised, Mood::Sleepy};
 const uint8_t MOOD_COUNT = sizeof(MOODS) / sizeof(MOODS[0]);
-bool waitMood = false;  // nach „f“ wartet die Konsole auf die Ziffer
+bool waitMood = false;  // after 'f' the console waits for the digit
 
 const __FlashStringHelper *moodName(Mood m) {
   switch (m) {

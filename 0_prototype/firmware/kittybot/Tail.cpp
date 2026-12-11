@@ -5,8 +5,8 @@
 namespace {
 Servo servo;
 TailMode mode_ = TailMode::Rest;
-float amp = 0;    // aktueller Ausschlag in Grad
-float phase = 0;  // Schwingungsphase
+float amp = 0;    // current swing in degrees
+float phase = 0;  // oscillation phase
 int lastAngle = -1;
 uint32_t lastUpdate = 0, restSince = 0;
 
@@ -57,12 +57,12 @@ void Tail::update(uint32_t now) {
 
   float want = 0, period = 2600;
   switch (mode_) {
-    case TailMode::Sway:    want = 0.45f; period = 2600; break;  // gemütlich
-    case TailMode::Wag:     want = 0.75f; period = 800;  break;  // neugierig
-    case TailMode::WagFast: want = 1.0f;  period = 380;  break;  // aufgeregt
+    case TailMode::Sway:    want = 0.45f; period = 2600; break;  // relaxed
+    case TailMode::Wag:     want = 0.75f; period = 800;  break;  // curious
+    case TailMode::WagFast: want = 1.0f;  period = 380;  break;  // excited
     default: break;
   }
-  amp += (want * TAIL_SWING - amp) * 0.08f;  // Ausschlag weich ändern
+  amp += (want * TAIL_SWING - amp) * 0.08f;  // change the swing smoothly
   phase += dt * TWO_PI / period;
   if (phase >= TWO_PI) phase -= TWO_PI;
 
@@ -70,7 +70,7 @@ void Tail::update(uint32_t now) {
     if (!servo.attached()) return;
     writeAngle(TAIL_CENTER);
     if (!restSince) restSince = now;
-    else if (now - restSince > 700) servo.detach();  // Ruhe: Servo stromlos
+    else if (now - restSince > 700) servo.detach();  // at rest: servo unpowered
     return;
   }
   attach();
@@ -91,9 +91,9 @@ void Tail::sweepTest() {
   for (int a = TAIL_CENTER; a <= TAIL_CENTER + TAIL_SWING; a++) { writeAngle(a); delay(25); }
   for (int a = TAIL_CENTER + TAIL_SWING; a >= TAIL_CENTER - TAIL_SWING; a--) { writeAngle(a); delay(25); }
   for (int a = TAIL_CENTER - TAIL_SWING; a <= TAIL_CENTER; a++) { writeAngle(a); delay(25); }
-  // Danach zurück in den vorigen Modus. In Ruhe schaltet update() den Servo nach
-  // 0,7 s ab. Würde er die Mitte weiter halten, ließe ihn jedes strip.show() der
-  // Augen (sperrt kurz die Interrupts) zucken und rattern.
+  // Then back to the previous mode. At rest update() switches the servo off after
+  // 0.7 s. If it kept holding the centre, every strip.show() of the
+  // eyes (briefly disables interrupts) would make it twitch and rattle.
   mode_ = (before == TailMode::Hold) ? TailMode::Rest : before;
   amp = 0;
   restSince = 0;

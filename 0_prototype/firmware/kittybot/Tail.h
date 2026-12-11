@@ -3,13 +3,13 @@
 
 enum class TailMode : uint8_t { Rest, Sway, Wag, WagFast, Hold };
 
-// Schwanz am SG90. Bewegt sich sinusförmig; in Ruhe wird der Servo abgeschaltet
-// (kein Brummen, kein Zucken, weniger Strom).
+// Tail on the SG90. Moves in a sine wave; at rest the servo is switched off
+// (no humming, no twitching, less current).
 namespace Tail {
 void begin();
 void update(uint32_t now);
 void setMode(TailMode m);
 TailMode mode();
-void holdCenter();  // Mittelstellung halten, zum Aufstecken des Horns
-void sweepTest();   // einmal ganz hin und her (blockiert ~4 s)
+void holdCenter();  // hold the centre, for fitting the horn
+void sweepTest();   // one full swing each way (blocks ~4 s)
 }  // namespace Tail

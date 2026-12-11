@@ -9,13 +9,13 @@ const uint16_t BLINK_MS = 220;
 
 Adafruit_NeoPixel strip(N, PIN_EYES, NEO_GRB + NEO_KHZ800);
 
-float ledX[N], ledY[N];  // Lage jeder LED im Ring, von vorn gesehen (x rechts, y oben)
-uint32_t shown[N];       // zuletzt gesendete Farben, um unnötige show() zu sparen
+float ledX[N], ledY[N];  // position of each LED in the ring, seen from the front (x right, y up)
+uint32_t shown[N];       // last colours sent, to skip needless show() calls
 
 Mood mood_ = Mood::Off;
-float gazeX = 0, gazeY = 0;  // aktuelle Blickrichtung
-float aimX = 0, aimY = 0;    // Ziel
-float lidTop = 1, lidBottom = 0;  // 0 = offen, 1 = ganz zu
+float gazeX = 0, gazeY = 0;  // current gaze direction
+float aimX = 0, aimY = 0;    // target
+float lidTop = 1, lidBottom = 0;  // 0 = open, 1 = fully closed
 bool autoBlink_ = true;
 bool blinking = false, blinkTwice = false;
 uint32_t blinkStart = 0, nextBlink = 0, lastFrame = 0;
@@ -42,7 +42,7 @@ void render(uint32_t now) {
       break;
     case Mood::Normal:
       break;
-    case Mood::Happy:  // nur der obere Bogen leuchtet: ^ ^
+    case Mood::Happy:  // only the upper arc lights up: ^ ^
       col = EYE_COLOR_HAPPY;
       wantBottom = 0.55f;
       glint = false;
@@ -51,7 +51,7 @@ void render(uint32_t now) {
       col = EYE_COLOR_SURPRISED;
       glint = false;
       break;
-    case Mood::Sleepy:  // halb geschlossen, langsames „Atmen“
+    case Mood::Sleepy:  // half closed, slow "breathing"
       col = EYE_COLOR_SLEEPY;
       wantTop = 0.6f;
       glint = false;
@@ -59,7 +59,7 @@ void render(uint32_t now) {
       break;
   }
 
-  // Lider und Blick gleiten weich zum Ziel
+  // Lids and gaze glide smoothly to the target
   lidTop += (wantTop - lidTop) * 0.2f;
   lidBottom += (wantBottom - lidBottom) * 0.2f;
   gazeX += (aimX - gazeX) * 0.18f;
@@ -82,8 +82,8 @@ void render(uint32_t now) {
     if (closed > top) top = closed;
   }
 
-  float topEdge = 1.15f - 2.3f * top;          // LEDs oberhalb sind vom Oberlid verdeckt
-  float bottomEdge = -1.15f + 2.3f * lidBottom;  // LEDs unterhalb vom Unterlid
+  float topEdge = 1.15f - 2.3f * top;          // LEDs above are covered by the upper lid
+  float bottomEdge = -1.15f + 2.3f * lidBottom;  // LEDs below by the lower lid
 
   float gm = sqrt(gazeX * gazeX + gazeY * gazeY);
   float nx = 0, ny = 0;
@@ -99,14 +99,14 @@ void render(uint32_t now) {
     float vis = clamp01((topEdge - y) * 3) * clamp01((y - bottomEdge) * 3) * bright;
     float r = col.r, g = col.g, b = col.b;
     if (glint && gm > 0.01f) {
-      float d = x * nx + y * ny;  // 1 = LED liegt genau in Blickrichtung
+      float d = x * nx + y * ny;  // 1 = LED lies exactly in the gaze direction
       if (d > 0) {
         float a = gm * d * d * d;
         r += (EYE_COLOR_GLINT.r - r) * a;
         g += (EYE_COLOR_GLINT.g - g) * a;
         b += (EYE_COLOR_GLINT.b - b) * a;
       } else {
-        vis *= 1 + 0.6f * gm * d;  // gegenüberliegende Seite dunkler
+        vis *= 1 + 0.6f * gm * d;  // opposite side darker
       }
     }
     uint32_t c = strip.Color(r * vis, g * vis, b * vis);
@@ -116,7 +116,7 @@ void render(uint32_t now) {
       changed = true;
     }
   }
-  // show() sperrt kurz die Interrupts (Servo kann zucken), daher nur bei Änderungen
+  // show() briefly disables interrupts (the servo may twitch), so only on changes
   if (changed) strip.show();
 }
 }  // namespace
@@ -150,14 +150,14 @@ void Eyes::update(uint32_t now) {
 }
 
 void Eyes::setMood(Mood m) {
-  if (m == Mood::Surprised) lidTop = lidBottom = 0;  // erschrocken: sofort weit auf
+  if (m == Mood::Surprised) lidTop = lidBottom = 0;  // surprised: wide open at once
   mood_ = m;
 }
 
 Mood Eyes::mood() { return mood_; }
 
 void Eyes::look(float side, float up) {
-  aimX = constrain(side, -1.0f, 1.0f);  // von vorn gesehen: links der Katze = rechts
+  aimX = constrain(side, -1.0f, 1.0f);  // seen from the front: the cat's left = right
   aimY = constrain(up, -1.0f, 1.0f);
 }
 

@@ -1,12 +1,12 @@
 #pragma once
 #include <Arduino.h>
 
-// Verhalten der Katze als Zustandsautomat (nicht blockierend).
+// The cat's behaviour as a state machine (non-blocking).
 //
-//   Aufwachen → Sitzen ──Hand vor die Schnauze──→ Freuen → Streunen
-//   Streunen ──Hindernis──→ Ausweichen → Streunen
-//   Streunen ──alle 15–40 s──→ Umschauen → Streunen
-//   Streunen ──nach 3 min──→ Schlafen ──Hand──→ Freuen → Streunen
+//   Wake → Sit ──hand in front of the snout──→ Happy → Roam
+//   Roam ──obstacle──→ Avoid → Roam
+//   Roam ──every 15–40 s──→ Pause (look around) → Roam
+//   Roam ──after 3 min──→ Nap ──hand──→ Happy → Roam
 namespace Behavior {
 void begin(uint32_t now);
 void update(uint32_t now);
@@ -14,7 +14,7 @@ void update(uint32_t now);
 void sit();
 void roam();
 void nap();
-void manual(char cmd);  // 'w' vor, 's' zurück, 'a' links, 'd' rechts, 'q' stopp
+void manual(char cmd);  // 'w' forward, 's' back, 'a' left, 'd' right, 'q' stop
 void changeSpeed(int deltaPercent);
 void printStatus(Print &out);
 }  // namespace Behavior

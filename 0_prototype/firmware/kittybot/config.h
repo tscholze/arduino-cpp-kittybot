@@ -1,14 +1,14 @@
 #pragma once
-// KittyBot – alle Einstellungen an einer Stelle.
-// Pinbelegung: siehe ../../wiring.md
+// KittyBot – all settings in one place.
+// Pin assignment: see ../../wiring.md
 
 #include <Arduino.h>
 
-// Version von Prototyp 0 (Hardware, Doku und Firmware gemeinsam)
+// Version of prototype 0 (hardware, docs and firmware together)
 #define KITTYBOT_VERSION "0.1"
 
-// Sprache der seriellen Ausgabe: 0 = Englisch (Standard), 1 = Deutsch.
-// Es wird nur eine Sprache einkompiliert, das kostet also keinen Speicher.
+// Language of the serial output: 0 = English (default), 1 = German.
+// Only one language is compiled in, so this costs no memory.
 #ifndef KITTYBOT_LANG_DE
 #define KITTYBOT_LANG_DE 0
 #endif
@@ -23,72 +23,72 @@ struct Rgb {
 };
 
 // ---------- Pins ----------
-const uint8_t PIN_EYES   = A0;  // DIN linkes Auge (über 330 Ω), rechtes Auge hängt an dessen DOUT
+const uint8_t PIN_EYES   = A0;  // DIN of the left eye (via 330 Ω), right eye hangs off its DOUT
 const uint8_t PIN_TRIG   = A1;  // HC-SR04 TRIG
 const uint8_t PIN_ECHO   = A2;  // HC-SR04 ECHO
-const uint8_t PIN_TAIL   = 9;   // Servo-Stecker SER1. Zuckt nichts: 10 probieren (Klone vertauschen das)
-const uint8_t PIN_RANDOM = A3;  // offen lassen, das Rauschen dient als Zufallsstartwert
+const uint8_t PIN_TAIL   = 9;   // servo header SER1. Nothing twitches? Try 10 (clones swap them)
+const uint8_t PIN_RANDOM = A3;  // leave open, its noise seeds the random generator
 
 // ---------- Start ----------
-// false: Die Katze sitzt nach dem Einschalten und wartet, bis du die Hand vor die Schnauze hältst.
-// true:  Sie fährt nach dem Aufwachen sofort los.
+// false: after power-on the cat sits and waits until you hold your hand in front of its snout.
+// true:  it drives off right after waking up.
 const bool AUTO_START = false;
 
-// ---------- Motoren (L293D: M3 = links, M4 = rechts) ----------
-// Ports 1–4 möglich. M1/M2 nutzen Timer 2 (D3/D11), M3/M4 Timer 0 (D5/D6).
+// ---------- Motors (L293D: M3 = left, M4 = right) ----------
+// Ports 1–4 possible. M1/M2 use Timer 2 (D3/D11), M3/M4 Timer 0 (D5/D6).
 const uint8_t MOTOR_LEFT_PORT  = 3;
 const uint8_t MOTOR_RIGHT_PORT = 4;
-const bool MOTOR_INVERT_LEFT   = false;  // dreht ein Rad falsch herum: auf true (oder Adern tauschen)
+const bool MOTOR_INVERT_LEFT   = false;  // a wheel turns the wrong way: set to true (or swap the wires)
 const bool MOTOR_INVERT_RIGHT  = false;
-const uint8_t MOTOR_TRIM_LEFT  = 100;    // %. Zieht die Katze nach rechts, links verringern
-const uint8_t MOTOR_TRIM_RIGHT = 100;    // %. Zieht sie nach links, rechts verringern
+const uint8_t MOTOR_TRIM_LEFT  = 100;    // %. Cat pulls to the right: lower the left one
+const uint8_t MOTOR_TRIM_RIGHT = 100;    // %. Cat pulls to the left: lower the right one
 
-// Tempo 0–255 (PWM). Hinter dem L293D bekommen die Motoren nur ~3–3,5 V.
-const int SPEED_CRUISE = 200;  // freie Fahrt
-const int SPEED_SLOW   = 140;  // kurz vor einem Hindernis
-const int SPEED_TURN   = 170;  // Drehen auf der Stelle
-const int SPEED_BACK   = 160;  // Zurücksetzen
-const int SPEED_MIN    = 100;  // darunter brummen die Motoren nur
-const int RAMP_STEP    = 12;   // Beschleunigung: PWM-Schritte pro 10 ms
+// Speed 0–255 (PWM). Behind the L293D the motors only get ~3–3.5 V.
+const int SPEED_CRUISE = 200;  // open floor
+const int SPEED_SLOW   = 140;  // close to an obstacle
+const int SPEED_TURN   = 170;  // turning on the spot
+const int SPEED_BACK   = 160;  // backing up
+const int SPEED_MIN    = 100;  // below this the motors only hum
+const int RAMP_STEP    = 12;   // acceleration: PWM steps per 10 ms
 
-// ---------- Abstände (cm) ----------
-const uint16_t DIST_AVOID   = 22;  // näher: anhalten und ausweichen
-const uint16_t DIST_SLOW    = 60;  // näher: langsamer werden
-const uint16_t DIST_CURIOUS = 40;  // im Sitzen: näher = neugierig, Schwanz wedelt
-const uint16_t DIST_HAND    = 10;  // Hand vor der Schnauze
-const uint16_t HAND_HOLD_MS = 800; // so lange halten, um die Katze zu wecken/zu starten
+// ---------- Distances (cm) ----------
+const uint16_t DIST_AVOID   = 22;  // closer: stop and avoid
+const uint16_t DIST_SLOW    = 60;  // closer: slow down
+const uint16_t DIST_CURIOUS = 40;  // while sitting: closer = curious, tail wags
+const uint16_t DIST_HAND    = 10;  // hand in front of the snout
+const uint16_t HAND_HOLD_MS = 800; // hold this long to wake/start the cat
 
-// ---------- Zeiten (ms) ----------
+// ---------- Times (ms) ----------
 const uint16_t AVOID_STOP_MS  = 250;
 const uint16_t AVOID_BACK_MS  = 450;
 const uint16_t TURN_MIN_MS    = 350;
 const uint16_t TURN_MAX_MS    = 800;
-const uint16_t TURN_EXTRA_MS  = 700;     // zusätzlich, wenn sie in einer Ecke festhängt
-const uint32_t PAUSE_MIN_MS   = 15000;   // zwischendurch anhalten und umschauen
+const uint16_t TURN_EXTRA_MS  = 700;     // extra when stuck in a corner
+const uint32_t PAUSE_MIN_MS   = 15000;   // stop now and then and look around
 const uint32_t PAUSE_MAX_MS   = 40000;
-const uint32_t ROAM_MAX_MS    = 180000;  // nach 3 min Streunen macht sie ein Nickerchen (spart Akku)
-const uint16_t MANUAL_MS      = 600;     // so lange fährt ein Handbefehl (w/a/s/d)
+const uint32_t ROAM_MAX_MS    = 180000;  // after 3 min of roaming the cat takes a nap (saves battery)
+const uint16_t MANUAL_MS      = 600;     // how long a manual command (w/a/s/d) drives
 
-// ---------- Ultraschall ----------
-const uint16_t SONAR_INTERVAL_MS = 60;     // HC-SR04 braucht ≥ 60 ms zwischen zwei Messungen
-const uint32_t SONAR_TIMEOUT_US  = 15000;  // ≈ 2,5 m
-const uint16_t SONAR_FAR         = 999;    // „nichts in Sicht“
+// ---------- Ultrasonic ----------
+const uint16_t SONAR_INTERVAL_MS = 60;     // HC-SR04 needs ≥ 60 ms between two measurements
+const uint32_t SONAR_TIMEOUT_US  = 15000;  // ≈ 2.5 m
+const uint16_t SONAR_FAR         = 999;    // "nothing in sight"
 
-// ---------- Augen (2 × NeoPixel-Ring mit 8 LEDs) ----------
+// ---------- Eyes (2 × NeoPixel ring with 8 LEDs) ----------
 const uint8_t EYE_LEDS       = 8;
-const uint8_t EYE_BRIGHTNESS = 70;  // 0–255. ~27 %: Die Ringe hängen am 5V des UNO (USB, 500 mA). Nicht viel höher, 16 LEDs ziehen sonst bis 1 A
-// Lage der LED 0 je Ring, von vorn gesehen: Grad im Uhrzeigersinn, 0 = oben.
-// Mit dem Augentest (Befehl „e“) prüfen: LED 0 leuchtet rot, LED 1 grün.
-const int16_t EYE_LED0_ANGLE[2] = {0, 0};        // {linkes Auge, rechtes Auge}
-const bool    EYE_CLOCKWISE[2]  = {true, true};  // läuft Rot → Grün im Uhrzeigersinn?
+const uint8_t EYE_BRIGHTNESS = 70;  // 0–255. ~27 %: the rings run on the UNO's 5V (USB, 500 mA). Not much higher, or 16 LEDs draw up to 1 A
+// Position of LED 0 on each ring, seen from the front: degrees clockwise, 0 = top.
+// Check with the eye test (command 'e'): LED 0 lights red, LED 1 green.
+const int16_t EYE_LED0_ANGLE[2] = {0, 0};        // {left eye, right eye}
+const bool    EYE_CLOCKWISE[2]  = {true, true};  // does red → green run clockwise?
 
-const Rgb EYE_COLOR_NORMAL    = {110, 255, 20};   // katzengrün
-const Rgb EYE_COLOR_GLINT     = {255, 255, 210};  // Lichtpunkt in Blickrichtung
-const Rgb EYE_COLOR_HAPPY     = {255, 70, 120};   // rosa
-const Rgb EYE_COLOR_SURPRISED = {255, 50, 0};     // orange-rot
-const Rgb EYE_COLOR_SLEEPY    = {40, 80, 255};    // blau
+const Rgb EYE_COLOR_NORMAL    = {110, 255, 20};   // cat green
+const Rgb EYE_COLOR_GLINT     = {255, 255, 210};  // glint in the gaze direction
+const Rgb EYE_COLOR_HAPPY     = {255, 70, 120};   // pink
+const Rgb EYE_COLOR_SURPRISED = {255, 50, 0};     // orange-red
+const Rgb EYE_COLOR_SLEEPY    = {40, 80, 255};    // blue
 
-// ---------- Schwanz (SG90, optional) ----------
-const bool    TAIL_ENABLED = true;  // false, solange nur der Servo-Dummy eingebaut ist
-const uint8_t TAIL_CENTER  = 90;    // Mittelstellung in Grad
-const uint8_t TAIL_SWING   = 35;    // maximaler Ausschlag ± Grad
+// ---------- Tail (SG90, optional) ----------
+const bool    TAIL_ENABLED = true;  // false while only the servo dummy is fitted
+const uint8_t TAIL_CENTER  = 90;    // centre position in degrees
+const uint8_t TAIL_SWING   = 35;    // maximum swing ± degrees

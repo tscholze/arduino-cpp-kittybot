@@ -1,7 +1,7 @@
 #pragma once
 #include <Arduino.h>
 
-// Befehle über den seriellen Monitor (115200 Baud), Übersicht mit „h“.
+// Commands via the serial monitor (115200 baud), list with 'h'.
 namespace Console {
 void begin();
 void update();

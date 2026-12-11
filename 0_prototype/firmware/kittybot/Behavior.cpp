@@ -13,9 +13,9 @@ uint8_t phase = 0;
 uint32_t phaseSince = 0, phaseLen = 0;
 uint32_t roamStart = 0, nextPause = 0, nextGlance = 0, lastAvoid = 0;
 uint32_t handSince = 0, manualUntil = 0;
-int8_t turnDir = 1;        // +1 = links drehen, -1 = rechts
-uint8_t avoidTurns = 0;    // Drehversuche im aktuellen Ausweichen
-uint8_t avoidStreak = 0;   // Ausweichen kurz hintereinander (Ecke)
+int8_t turnDir = 1;        // +1 = turn left, -1 = right
+uint8_t avoidTurns = 0;    // turn attempts in the current avoid
+uint8_t avoidStreak = 0;   // avoids in quick succession (corner)
 bool manualForward = false;
 uint8_t speedPct = 100;
 
@@ -33,7 +33,7 @@ int scaled(int v) { return (long)v * speedPct / 100; }
 void drive(int l, int r) { Drive::set(scaled(l), scaled(r)); }
 void turn(int8_t dir) { drive(-dir * SPEED_TURN, dir * SPEED_TURN); }
 
-// Hand (oder Pfote) wird DIST_HAND cm vor der Schnauze gehalten?
+// Is a hand (or paw) held DIST_HAND cm in front of the snout?
 bool handHeld(uint32_t now) {
   if (Sonar::cm() <= DIST_HAND) {
     if (!handSince) handSince = now | 1;
@@ -98,7 +98,7 @@ void enter(State s, uint32_t now) {
       Eyes::setMood(Mood::Surprised);
       Eyes::look(0, 0);
       Tail::setMode(TailMode::WagFast);
-      // In einer Ecke immer in dieselbe Richtung weiterdrehen, sonst zufällig
+      // In a corner keep turning the same way, otherwise random
       avoidStreak = (now - lastAvoid < 4000) ? avoidStreak + 1 : 0;
       if (avoidStreak == 0) turnDir = random(2) ? 1 : -1;
       lastAvoid = now;
@@ -128,11 +128,11 @@ void startRoaming(uint32_t now) {
   enter(State::Roam, now);
 }
 
-// ---------- Zustände ----------
+// ---------- States ----------
 
 void updateWake(uint32_t now) {
   if (!phaseDone(now)) return;
-  if (phase == 0) {  // Augen gehen auf
+  if (phase == 0) {  // eyes open
     Eyes::setMood(Mood::Normal);
     Eyes::blink();
     setPhase(1, now, 900);
@@ -154,7 +154,7 @@ void updateSit(uint32_t now) {
     enter(State::Happy, now);
     return;
   }
-  if (Sonar::cm() < DIST_CURIOUS) {  // jemand kommt näher: hinschauen, wedeln
+  if (Sonar::cm() < DIST_CURIOUS) {  // someone comes closer: look, wag
     Eyes::look(0, 0.15f);
     Tail::setMode(TailMode::Wag);
     nextGlance = now + 1500;
@@ -166,7 +166,7 @@ void updateSit(uint32_t now) {
 
 void updateHappy(uint32_t now) {
   if (!phaseDone(now)) return;
-  if (phase < 6) {  // Freudentänzchen: 3× links-rechts
+  if (phase < 6) {  // happy dance: 3× left-right
     turn(phase % 2 ? -1 : 1);
     setPhase(phase + 1, now, 160);
   } else if (phase == 6) {
@@ -186,9 +186,9 @@ void updateRoam(uint32_t now) {
   int v = SPEED_CRUISE;
   if (d < DIST_SLOW) {
     v = map(d, DIST_AVOID, DIST_SLOW, SPEED_SLOW, SPEED_CRUISE);
-    Eyes::look(0, 0);  // auf das Hindernis konzentrieren
+    Eyes::look(0, 0);  // focus on the obstacle
   } else {
-    Eyes::look(0.45f * sin(now * 0.0011f), 0.1f + 0.15f * sin(now * 0.0007f));  // umherschauen
+    Eyes::look(0.45f * sin(now * 0.0011f), 0.1f + 0.15f * sin(now * 0.0007f));  // look around
   }
   drive(v, v);
   if (reached(nextPause, now)) enter(State::Pause, now);
@@ -198,8 +198,8 @@ void updateRoam(uint32_t now) {
 void updatePause(uint32_t now) {
   if (!phaseDone(now)) return;
   switch (phase) {
-    case 0: Eyes::look(0.9f, 0.1f);  setPhase(1, now, 800); break;  // nach links
-    case 1: Eyes::look(-0.9f, 0.1f); setPhase(2, now, 900); break;  // nach rechts
+    case 0: Eyes::look(0.9f, 0.1f);  setPhase(1, now, 800); break;  // to the left
+    case 1: Eyes::look(-0.9f, 0.1f); setPhase(2, now, 900); break;  // to the right
     case 2: Eyes::look(0, 0); Eyes::blink(); setPhase(3, now, 600); break;
     default: enter(State::Roam, now); break;
   }
@@ -208,29 +208,29 @@ void updatePause(uint32_t now) {
 void updateAvoid(uint32_t now) {
   if (!phaseDone(now)) return;
   switch (phase) {
-    case 0: {  // erschrocken stehen bleiben, dann zurücksetzen
+    case 0: {  // stop in surprise, then back up
       Eyes::setMood(Mood::Normal);
       Eyes::look(turnDir * 0.9f, 0);
       drive(-SPEED_BACK, -SPEED_BACK);
       setPhase(1, now, AVOID_BACK_MS);
       break;
     }
-    case 1: {  // wegdrehen
+    case 1: {  // turn away
       uint32_t len = random(TURN_MIN_MS, TURN_MAX_MS);
       if (avoidStreak >= 3) len += TURN_EXTRA_MS;
       turn(turnDir);
       setPhase(2, now, len);
       break;
     }
-    case 2:  // anhalten, Sensor ein paar Messungen machen lassen
+    case 2:  // stop, let the sensor take a few readings
       Drive::stop();
       setPhase(3, now, 250);
       break;
-    default:  // frei? sonst weiterdrehen
+    default:  // clear? otherwise keep turning
       if (Sonar::cm() >= DIST_AVOID + 15) {
         enter(State::Roam, now);
       } else if (++avoidTurns > 8) {
-        enter(State::Sit, now);  // ringsum zu: aufgeben und warten
+        enter(State::Sit, now);  // blocked all around: give up and wait
       } else {
         turn(turnDir);
         setPhase(2, now, 300);
@@ -249,7 +249,7 @@ void updateManual(uint32_t now) {
     manualUntil = 0;
     manualForward = false;
   }
-  if (manualForward && Sonar::cm() < DIST_AVOID) {  // Schutz auch im Handbetrieb
+  if (manualForward && Sonar::cm() < DIST_AVOID) {  // protection in manual mode too
     Drive::halt();
     manualForward = false;
     Eyes::setMood(Mood::Surprised);

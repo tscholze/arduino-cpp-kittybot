@@ -25,8 +25,8 @@ uint16_t Sonar::measureOnce() {
   delayMicroseconds(10);
   digitalWrite(PIN_TRIG, LOW);
   unsigned long us = pulseIn(PIN_ECHO, HIGH, SONAR_TIMEOUT_US);
-  if (us == 0) return SONAR_FAR;  // kein Echo = nichts in Reichweite
-  return us / 58;                 // Schall: 58 µs pro cm hin und zurück
+  if (us == 0) return SONAR_FAR;  // no echo = nothing in range
+  return us / 58;                 // sound: 58 µs per cm there and back
 }
 
 void Sonar::update(uint32_t now) {

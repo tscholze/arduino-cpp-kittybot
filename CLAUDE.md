@@ -17,7 +17,7 @@ arduino-cli upload  --fqbn arduino:avr:uno -p /dev/cu.usbserial-XXXX kittybot
 arduino-cli monitor -p /dev/cu.usbserial-XXXX -c baudrate=115200
 ```
 
-There are no automated tests. "Testing" is compiling, plus the on-device test commands in the serial console (`u` sonar, `e` eyes, `m` motors, `t`/`z` tail, `i` status). Compiling is the only check available without hardware. Keep an eye on flash/RAM (v0.1: ~19.4 KB flash / 629 B RAM on an ATmega328P); the firmware README states these numbers, so update them when they change noticeably.
+There are no automated tests. "Testing" is compiling, plus the on-device test commands in the serial console (`u` sonar, `e` eyes, `m` motors, `t`/`z` tail, `i` status). Compiling is the only check available without hardware. Keep an eye on flash/RAM (v0.1: ~19.4 KB flash / 646 B RAM on an ATmega328P); the firmware README states these numbers, so update them when they change noticeably.
 
 ## Firmware architecture
 
@@ -30,7 +30,7 @@ There are no automated tests. "Testing" is compiling, plus the on-device test co
 
 ## Language conventions
 
-- **Code comments are German.** Identifiers are English.
+- **Code comments and identifiers are English.**
 - **Serial output** goes through `F(TXT("english", "deutsch"))`. `KITTYBOT_LANG_DE` in `config.h` picks one language at compile time. Every new user-facing string needs both variants and should stay in flash via `F()`.
 - **Every doc exists twice**: `X.md` (English) and `X_De.md` (German), and likewise images/SVGs with a `_De` suffix. Changes to one must be mirrored in the other: READMEs, CHANGELOG, assembly, wiring, firmware README, LICENSE.
 - Version `KITTYBOT_VERSION` in `config.h` covers hardware, docs and firmware together. It also appears in the README banner line and the CHANGELOG.

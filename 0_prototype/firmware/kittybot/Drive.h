@@ -1,15 +1,15 @@
 #pragma once
 #include <Arduino.h>
 
-// Antrieb: zwei TT-Motoren am L293D-Shield (M3 links, M4 rechts).
-// Geschwindigkeiten -255 … 255, positiv = vorwärts.
+// Drive: two TT motors on the L293D shield (M3 left, M4 right).
+// Speeds -255 … 255, positive = forward.
 namespace Drive {
 void begin();
-void update(uint32_t now);         // sanftes Beschleunigen, alle 10 ms
-void set(int left, int right);     // Zielwerte, werden angefahren
-void stop();                       // sanft auf 0
-void halt();                       // sofort aus
-void runRaw(int left, int right);  // sofort, ohne Rampe (für Tests)
+void update(uint32_t now);         // smooth acceleration, every 10 ms
+void set(int left, int right);     // target values, ramped towards
+void stop();                       // smoothly to 0
+void halt();                       // off at once
+void runRaw(int left, int right);  // at once, without ramp (for tests)
 int left();
 int right();
 }  // namespace Drive
