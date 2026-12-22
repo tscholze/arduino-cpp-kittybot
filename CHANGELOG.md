@@ -4,6 +4,14 @@
 
 KittyBot is a prototype. Every version may change parts, wiring and firmware without staying compatible.
 
+## 0.2 – Prototype 1 (in preparation)
+
+In [`1_prototype/`](1_prototype/README.md). Nothing to build yet.
+
+- **Plan:** goals, open decisions, measuring checklist and roadmap; [lessons learned](1_prototype/lessons_learned.md) from v0.1.
+- **Starting point:** CAD and firmware copied from v0.1, the firmware reports itself as `0.2-dev`.
+- **Tools:** the scripts for print plates, pictures, drawings and banners are now in the repo.
+
 ## 0.1 – Prototype 0 (2026-12-09)
 
 The first complete prototype, in [`0_prototype/`](0_prototype/).

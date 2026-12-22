@@ -8,7 +8,7 @@ Das Projekt steht unter zwei Lizenzen:
 
 | Was | Lizenz |
 |---|---|
-| **Firmware**: alles in `0_prototype/firmware/` | [MIT](0_prototype/firmware/LICENSE) |
+| **Firmware**: alles in `0_prototype/firmware/` und `1_prototype/firmware/` | [MIT](0_prototype/firmware/LICENSE) |
 | **Alles andere**: 3D-Modelle (`.sc`, `.step`, `.stl`, `.3mf`), Anleitungen, Verdrahtungsplan, Bilder | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 
 ## CC BY-NC-SA 4.0 – kurz gesagt

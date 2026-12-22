@@ -122,7 +122,9 @@ KittyBot versteht Befehle aus einem Buchstaben über USB. Damit kannst du sie st
 
 ## 🔮 Wie es weitergeht
 
-Das hier ist **Prototyp 0, Version 0.1**. Künftige Versionen kommen daneben in neue Ordner und können ganz anders aussehen. Rechne mit neu konstruierten Teilen, anderer Elektronik, neuen Funktionen und Änderungen, die alles Bisherige brechen. Nichts hier ist endgültig, und nichts bleibt garantiert kompatibel.
+Das hier ist **Prototyp 0, Version 0.1**. **Version 0.2 wird gerade vorbereitet**, in [`1_prototype/`](1_prototype/README_De.md): im Großen und Ganzen dieselbe Katze, aber einfacher zu bauen, mit einem Schalter für alles und besserem Fahrverhalten. Was wir aus v0.1 gelernt haben, steht in den [Lessons Learned](1_prototype/lessons_learned_De.md).
+
+Jede Version bekommt einen eigenen Ordner und kann ganz anders aussehen. Rechne mit neu konstruierten Teilen, anderer Elektronik, neuen Funktionen und Änderungen, die alles Bisherige brechen. Nichts hier ist endgültig, und nichts bleibt garantiert kompatibel.
 
 ## 📄 Lizenz
 

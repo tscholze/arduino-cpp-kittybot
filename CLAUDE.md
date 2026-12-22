@@ -4,16 +4,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-KittyBot: a 3D-printed robot cat (Arduino UNO + L293D motor shield, HC-SR04 "snout", 2× NeoPixel-ring eyes, SG90 tail servo). The repo holds CAD, print files, build docs and firmware. Everything for the current prototype lives in `0_prototype/`; future prototypes go into **new sibling folders** (e.g. `1_prototype/`) and are not expected to stay compatible.
+KittyBot: a 3D-printed robot cat (Arduino UNO + L293D motor shield, HC-SR04 "snout", 2× NeoPixel-ring eyes, SG90 tail servo). The repo holds CAD, print files, build docs and firmware. Every prototype has its **own folder** and is not expected to stay compatible with the others:
+
+- `0_prototype/`: v0.1, **released and frozen**. Only fix mistakes there; never move the `v0.1` tag.
+- `1_prototype/`: v0.2, **in development**. New work goes here. Read `README.md` (goals, open decisions, roadmap) and `lessons_learned.md` first. STLs, plates, pictures and guides are only made once the CAD is finished.
 
 ## Firmware: build & upload
 
-Sketch: `0_prototype/firmware/kittybot/` (run commands from `0_prototype/firmware/`). Libraries: **Adafruit Motor Shield library v1** (`AFMotor.h`, *not* V2), Adafruit NeoPixel, Servo.
+Sketch: `1_prototype/firmware/kittybot/` (run commands from `1_prototype/firmware/`; v0.1 is the same in `0_prototype/firmware/`). Libraries: **Adafruit Motor Shield library v1** (`AFMotor.h`, *not* V2), Adafruit NeoPixel, Servo.
 
 ```bash
 arduino-cli lib install "Adafruit Motor Shield library" "Adafruit NeoPixel" "Servo"
 arduino-cli compile --fqbn arduino:avr:uno kittybot
-arduino-cli upload  --fqbn arduino:avr:uno -p /dev/cu.usbserial-XXXX kittybot
+arduino-cli compile --upload --fqbn arduino:avr:uno -p /dev/cu.usbserial-XXXX kittybot   # plain "upload" sends the last build
 arduino-cli monitor -p /dev/cu.usbserial-XXXX -c baudrate=115200
 ```
 
@@ -37,8 +40,10 @@ There are no automated tests. "Testing" is compiling, plus the on-device test co
 
 ## Non-code assets
 
-`*.sc` (SolidCraft CAD, the parametric source of truth), `*.step`, `*.stl`, `*.3mf` and `*.png` are binary (see `.gitattributes`); don't try to edit or diff them. The SolidCraft model uses German feature/body names. Pin assignments are documented in `0_prototype/wiring.md`, which must match `config.h`.
+`*.sc` (SolidCraft CAD, the parametric source of truth), `*.step`, `*.stl`, `*.3mf` and `*.png` are binary (see `.gitattributes`); don't try to edit or diff them. The SolidCraft model uses German feature/body names. Pin assignments are documented in `0_prototype/wiring.md`, which must match `config.h` (v0.2 uses the same pins until it gets its own `wiring.md`).
+
+`1_prototype/tools/` holds the scripts that generate the 3MF, build-guide pictures, drawings and banners (see its README). Keep generator scripts there, not in temporary folders.
 
 ## Licensing
 
-Firmware is MIT (`0_prototype/firmware/LICENSE`, SPDX header in `kittybot.ino`); CAD, docs and images are CC BY-NC-SA 4.0.
+Firmware is MIT (`firmware/LICENSE` in each prototype, SPDX header in `kittybot.ino`); CAD, docs and images are CC BY-NC-SA 4.0.

@@ -122,7 +122,9 @@ KittyBot listens to one-letter commands over USB. You can use them to steer it, 
 
 ## 🔮 What's next
 
-This is **prototype 0, version 0.1**. Future versions will live next to it in new folders and may look very different. Expect redesigned parts, other electronics, new features and breaking changes everywhere. Nothing here is final, and nothing is guaranteed to stay compatible.
+This is **prototype 0, version 0.1**. **Version 0.2 is being prepared** in [`1_prototype/`](1_prototype/README.md): roughly the same cat, but easier to build, with one switch for everything and better driving. What we learned from v0.1 is in the [lessons learned](1_prototype/lessons_learned.md).
+
+Every version gets its own folder and may look very different. Expect redesigned parts, other electronics, new features and breaking changes everywhere. Nothing here is final, and nothing is guaranteed to stay compatible.
 
 ## 📄 License
 
