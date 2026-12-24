@@ -1,33 +1,40 @@
 #include "Tail.h"
 #include "config.h"
-#include <Servo.h>
 
 namespace {
-Servo servo;
+bool attached = false;  // pulses on?
 TailMode mode_ = TailMode::Rest;
 float amp = 0;    // current swing in degrees
 float phase = 0;  // oscillation phase
 int lastAngle = -1;
 uint32_t lastUpdate = 0, restSince = 0;
 
+const uint16_t SWEEP_MS = 4000;
+uint32_t sweepStart = 0;
+
 void attach() {
-  if (!servo.attached()) {
-    servo.attach(PIN_TAIL);
-    lastAngle = -1;
-  }
+  if (attached) return;
+  attached = true;
+  lastAngle = -1;
+}
+
+void detach() {
+  ledcWrite(PIN_TAIL, 0);  // no pulses: the servo lets go
+  attached = false;
 }
 
 void writeAngle(int a) {
   a = constrain(a, TAIL_CENTER - TAIL_SWING, TAIL_CENTER + TAIL_SWING);
-  if (a != lastAngle) {
-    servo.write(a);
-    lastAngle = a;
-  }
+  if (a == lastAngle) return;
+  lastAngle = a;
+  uint32_t us = 544 + (uint32_t)a * (2400 - 544) / 180;
+  ledcWrite(PIN_TAIL, us * 16384 / 20000);  // 50 Hz, 14 bit
 }
 }  // namespace
 
 void Tail::begin() {
   if (!TAIL_ENABLED) return;
+  ledcAttachChannel(PIN_TAIL, 50, 14, PWM_CH_TAIL);
   attach();
   writeAngle(TAIL_CENTER);
   lastUpdate = millis();
@@ -54,6 +61,16 @@ void Tail::update(uint32_t now) {
     amp = 0;
     return;
   }
+  if (mode_ == TailMode::Sweep) {
+    float t = (now - sweepStart) / (float)SWEEP_MS;
+    if (t < 1) {
+      attach();
+      writeAngle(TAIL_CENTER + (int)round(TAIL_SWING * sin(t * TWO_PI)));
+      return;
+    }
+    mode_ = TailMode::Rest;
+    amp = 0;
+  }
 
   float want = 0, period = 2600;
   switch (mode_) {
@@ -67,10 +84,10 @@ void Tail::update(uint32_t now) {
   if (phase >= TWO_PI) phase -= TWO_PI;
 
   if (mode_ == TailMode::Rest && amp < 0.6f) {
-    if (!servo.attached()) return;
+    if (!attached) return;
     writeAngle(TAIL_CENTER);
     if (!restSince) restSince = now;
-    else if (now - restSince > 700) servo.detach();  // at rest: servo unpowered
+    else if (now - restSince > 700) detach();  // at rest: servo unpowered
     return;
   }
   attach();
@@ -86,15 +103,7 @@ void Tail::holdCenter() {
 
 void Tail::sweepTest() {
   if (!TAIL_ENABLED) return;
-  TailMode before = mode_;
-  attach();
-  for (int a = TAIL_CENTER; a <= TAIL_CENTER + TAIL_SWING; a++) { writeAngle(a); delay(25); }
-  for (int a = TAIL_CENTER + TAIL_SWING; a >= TAIL_CENTER - TAIL_SWING; a--) { writeAngle(a); delay(25); }
-  for (int a = TAIL_CENTER - TAIL_SWING; a <= TAIL_CENTER; a++) { writeAngle(a); delay(25); }
-  // Then back to the previous mode. At rest update() switches the servo off after
-  // 0.7 s. If it kept holding the centre, every strip.show() of the
-  // eyes (briefly disables interrupts) would make it twitch and rattle.
-  mode_ = (before == TailMode::Hold) ? TailMode::Rest : before;
-  amp = 0;
+  mode_ = TailMode::Sweep;
+  sweepStart = millis();
   restSince = 0;
 }

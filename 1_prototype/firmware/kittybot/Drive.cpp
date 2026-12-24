@@ -1,20 +1,14 @@
 #include "Drive.h"
 #include "config.h"
-#include <AFMotor.h>
 
 namespace {
-// 1 kHz PWM: more torque at low speed than 8/64 kHz (the L293D switches slowly).
-// M1/M2 run on Timer 2, M3/M4 on Timer 0 (where AFMotor leaves the prescaler, and so millis(), alone).
-constexpr uint8_t pwmFreq(uint8_t port) { return port <= 2 ? MOTOR12_1KHZ : MOTOR34_1KHZ; }
-AF_DCMotor motorL(MOTOR_LEFT_PORT, pwmFreq(MOTOR_LEFT_PORT));
-AF_DCMotor motorR(MOTOR_RIGHT_PORT, pwmFreq(MOTOR_RIGHT_PORT));
-
 int targetL = 0, targetR = 0;
 int currentL = 0, currentR = 0;
-int outL = 9999, outR = 9999;  // last values sent to the shield
-uint32_t lastStep = 0;
+int outL = 9999, outR = 9999;  // last values sent to the driver
+uint32_t lastStep = 0, lastMoving = 0;
 
 int sign(int v) { return v > 0 ? 1 : (v < 0 ? -1 : 0); }
+int limit(int v) { return constrain(v, -SPEED_MAX, SPEED_MAX); }
 
 int rampStep(int cur, int target) {
   if (cur == target) return cur;
@@ -29,28 +23,41 @@ int rampStep(int cur, int target) {
   return cur;
 }
 
-void apply(AF_DCMotor &motor, int value, bool invert, uint8_t trim, int &out) {
-  long v = (long)value * trim / 100;
+// DRV8833 in "slow decay": one input stays HIGH, the other one gets the inverted PWM.
+// This gives far more even torque at low speed than PWM against LOW.
+void apply(const uint8_t pins[2], int value, bool invert, uint8_t trim, int &out) {
+  int v = value * trim / 100;
   if (invert) v = -v;
-  v = constrain(v, -255L, 255L);
   if (v == out) return;
   out = v;
-  if (v == 0) {
-    motor.setSpeed(0);
-    motor.run(RELEASE);
+  if (v == 0) {  // both LOW: motor coasts
+    ledcWrite(pins[0], 0);
+    ledcWrite(pins[1], 0);
   } else {
-    motor.setSpeed(abs(v));
-    motor.run(v > 0 ? FORWARD : BACKWARD);
+    ledcWrite(pins[v > 0 ? 0 : 1], 255);
+    ledcWrite(pins[v > 0 ? 1 : 0], 255 - abs(v));
   }
 }
 
 void applyBoth() {
-  apply(motorL, currentL, MOTOR_INVERT_LEFT, MOTOR_TRIM_LEFT, outL);
-  apply(motorR, currentR, MOTOR_INVERT_RIGHT, MOTOR_TRIM_RIGHT, outR);
+  if (currentL || currentR) {
+    digitalWrite(PIN_MOTOR_SLEEP, HIGH);
+    lastMoving = millis();
+  }
+  apply(PIN_MOTOR_L, currentL, MOTOR_INVERT_LEFT, MOTOR_TRIM_LEFT, outL);
+  apply(PIN_MOTOR_R, currentR, MOTOR_INVERT_RIGHT, MOTOR_TRIM_RIGHT, outR);
 }
 }  // namespace
 
-void Drive::begin() { halt(); }
+void Drive::begin() {
+  pinMode(PIN_MOTOR_SLEEP, OUTPUT);
+  digitalWrite(PIN_MOTOR_SLEEP, LOW);
+  for (uint8_t i = 0; i < 2; i++) {
+    ledcAttachChannel(PIN_MOTOR_L[i], MOTOR_PWM_HZ, 8, PWM_CH_MOTOR + i);
+    ledcAttachChannel(PIN_MOTOR_R[i], MOTOR_PWM_HZ, 8, PWM_CH_MOTOR + 2 + i);
+  }
+  halt();
+}
 
 void Drive::update(uint32_t now) {
   if (now - lastStep < 10) return;
@@ -58,11 +65,12 @@ void Drive::update(uint32_t now) {
   currentL = rampStep(currentL, targetL);
   currentR = rampStep(currentR, targetR);
   applyBoth();
+  if (!currentL && !currentR && now - lastMoving > MOTOR_SLEEP_MS) digitalWrite(PIN_MOTOR_SLEEP, LOW);
 }
 
 void Drive::set(int left, int right) {
-  targetL = constrain(left, -255, 255);
-  targetR = constrain(right, -255, 255);
+  targetL = limit(left);
+  targetR = limit(right);
 }
 
 void Drive::stop() { set(0, 0); }
@@ -70,8 +78,8 @@ void Drive::stop() { set(0, 0); }
 void Drive::halt() { runRaw(0, 0); }
 
 void Drive::runRaw(int left, int right) {
-  targetL = currentL = constrain(left, -255, 255);
-  targetR = currentR = constrain(right, -255, 255);
+  targetL = currentL = limit(left);
+  targetR = currentR = limit(right);
   applyBoth();
 }
 

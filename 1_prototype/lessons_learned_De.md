@@ -25,8 +25,8 @@ Was Bau und Betrieb von v0.1 gezeigt haben und was v0.2 daraus macht. Die Kürze
 | M6 | Seitenwände am Akkuhalter waren immer im Weg | Offener Halter mit Sockeln bleibt |
 | M7 | Der Lochabstand der Sockel am Akku-Shield (93 × 23 mm) ist nur geschätzt | Nachmessen (siehe Checkliste im Plan) |
 | M8 | Die Halter sind für Räder mit Ø 65 ausgelegt, montiert sind Ø 59,8. Die Katze neigt sich deshalb etwa 1,5° nach vorne | Achshöhe für Ø 59,8 auslegen |
-| M9 | Die Stahlkugel passte nicht, stattdessen kam eine gedruckte Gleitkufe. Auf glattem Boden gleitet sie gut, auf Teppich bremst sie | Entscheiden: Kufe behalten oder Kugel messen und die Kugelrolle richtig bauen |
-| M10 | Der Schwanz ließ sich nicht am Servo befestigen: Schlitz zu schmal, Schraubloch nicht durchgehend | Horntasche und Durchgangsloch aus dem letzten v0.1-Stand übernehmen |
+| M9 | Die Stahlkugel passte nicht, stattdessen kam eine gedruckte Gleitkufe. Auf glattem Boden gleitet sie gut, auf Teppich bremst sie | **Entschieden:** Kufe bleibt, die Katze fährt auf glattem Boden |
+| M10 | Der Schwanz ließ sich nicht am Servo befestigen: Schlitz zu schmal, Schraubloch nicht durchgehend | Gliederschwanz am SG90. Horntasche und Durchgangsloch übernehmen |
 | M11 | Durch den Halskanal (10 × 16 mm) passen nur einzelne Dupont-Stecker | So groß machen, dass der komplette Kopfstecker durchpasst |
 
 ## Elektronik
@@ -34,12 +34,12 @@ Was Bau und Betrieb von v0.1 gezeigt haben und was v0.2 daraus macht. Die Kürze
 | Nr. | Was bei v0.1 passiert ist | v0.2 |
 |---|---|---|
 | E1 | Bei ausgeschaltetem Akku-Shield leuchtete die Power-LED des Motorshields weiter. Der Schalter trennt vermutlich nur USB-A, nicht die 5V-Pins. So leert sich die Zelle langsam | **Ein Schalter, der alles ausschaltet** |
-| E2 | Der L293D verliert etwa 1,5–2 V. Die Motoren bekommen nur ~3–3,5 V | Empfehlung: Motorshield mit TB6612 (Typ Motor Shield V2), Verlust nur etwa 0,3–0,5 V |
-| E3 | Das L293D-Shield belegt D4–D8 und D12, und seine PWM teilt sich einen Timer mit `millis()` | Ein Shield vom Typ V2 braucht nur I²C (A4/A5) |
-| E4 | Ringe, Sensor und Servo hängen gemeinsam am 5V des UNO hinter einer 500-mA-Sicherung. Augen bei 27 % plus bewegter Servo kommen nah heran | Servo direkt aus den 5 V vom Akku versorgen. Von Anfang an einplanen |
-| E5 | Die Motoren lassen sich nicht über den UNO versorgen: USB ist auf 500 mA begrenzt, und an VIN liegt bei USB-Betrieb fast nichts an | Eine eigene Motorversorgung bleibt Pflicht |
+| E2 | Der L293D verliert etwa 1,5–2 V. Die Motoren bekommen nur ~3–3,5 V | **Entschieden:** DRV8833, verliert etwa 0,1–0,2 V |
+| E3 | Das L293D-Shield belegt D4–D8 und D12, und seine PWM teilt sich einen Timer mit `millis()` | Erledigt: Der ESP32-S3 hat genug Pins und Hardware-PWM für jeden Motor |
+| E4 | Ringe, Sensor und Servo hängen gemeinsam am 5V des UNO hinter einer 500-mA-Sicherung. Augen bei 27 % plus bewegter Servo kommen nah heran | Servo, LEDs und Motoren hängen direkt an der 5-V-Schiene, der ESP32 über eine Diode |
+| E5 | Die Motoren lassen sich nicht über den UNO versorgen: USB ist auf 500 mA begrenzt, und an VIN liegt bei USB-Betrieb fast nichts an | Eine eigene Motorversorgung bleibt Pflicht: Akku → 5-V-Schiene → DRV8833 |
 | E6 | Der Sensor zeigte anfangs immer `999`. Später stimmten die Werte, die Ursache blieb offen | Verpolsichere Stecker, und die Firmware meldet einen fehlenden Sensor (F1) |
-| E7 | Viele einzelne Adern, einzeln gelötet und gesteckt | Ein verpolsicherer Stecker pro Baugruppe: Kopf, Motoren, Akku |
+| E7 | Viele einzelne Adern, einzeln gelötet und gesteckt | Ein Mainboard, zwei verpolsichere Flachbandkabel (Kopf, Rücken), JST-XH für Motoren, Schwanz und Akku |
 
 ## Firmware
 
@@ -47,11 +47,11 @@ F1, F3, F4 und F5 stammen aus dem Lesen des Codes; am Roboter beobachtet wurden 
 
 | Nr. | Wie sich v0.1 verhält | v0.2 |
 |---|---|---|
-| F1 | „Kein Echo“ gilt als „frei“. Mit abgezogenem Sensor fährt die Katze mit vollem Tempo gegen die Wand | „Nichts in Reichweite“ von „kein Sensor“ unterscheiden und ohne Sensor nicht fahren |
-| F2 | Der Schwanz-Servo ratterte nach dem Test, weil er in der Mitte gehalten wurde, während die Augen aktualisiert wurden | Beibehalten: Servo in Ruhe abschalten, Augen nur bei Änderungen neu zeichnen |
-| F3 | Die Befehle `t` und teilweise `e` nutzen `delay()`, dabei bleibt alles andere stehen | `idle()` verwenden wie in den anderen Tests |
-| F4 | Hängt die Katze fest, ohne dass der Sensor es sieht (Stuhlbein, Teppichkante), schiebt sie immer weiter | Zeitlimit für Geradeausfahrt ohne Änderung des Abstands, dann zurücksetzen |
-| F5 | `pulseIn()` hält die Schleife pro Messung bis zu 15 ms an | Echo per Interrupt messen, wenn ein freier Pin das erlaubt. Wäre schön, muss nicht sein |
+| F1 | „Kein Echo“ gilt als „frei“. Mit abgezogenem Sensor fährt die Katze mit vollem Tempo gegen die Wand | Eingebaut: Antwortet der Sensor nicht, fährt die Katze nicht und blinkt rot |
+| F2 | Der Schwanz-Servo ratterte nach dem Test, weil er in der Mitte gehalten wurde, während die Augen aktualisiert wurden | Der Servo wird in Ruhe weiter abgeschaltet. Die LEDs stören ihn nicht mehr, sie haben eigene Hardware |
+| F3 | Die Befehle `t` und teilweise `e` nutzen `delay()`, dabei bleibt alles andere stehen | Eingebaut: Alle Tests nutzen `idle()`, und der Stopp-Knopf beendet sie |
+| F4 | Hängt die Katze fest, ohne dass der Sensor es sieht (Stuhlbein, Teppichkante), schiebt sie immer weiter | Eingebaut: 4 s ohne Änderung des Abstands (12 s bei freier Sicht), dann zurücksetzen |
+| F5 | `pulseIn()` hält die Schleife pro Messung bis zu 15 ms an | Eingebaut: Das Echo wird per Interrupt gemessen |
 
 ## Arbeitsweise
 

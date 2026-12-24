@@ -1,0 +1,2 @@
+# Default board: ESP32-S3-DevKitC-1 N16R8 (16 MB flash, 8 MB octal PSRAM)
+default_fqbn: esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB

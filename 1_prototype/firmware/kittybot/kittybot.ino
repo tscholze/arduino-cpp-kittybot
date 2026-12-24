@@ -1,9 +1,9 @@
-// KittyBot – firmware for ELEGOO UNO R3 + L293D motor shield
+// KittyBot – firmware for ESP32-S3-DevKitC-1 N16R8 + DRV8833
 //
+// Board package: esp32 by Espressif, 3.3.x
 // Required libraries (Arduino Library Manager):
-//   - Adafruit Motor Shield library  (v1, AFMotor.h)
-//   - Adafruit NeoPixel
-//   - Servo (comes with the Arduino IDE)
+//   - LovyanGFX          (round displays and OLED)
+//   - Adafruit NeoPixel  (light stick)
 //
 // All settings are in config.h. Usage and tests: see ../README.md (German: ../README_De.md)
 //
@@ -12,28 +12,38 @@
 
 #include "config.h"
 #include "Behavior.h"
+#include "Buttons.h"
 #include "Console.h"
 #include "Drive.h"
 #include "Eyes.h"
+#include "Lights.h"
 #include "Sonar.h"
+#include "Status.h"
 #include "Tail.h"
+#include "Touch.h"
 
 void setup() {
-  randomSeed(analogRead(PIN_RANDOM) ^ micros());
+  Drive::begin();  // first, so the motors are off for sure
   Console::begin();
-  Drive::begin();
+  Buttons::begin();
+  Touch::begin();
+  Lights::begin();
   Eyes::begin();
   Sonar::begin();
   Tail::begin();
   Behavior::begin(millis());
+  Status::begin();
 }
 
 void loop() {
   uint32_t now = millis();
+  Buttons::update(now);
+  Touch::update(now);
   Console::update();
   Sonar::update(now);
   Behavior::update(now);
   Drive::update(now);
   Tail::update(now);
-  Eyes::update(now);
+  Lights::update(now);
+  delay(1);  // gives the system a moment, everything above is timed by millis()
 }

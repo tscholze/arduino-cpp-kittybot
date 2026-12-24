@@ -3,66 +3,103 @@
 🇩🇪 [Deutsche Version](README_De.md)
 
 > [!NOTE]
-> **In preparation.** Nothing here is ready to print or build yet. For a cat you can build today, use [prototype 0 (v0.1)](../0_prototype/README.md).
+> **In development.** Nothing here is ready to print or build yet. For a cat you can build today, use [prototype 0 (v0.1)](../0_prototype/README.md).
 
-v0.2 does roughly the same as v0.1: roam, dodge, blink, wag, nap. It should be **easier to build, sturdier in daily use and safer to drive**. Everything we learned from v0.1 is in [lessons_learned.md](lessons_learned.md).
+v0.2 is a **cyber cat**: white armour, a dark visor with two round displays as eyes, a glowing spine and a segmented tail. It still roams, dodges, blinks, wags and naps, and now it also likes being petted. It stays modular, but gets **far easier to screw together**. What v0.1 taught us is in [lessons_learned.md](lessons_learned.md).
+
+## Hardware
+
+| Function | Part |
+|---|---|
+| Brain | ESP32-S3-DevKitC-1 **N16R8** |
+| Motors | 2 × TT motor with Ø 59.8 wheels, as in v0.1, on a **DRV8833** |
+| Eyes | 2 × GC9A01, 1.28", round, 240 × 240 |
+| Snout | HC-SR04 |
+| Petting | TTP223B under the top of the head |
+| Status | 0.96" OLED (SSD1306) on the back |
+| Control | 3 buttons: start/pause, mode, stop |
+| Light | WS2812 stick with 8 LEDs as the spine |
+| Tail | SG90 with 6–8 printed links |
+| Power | AZDelivery 18650 Battery Shield V3 with one main switch |
+
+Details: [wiring.md](wiring.md).
 
 ## Goals
 
-1. **Fits the first time.** Modelled from measured parts, checked with an extended fit test (M1, M7, M8).
-2. **Easier to assemble.** Fewer screws, no hidden ones, body shell removable on its own (M3, M4, M5).
-3. **One switch, few plugs.** One switch for everything, one keyed connector per assembly (E1, E4, E7, M11).
-4. **Drives better.** More voltage at the motors, level stance (E2, M8).
+1. **Easy to screw together.** M3 × 8 into heat-set inserts everywhere, except for the motors (M3 × 25) and the servo (M2). Every screw can be reached with a straight screwdriver: a free channel of Ø 8 mm, 100 mm long. At most 35 screws (M3, M4, M5).
+2. **Tidy.** One main board and two keyed ribbon cables to the head and back instead of loose wires (E7, M11).
+3. **One switch** turns off everything (E1).
+4. **Fits the first time.** Modelled from measured parts, checked with a fit test (M1, M7, M8).
 5. **Never drives blind.** Notices a missing sensor and being stuck (F1, F4).
 
-**Not in v0.2:** displays instead of LED rings, Bluetooth or an app, a different microcontroller. The look stays as it is.
+**Not in v0.2:** Wi-Fi, Bluetooth, an app or sound. The ESP32 leaves room for them later.
 
-## Open decisions
+## Decided
 
-| # | Question | Recommendation | Affects |
-|---|---|---|---|
-| 1 | Motor driver: keep the L293D or switch to a TB6612 shield (Motor Shield V2 type)? | **TB6612.** More power, fewer pins, no timer sharing. Same footprint as the UNO, so the deck can stay. Costs a new shield | `Drive`, wiring |
-| 2 | Main switch: which one, and where? | A small switch in the battery 5V line **before** it splits to motors and UNO, reachable from the back. The UNO is then fed through its 5V pin instead of the USB cable, which has no fuse or reverse-polarity protection: keyed connector, and switch off before plugging in the computer | CAD, wiring |
-| 3 | Rear support: skid or steel ball? | **Keep the skid** if the cat stays on smooth floors, otherwise the ball | CAD |
-| 4 | Connectors: JST-XH or Dupont? | **JST-XH**: keyed and they latch. Needs a crimping tool or ready-made cables | CAD, wiring |
+| Question | Decision | Why |
+|---|---|---|
+| Microcontroller | ESP32-S3, not C3 | 23 pins are needed, a C3 has about 13 usable ones |
+| Motor driver | DRV8833 | 1.5 A per motor is enough, loses only 0.1–0.2 V. Fallback: TB6612FNG |
+| Connections | perfboard with sockets, ribbon cables, JST-XH | breadboards are too big and work loose while driving |
+| Power | 18650 shield, not 2 × AA | 2 AA only deliver 2.4–3 V |
+| Tail | links on the SG90, with a piece of filament as the spring | moves like a wave without more electronics |
+| Look | white and dark grey with turquoise | |
+| Rear support | keep the printed skid | the cat drives on smooth floors |
+
+## Modules
+
+1. **Frame** (dark): base plate with posts, motors, battery, skid, paws and tail
+2. **Tray:** carries the main board, 4 screws from above
+3. **Head:** white helmet, open at the front. The dark visor with displays and sensor is screwed on from the front
+4. **Body:** white armour, hooked in at the front, 2 screws at the back
+5. **Back plate** (dark): OLED, buttons and light, 4 screws from above. Also the service hatch
+6. **Tail:** on the frame, so the body comes off without touching it
+
+## Shopping list
+
+Check what you already have:
+
+- [ ] Perfboard 7 × 9 cm, plus 2 small ones
+- [ ] Female headers for the ESP32 (2 × 22) and the DRV8833
+- [ ] Box headers, ribbon connectors and cable: 2 × 8 and 2 × 5
+- [ ] JST-XH set with ready-made cables (2, 3 pins)
+- [ ] 74AHCT125, Schottky diode ≥ 1 A, 1000 µF / 10 V
+- [ ] Resistors: 330 Ω, 1 kΩ, 2 kΩ (optional 2 × 100 kΩ)
+- [ ] Rocker switch ≥ 3 A, 3 push buttons
 
 ## Measure first
 
-Please measure the real parts with calipers before the CAD work starts. Fill in the value and tick the box.
+Please measure the real parts with calipers and note the values here.
 
-- [ ] Battery shield: hole spacing long × short side (v0.1 assumes 93 × 23 mm): ______
-- [ ] Battery shield: board length × width (assumed 99 × 29 mm): ______
-- [ ] Battery shield: which short side has USB-A, seen with micro-USB facing backwards: ______
-- [ ] Battery shield: with the switch off, voltage at the 5V pins: ______ V
-- [ ] TT motor: shaft centre to the two mounting holes (assumed 20 mm): ______
-- [ ] TT motor: how far the white clip sticks out (assumed 1.6 mm): ______
-- [ ] SG90: body length × width, and where the cable exits: ______
-- [ ] SG90 horn: hub Ø, arm width at the hub, length, thickness: ______
-- [ ] Wheel Ø (assumed 59.8 mm) and wheel width (assumed 26 mm): ______
-- [ ] Main switch: cutout and depth: ______
-- [ ] Head connector: outer size of the plug: ______
-
-And from driving v0.1: what annoyed you, what broke, where did it get stuck? Add it to [lessons_learned.md](lessons_learned.md).
+- [ ] GC9A01: board (length × width × height), position of the display, holes: ______
+- [ ] OLED: board, visible area, holes: ______
+- [ ] LED stick: length × width × height, holes: ______
+- [ ] TTP223B: board and sensor area: ______
+- [ ] ESP32-S3: length × width, distance between the pin rows, position of the USB sockets: ______
+- [ ] DRV8833: board, and is the pin labelled EEP or SLP: ______
+- [ ] Main switch: cutout and depth. Buttons: size and height: ______
+- [ ] Battery shield: hole spacing (v0.1 assumes 93 × 23 mm), board (99 × 29 mm), side of the USB-A socket: ______
+- [ ] TT motor: shaft to mounting holes (assumed 20 mm), clip (assumed 1.6 mm): ______
+- [ ] SG90: body, cable exit. Horn: hub Ø, arm width, length, thickness: ______
 
 ## Roadmap
 
-- [x] Collect the lessons learned
-- [x] Set up the folder: CAD and firmware from v0.1 as the starting point, tools recovered
-- [ ] **1. Decide and measure:** the two sections above
-- [ ] **2. Fit test:** new strip with motor, clip, battery shield, servo, horn, switch and connector. Print and check
-- [ ] **3. CAD:** axle height, battery holder, switch, neck channel, body shell mounting. Check collisions and screw access
-- [ ] **4. Firmware:** F1, F3 and F4 first (they also run on the v0.1 hardware), then the new motor driver
-- [ ] **5. Test build:** print, assemble, drive. Only then continue
-- [ ] **6. Finish:** STLs, plates, pictures, drawings, build guide, wiring (all English + German)
-- [ ] **7. Release:** set the version to `0.2`, changelog, tag `v0.2`, GitHub release
+- [x] Lessons learned, plan, wiring
+- [x] Firmware for the ESP32-S3: compiles, not tested on hardware
+- [x] **1. Look:** 3D concept approved
+- [ ] **2. Bench test and measuring:** [bench test](firmware/README.md#bench-test), list above
+- [ ] **3. Fit test:** print a strip with all cutouts and two tail links
+- [ ] **4. CAD:** every part, with collision and screwdriver checks
+- [ ] **5. Test build:** print, assemble, drive
+- [ ] **6. Finish:** STLs, plates, pictures, build guide (English + German)
+- [ ] **7. Release:** version `0.2`, changelog, tag `v0.2`
 
 ## What's here
 
 | Path | State |
 |---|---|
+| [`wiring.md`](wiring.md) | Wiring for v0.2, not tested yet |
+| [`firmware/`](firmware/README.md) | Firmware for the ESP32-S3, reports itself as `0.2-dev` |
 | [`lessons_learned.md`](lessons_learned.md) | What v0.1 taught us |
-| `kittybot.sc` | Unchanged copy of the v0.1 design, the starting point for the CAD work |
-| [`firmware/`](firmware/README.md) | Copy of the v0.1 firmware, reports itself as `0.2-dev`. Runs on the v0.1 hardware |
-| [`tools/`](tools/README.md) | Scripts for plates, pictures, drawings and banners |
-
-STLs, plates, pictures, wiring and build guide follow in step 6. Until then the [v0.1 wiring](../0_prototype/wiring.md) applies.
+| [`tools/`](tools/README.md) | Scripts for wiring, plates, pictures, drawings and banners |
+| `kittybot.sc` | Still the unchanged v0.1 design, only as a reference for dimensions. Will be replaced in step 4 |

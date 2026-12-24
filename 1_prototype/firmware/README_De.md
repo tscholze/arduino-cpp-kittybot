@@ -2,108 +2,116 @@
 
 🇬🇧 [English version](README.md)
 
-> [!NOTE]
-> Startpunkt für v0.2: bisher bis auf die Versionsnummer identisch mit der [Firmware von v0.1](../../0_prototype/firmware/README_De.md). Geplante Änderungen stehen im [Plan für v0.2](../README_De.md).
+> [!WARNING]
+> Kompiliert, **lief aber noch nie auf echter Hardware**. Tempo und Farben sind Startwerte.
 
-Arduino-Sketch für den ELEGOO UNO R3 mit L293D-Motorshield. Die Pins sind belegt wie in der [Verdrahtung von v0.1](../../0_prototype/wiring_De.md). Die Kommentare im Code sind auf Englisch.
+Arduino-Sketch für den ESP32-S3-DevKitC-1 N16R8 mit DRV8833, zwei GC9A01-Displays, OLED, LED-Stick, TTP223B, HC-SR04 und SG90. Verdrahtung: [wiring_De.md](../wiring_De.md). Die Kommentare im Code sind auf Englisch.
 
-## Aufspielen
+## Installieren und aufspielen
 
-1. Installiere in der Arduino-IDE über den Bibliotheksverwalter:
-   - **Adafruit Motor Shield library**. Gemeint ist Version 1 mit `AFMotor.h`, nicht „Adafruit Motor Shield V2“.
-   - **Adafruit NeoPixel**
-   - **Servo** ist meist schon dabei.
-2. Öffne `kittybot/kittybot.ino`. Wähle als Board **Arduino Uno** und den passenden Port.
-3. Lade den Sketch hoch. Schließ den UNO dafür direkt per USB an den Rechner an.
-
-Alternativ mit `arduino-cli` (Port anpassen):
+Einmalig (das Board-Paket ist etwa 1,2 GB groß):
 
 ```bash
-arduino-cli lib install "Adafruit Motor Shield library" "Adafruit NeoPixel" "Servo"
+arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
 ```
 
 ```bash
-arduino-cli compile --fqbn arduino:avr:uno kittybot
+arduino-cli core install esp32:esp32@3.3.13 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
 ```
-
-Immer in einem Schritt kompilieren und hochladen. `upload` allein schickt nur den letzten Build:
 
 ```bash
-arduino-cli compile --upload --fqbn arduino:avr:uno -p /dev/cu.usbserial-XXXX kittybot
+arduino-cli lib install LovyanGFX "Adafruit NeoPixel"
 ```
 
-Die Version (`KITTYBOT_VERSION`, derzeit 0.2-dev) steht in `config.h` und wird beim Start ausgegeben.
+Danach immer in einem Schritt kompilieren und hochladen. `upload` allein schickt nur den letzten Build. Nimm die USB-C-Buchse mit der Aufschrift **UART** oder **COM**:
 
-Die serielle Ausgabe ist standardmäßig Englisch. Für deutsche Ausgaben setz `KITTYBOT_LANG_DE` in `config.h` auf `1` und spiel den Sketch neu auf. Es wird nur eine Sprache einkompiliert, das kostet also keinen Speicher.
+```bash
+arduino-cli compile --upload -p /dev/cu.usbserial-XXXX kittybot
+```
 
-Speicherbedarf: 19,4 KB Flash (61 %), 646 Byte RAM (31 %).
+Die Board-Einstellungen stehen in `kittybot/sketch.yaml`. In der Arduino-IDE wählst du **ESP32S3 Dev Module**, Flash Size **16MB**, PSRAM **OPI**, Partition Scheme **16M Flash (3MB APP/9.9MB FATFS)**.
+
+Für deutsche Ausgaben (seriell und OLED) setz `KITTYBOT_LANG_DE` in `config.h` auf `1`.
+
+Speicherbedarf: 437 KB Flash (13 %), 27 KB RAM (8 %), dazu zur Laufzeit etwa 115 KB für die Augen.
+
+## Bedienung
+
+| Bedienung | Wirkung |
+|---|---|
+| **Start** | streunen. Noch einmal: sitzen |
+| **Modus**, kurz | Laune: ruhig (75 %), normal (100 %), wild (130 %) |
+| **Modus**, lang | nächste OLED-Seite: Katze, Sensoren, System |
+| **Stopp** | Motoren sofort aus. Erst Start oder ein Befehl weckt die Katze wieder |
+| Kopf streicheln | die Katze bleibt stehen und schnurrt, danach macht sie weiter |
+| Hand etwa 1 s lang näher als 10 cm vor die Schnauze | Tänzchen, dann streunt sie |
+
+Beim Einschalten den Kopf nicht berühren: Der Touch-Sensor kalibriert sich dann.
 
 ## Was die Katze macht
 
-| Zustand | Augen | Schwanz | Was passiert |
-|---|---|---|---|
-| **Aufwachen** | blau, öffnen sich langsam | still | nach dem Einschalten, etwa 2 s |
-| **Sitzen** | grün, blinzeln, schauen sich um | still | wartet. Kommt etwas näher als 40 cm, schaut sie hin und wedelt |
-| **Freuen** | rosa ^ ^ | wedelt schnell | Hand etwa 1 s lang unter 10 cm vor die Schnauze halten, dann macht sie ein kleines Tänzchen |
-| **Streunen** | grün, Lichtpunkt wandert | schwingt gemütlich | fährt geradeaus und wird ab 60 cm vor einem Hindernis langsamer |
-| **Ausweichen** | kurz orange-rot | wedelt schnell | unter 22 cm: stoppen, zurücksetzen, wegdrehen, bis frei ist. In Ecken dreht sie länger |
-| **Umschauen** | schaut links, rechts, blinzelt | schwingt | alle 15–40 s eine kurze Pause |
-| **Schlafen** | blau, halb zu, „atmen“ | still | nach 3 min Streunen, um Akku zu sparen. Hand vor die Schnauze weckt sie |
+| Zustand | Augen | Rückgrat | Schwanz | Was passiert |
+|---|---|---|---|---|
+| **Aufwachen** | blau, öffnen sich | schwach blau | still | nach dem Einschalten, etwa 2 s |
+| **Sitzen** | türkis, schaut sich um | atmet | still, wedelt, wenn etwas näher als 40 cm kommt | wartet |
+| **Freuen** | rosa ^ ^ | rosa Wellen | wedelt schnell | kleines Tänzchen, dann streunt sie |
+| **Streunen** | türkis | Lauflicht | schwingt | wird ab 60 cm vor einem Hindernis langsamer |
+| **Ausweichen** | orange, weit offen | blitzt | wedelt schnell | unter 22 cm oder wenn sie **festhängt**: stoppen, zurück, wegdrehen |
+| **Umschauen** | links, rechts, blinzelt | atmet | schwingt | alle 15–40 s eine kurze Pause |
+| **Schnurren** | rosa ^ ^ | rosa Wellen | wedelt | beim Streicheln und 2,5 s danach |
+| **Schlafen** | blau, halb zu | schwach blau | still | nach 3 min Streunen |
+| **Gestoppt** | türkis | aus | still | nach dem Stopp-Knopf |
+| **Kein Sonar** | orange | blinkt rot | still | der HC-SR04 antwortet nicht: Die Katze weigert sich zu fahren |
 
-Nach dem Einschalten bleibt sie erst sitzen. So fährt sie nicht vom Tisch, wenn das USB-Kabel noch am Rechner hängt. Soll sie gleich losfahren, setz `AUTO_START` in `config.h` auf `true`.
+## Serielle Befehle
 
-## Befehle über den seriellen Monitor
-
-115200 Baud. Jeder Befehl ist ein Zeichen, Enter danach ist egal.
+115200 Baud, je ein Zeichen. **Der Stopp-Knopf beendet jeden Test.**
 
 | Taste | Wirkung |
 |---|---|
 | `1` / `0` / `n` | streunen / sitzen / schlafen |
-| `w` `a` `s` `d` | von Hand fahren, je 0,6 s. `q` = stopp. Vorwärts hält sie trotzdem vor Hindernissen an |
+| `w` `a` `s` `d` | von Hand fahren, je 0,6 s. `q` = stopp |
 | `+` / `-` | Tempo 50–150 % |
-| `i` | Status: Zustand, Abstand, Tempo, Motorwerte |
-| `f0` … `f4` | 😺 Augen-Stimmung setzen: `f0` aus, `f1` normal, `f2` fröhlich, `f3` erschrocken, `f4` müde. `f` allein zeigt die Liste. Die Stimmung bleibt, bis die Katze den Zustand wechselt |
-| `c` | 😺 alle Stimmungen nacheinander zeigen, je 2 s, danach wieder normal |
-| `m` | **Motortest**: jedes Rad einzeln vor und zurück. Die Katze vorher hochheben! |
-| `e` | **Augentest**: LED-Reihenfolge, Blickrichtungen, Stimmungen |
-| `u` | **Ultraschall**: 5 s lang Rohwerte |
-| `t` | **Schwanz**: einmal den ganzen Bereich abfahren |
-| `z` | Servo auf Mitte halten, zum Aufstecken des Schwanzes. `0` löst ihn wieder |
+| `i` | Status |
+| `f0` … `f4` | Augen-Stimmung: aus, normal, fröhlich, erschrocken, müde |
+| `c` | alle Stimmungen, je 2 s |
+| `m` | **Motoren** einzeln |
+| `e` | **Augen**: Testbild, Blickrichtungen, Stimmungen |
+| `u` | **Ultraschall** 5 s lang |
+| `t` / `z` | **Schwanz**: einmal schwenken / Mitte halten zum Aufstecken des Horns |
+| `l` | **Lichter**: jede LED und alle Effekte |
+| `b` | **Knöpfe und Streicheln** 10 s lang |
+| `o` | nächste **OLED**-Seite |
+| `p` | **Stromtest**: alles gleichzeitig, 10 min |
 | `h` | Hilfe |
 
-## Erste Inbetriebnahme
+## Tischtest
 
-Geh in dieser Reihenfolge vor und lies jeweils die Ausgabe im seriellen Monitor:
+Mach ihn, bevor die CAD-Arbeit beginnt. Für Signale reicht ein Breadboard, Motoren und Akku kommen aber **direkt an den DRV8833**. Die Räder müssen frei drehen.
 
-1. **`u`:** Halte die Hand vor die Schnauze. Die Werte sollten sauber mitgehen. Springen sie wild, liegt das oft an einer TRIG/ECHO-Verwechslung oder an Motorstörungen (siehe Entstörung in der Verdrahtung).
-2. **`e`:** Prüf, wo LED 0 (rot) sitzt und in welche Richtung die Reihenfolge läuft. Trag beides in `EYE_LED0_ANGLE` und `EYE_CLOCKWISE` ein, sonst schaut die Katze in die falsche Richtung.
-3. **`m`:** Die Katze muss dafür hochgehoben sein. Dreht ein Rad falsch, setz `MOTOR_INVERT_LEFT` bzw. `MOTOR_INVERT_RIGHT` auf `true`. Tauschst du lieber die Adern, geht das genauso.
-4. **`z`:** Steck den Schwanz so auf, dass er gerade nach hinten zeigt. Danach prüfst du mit `t` den Ausschlag. Stößt er irgendwo an, verkleinere `TAIL_SWING`.
-5. **`1`:** Lass sie auf dem Boden fahren. Zieht sie zur Seite, gleich das mit `MOTOR_TRIM_LEFT` und `MOTOR_TRIM_RIGHT` aus.
+1. **Ohne Bauteile:** 5-V-Schiene und 3V3-Pin des ESP32 messen. nSLEEP prüfen wie in [wiring_De.md](../wiring_De.md#auf-dem-mainboard) beschrieben.
+2. **Nur der ESP32:** Sketch aufspielen. Im seriellen Monitor erscheint die Hilfe. „Kein Sonar“ ist hier noch richtig.
+3. **Ein Bauteil nach dem anderen**, beim Stecken immer ausgeschaltet: OLED (`i` zeigt „OLED ok“), Augen (`e`), HC-SR04 (`u`), Knöpfe und Touch-Sensor (`b`), LEDs (`l`), Servo (`t`), Motoren (`m`).
+4. **HC-SR04 abziehen**, während die Katze streunt: Sie muss stehen bleiben und rot blinken.
+5. **Stromtest (`p`):** Dabei die 5-V-Schiene messen. Sie muss **über 4,7 V** bleiben, der ESP32 darf nicht neu starten, und DRV8833 und Akku-Shield dürfen nicht zu heiß zum Anfassen werden. Nach einem Spannungseinbruch meldet der nächste Start „Brown-out“.
+6. **Hauptschalter aus:** Alles wird dunkel. Miss, wie viel Strom das Akku-Shield noch aus der Zelle zieht.
 
-## Anpassen
-
-Alles Wichtige steht kommentiert in [`kittybot/config.h`](kittybot/config.h):
-
-- Tempo, Beschleunigung und Anlaufschwelle der Motoren
-- Abstände für Bremsen, Ausweichen und Hand
-- Pausen- und Schlafzeiten
-- Augenfarben und Helligkeit
-- Mittelstellung und Ausschlag des Schwanzes
-
-Ist nur der Servo-Dummy eingebaut, kannst du `TAIL_ENABLED = false` setzen. Nötig ist das aber nicht.
+Notier dir die Ergebnisse, vor allem von 5 und 6. Davon hängt ab, ob das Akku-Shield bleibt.
 
 ## Aufbau des Codes
 
 | Datei | Inhalt |
 |---|---|
 | `kittybot.ino` | `setup()` und `loop()`. Die Schleife ruft nur die Module auf, nichts blockiert |
-| `config.h` | alle Einstellungen |
+| `config.h` | alle Einstellungen und Pins |
 | `Behavior.*` | Zustandsautomat aus der Tabelle oben |
-| `Drive.*` | Motoren mit sanfter Beschleunigung, Trimmung und Richtungsumkehr |
-| `Eyes.*` | Iris, Lichtpunkt in Blickrichtung, Lider zum Blinzeln, fröhlich und müde |
-| `Sonar.*` | HC-SR04 alle 60 ms, mit Median aus 3 Messungen gegen Ausreißer |
-| `Tail.*` | weiches Schwingen. In Ruhe wird der Servo abgeschaltet, damit er nicht brummt |
+| `Drive.*` | Motoren am DRV8833, sanfte Beschleunigung, 20-kHz-PWM |
+| `Eyes.*` | Cyber-Iris auf beiden Displays, eigener Task auf Kern 0 |
+| `Lights.*` | Effekte des Rückgrats |
+| `Status.*` | OLED-Seiten, eigener Task auf Kern 0 |
+| `Buttons.*`, `Touch.*` | entprellte Eingänge |
+| `Sonar.*` | HC-SR04 per Interrupt, erkennt einen fehlenden Sensor |
+| `Tail.*` | weiches Schwingen, Servo in Ruhe aus |
 | `Console.*` | serielle Befehle und Tests |
 
-Kein Timer-Konflikt: Die Motoren an M3/M4 nutzen die PWM-Ausgänge von Timer 0, auf dessen Takt auch `millis()` läuft (die Motor-Bibliothek lässt ihn unverändert). Der Servo nutzt Timer 1. Timer 2 bleibt frei, damit funktioniert auch `tone()`. Zurück auf M1/M2 stellst du `MOTOR_LEFT_PORT`/`MOTOR_RIGHT_PORT` in `config.h` um. Die Augen senden nur, wenn sich etwas ändert. Das hält das Zucken des Servos klein, das NeoPixel sonst auslöst.
+PWM-Kanäle: Motoren 0–3, Servo 4, Hintergrundlicht 6. Die Kanäle 2n und 2n+1 teilen sich einen Timer, also keine verschiedenen Frequenzen in einem Paar mischen.

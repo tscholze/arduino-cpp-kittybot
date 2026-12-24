@@ -8,8 +8,9 @@ KittyBot is a prototype. Every version may change parts, wiring and firmware wit
 
 In [`1_prototype/`](1_prototype/README.md). Nothing to build yet.
 
-- **Plan:** goals, open decisions, measuring checklist and roadmap; [lessons learned](1_prototype/lessons_learned.md) from v0.1.
-- **Starting point:** CAD and firmware copied from v0.1, the firmware reports itself as `0.2-dev`.
+- **Cyber cat:** white armour, round displays as eyes, glowing spine, segmented tail. [Plan](1_prototype/README.md) and [lessons learned](1_prototype/lessons_learned.md) from v0.1.
+- **Electronics:** ESP32-S3 instead of the UNO, DRV8833 instead of the L293D, 2× GC9A01, OLED, 3 buttons, touch sensor, LED stick. One main board and two ribbon cables. [Wiring](1_prototype/wiring.md).
+- **Firmware `0.2-dev`:** ported to the ESP32-S3, with new eyes, lights, status display, buttons and petting. Refuses to drive without a sensor and notices when it is stuck. Compiles, not tested on hardware yet.
 - **Tools:** the scripts for print plates, pictures, drawings and banners are now in the repo.
 
 ## 0.1 – Prototype 0 (2026-12-09)

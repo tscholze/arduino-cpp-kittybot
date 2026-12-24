@@ -1,12 +1,16 @@
 #include "Behavior.h"
 #include "config.h"
+#include "Buttons.h"
 #include "Drive.h"
 #include "Eyes.h"
+#include "Lights.h"
 #include "Sonar.h"
+#include "Status.h"
 #include "Tail.h"
+#include "Touch.h"
 
 namespace {
-enum class State : uint8_t { Wake, Sit, Happy, Roam, Pause, Avoid, Nap, Manual };
+enum class State : uint8_t { Wake, Sit, Happy, Roam, Pause, Avoid, Nap, Manual, Petted, Stopped, NoSensor };
 
 State state = State::Wake;
 uint8_t phase = 0;
@@ -18,6 +22,17 @@ uint8_t avoidTurns = 0;    // turn attempts in the current avoid
 uint8_t avoidStreak = 0;   // avoids in quick succession (corner)
 bool manualForward = false;
 uint8_t speedPct = 100;
+uint8_t temper = 1;        // index into TEMPERS
+bool roamAfterPetting = false;
+uint16_t stuckRef = 0;     // stuck detection: distance …
+uint32_t stuckSince = 0;   // … unchanged since
+
+struct Temper {
+  const char *name;
+  uint8_t speed;  // %
+};
+const Temper TEMPERS[] = {
+    {TXT("calm", "ruhig"), 75}, {TXT("normal", "normal"), 100}, {TXT("wild", "wild"), 130}};
 
 bool reached(uint32_t t, uint32_t now) { return (int32_t)(now - t) >= 0; }
 
@@ -43,18 +58,21 @@ bool handHeld(uint32_t now) {
   return false;
 }
 
-const __FlashStringHelper *name(State s) {
+const char *name(State s) {  // ASCII and at most 10 characters: also shown on the OLED
   switch (s) {
-    case State::Wake:   return F(TXT("Waking up", "Aufwachen"));
-    case State::Sit:    return F(TXT("Sitting", "Sitzen"));
-    case State::Happy:  return F(TXT("Happy", "Freuen"));
-    case State::Roam:   return F(TXT("Roaming", "Streunen"));
-    case State::Pause:  return F(TXT("Looking around", "Umschauen"));
-    case State::Avoid:  return F(TXT("Avoiding", "Ausweichen"));
-    case State::Nap:    return F(TXT("Sleeping", "Schlafen"));
-    case State::Manual: return F(TXT("Manual", "Manuell"));
+    case State::Wake:     return TXT("Waking up", "Aufwachen");
+    case State::Sit:      return TXT("Sitting", "Sitzen");
+    case State::Happy:    return TXT("Happy", "Freuen");
+    case State::Roam:     return TXT("Roaming", "Streunen");
+    case State::Pause:    return TXT("Looking", "Umschauen");
+    case State::Avoid:    return TXT("Avoiding", "Ausweichen");
+    case State::Nap:      return TXT("Sleeping", "Schlafen");
+    case State::Manual:   return TXT("Manual", "Manuell");
+    case State::Petted:   return TXT("Purring", "Schnurren");
+    case State::Stopped:  return TXT("Stopped", "Gestoppt");
+    case State::NoSensor: return TXT("No sensor", "Kein Sonar");
   }
-  return F("?");
+  return "?";
 }
 
 void enter(State s, uint32_t now) {
@@ -65,6 +83,7 @@ void enter(State s, uint32_t now) {
   switch (s) {
     case State::Wake:
       Drive::halt();
+      Lights::setMode(LightMode::Sleep);
       Eyes::setMood(Mood::Sleepy);
       Eyes::look(0, 0);
       Tail::setMode(TailMode::Rest);
@@ -72,12 +91,14 @@ void enter(State s, uint32_t now) {
       break;
     case State::Sit:
       Drive::stop();
+      Lights::setMode(LightMode::Breathe);
       Eyes::setMood(Mood::Normal);
       Tail::setMode(TailMode::Rest);
       nextGlance = now + 1000;
       break;
     case State::Happy:
       Drive::stop();
+      Lights::setMode(LightMode::Love);
       Eyes::setMood(Mood::Happy);
       Eyes::look(0, 0);
       Tail::setMode(TailMode::WagFast);
@@ -85,16 +106,21 @@ void enter(State s, uint32_t now) {
       break;
     case State::Roam:
       Eyes::setMood(Mood::Normal);
+      Lights::setMode(LightMode::Scan);
+      stuckRef = Sonar::cm();
+      stuckSince = now;
       Tail::setMode(TailMode::Sway);
       nextPause = now + random(PAUSE_MIN_MS, PAUSE_MAX_MS);
       break;
     case State::Pause:
       Drive::stop();
+      Lights::setMode(LightMode::Breathe);
       Tail::setMode(TailMode::Sway);
       setPhase(0, now, 300);
       break;
     case State::Avoid:
       Drive::halt();
+      Lights::setMode(LightMode::Alert);
       Eyes::setMood(Mood::Surprised);
       Eyes::look(0, 0);
       Tail::setMode(TailMode::WagFast);
@@ -107,6 +133,7 @@ void enter(State s, uint32_t now) {
       break;
     case State::Nap:
       Drive::stop();
+      Lights::setMode(LightMode::Sleep);
       Eyes::setMood(Mood::Sleepy);
       Eyes::look(0, 0);
       Eyes::setAutoBlink(false);
@@ -114,9 +141,32 @@ void enter(State s, uint32_t now) {
       break;
     case State::Manual:
       Eyes::setMood(Mood::Normal);
+      Lights::setMode(LightMode::Scan);
       Tail::setMode(TailMode::Sway);
       manualUntil = 0;
       manualForward = false;
+      break;
+    case State::Petted:
+      Drive::stop();
+      Lights::setMode(LightMode::Love);
+      Eyes::setMood(Mood::Happy);
+      Eyes::look(0, 0.3f);
+      Tail::setMode(TailMode::Wag);
+      break;
+    case State::Stopped:
+      Drive::halt();
+      Lights::setMode(LightMode::Off);
+      Eyes::setMood(Mood::Normal);
+      Eyes::look(0, 0);
+      Tail::setMode(TailMode::Rest);
+      break;
+    case State::NoSensor:  // never drive blind
+      Drive::halt();
+      Lights::setMode(LightMode::Error);
+      Eyes::setMood(Mood::Surprised);
+      Eyes::look(0, 0);
+      Tail::setMode(TailMode::Rest);
+      Serial.println(F(TXT("The HC-SR04 does not answer. Check the head cable and the divider.", "Der HC-SR04 antwortet nicht. Kopfkabel und Spannungsteiler prüfen.")));
       break;
   }
   Serial.print(F("-> "));
@@ -124,6 +174,10 @@ void enter(State s, uint32_t now) {
 }
 
 void startRoaming(uint32_t now) {
+  if (!Sonar::ok()) {
+    enter(State::NoSensor, now);
+    return;
+  }
   roamStart = now;
   enter(State::Roam, now);
 }
@@ -177,6 +231,15 @@ void updateHappy(uint32_t now) {
   }
 }
 
+// Driving, but the distance does not change: a chair leg or a carpet edge blocks the cat
+bool stuck(uint16_t d, uint32_t now) {
+  if (abs((int)d - (int)stuckRef) > STUCK_TOLERANCE_CM) {
+    stuckRef = d;
+    stuckSince = now;
+  }
+  return now - stuckSince > (d == SONAR_FAR ? STUCK_CLEAR_MS : STUCK_MS);
+}
+
 void updateRoam(uint32_t now) {
   uint16_t d = Sonar::cm();
   if (d < DIST_AVOID) {
@@ -191,6 +254,11 @@ void updateRoam(uint32_t now) {
     Eyes::look(0.45f * sin(now * 0.0011f), 0.1f + 0.15f * sin(now * 0.0007f));  // look around
   }
   drive(v, v);
+  if (stuck(d, now)) {
+    Serial.println(F(TXT("Stuck: backing up", "Festgefahren: zurück")));
+    enter(State::Avoid, now);
+    return;
+  }
   if (reached(nextPause, now)) enter(State::Pause, now);
   else if (now - roamStart >= ROAM_MAX_MS) enter(State::Nap, now);
 }
@@ -249,17 +317,49 @@ void updateManual(uint32_t now) {
     manualUntil = 0;
     manualForward = false;
   }
-  if (manualForward && Sonar::cm() < DIST_AVOID) {  // protection in manual mode too
+  if (manualForward && (!Sonar::ok() || Sonar::cm() < DIST_AVOID)) {  // protection in manual mode too
     Drive::halt();
     manualForward = false;
     Eyes::setMood(Mood::Surprised);
   }
+}
+
+void updatePetted(uint32_t now) {
+  if (Touch::petting()) phaseSince = now;
+  if (now - phaseSince < PET_AFTER_MS) return;
+  if (roamAfterPetting) startRoaming(now);
+  else enter(State::Sit, now);
+}
+
+void updateNoSensor(uint32_t now) {
+  if (Sonar::ok()) enter(State::Sit, now);
+}
+
+void handleInputs(uint32_t now) {
+  switch (Buttons::take()) {
+    case Button::Stop: enter(State::Stopped, now); return;
+    case Button::Start:
+      if (state == State::Roam || state == State::Pause || state == State::Avoid) enter(State::Sit, now);
+      else startRoaming(now);
+      return;
+    case Button::Mode:     Behavior::nextTemper(); break;
+    case Button::ModeLong: Status::nextPage(); break;
+    case Button::None:     break;
+  }
+  if (Touch::petting() && state != State::Petted && state != State::Stopped &&
+      state != State::NoSensor && state != State::Wake) {
+    roamAfterPetting = state == State::Roam || state == State::Pause || state == State::Avoid;
+    enter(State::Petted, now);
+  }
+  bool driving = state == State::Roam || state == State::Pause || state == State::Avoid;
+  if (driving && !Sonar::ok()) enter(State::NoSensor, now);
 }
 }  // namespace
 
 void Behavior::begin(uint32_t now) { enter(State::Wake, now); }
 
 void Behavior::update(uint32_t now) {
+  handleInputs(now);
   switch (state) {
     case State::Wake:   updateWake(now);   break;
     case State::Sit:    updateSit(now);    break;
@@ -269,6 +369,9 @@ void Behavior::update(uint32_t now) {
     case State::Avoid:  updateAvoid(now);  break;
     case State::Nap:    updateNap(now);    break;
     case State::Manual: updateManual(now); break;
+    case State::Petted: updatePetted(now); break;
+    case State::Stopped: break;  // only the start button or a command wakes it
+    case State::NoSensor: updateNoSensor(now); break;
   }
 }
 
@@ -283,6 +386,10 @@ void Behavior::manual(char cmd) {
   manualForward = false;
   switch (cmd) {
     case 'w':
+      if (!Sonar::ok()) {
+        enter(State::NoSensor, now);
+        return;
+      }
       if (Sonar::cm() < DIST_AVOID) {
         Eyes::setMood(Mood::Surprised);
         Serial.println(F(TXT("Obstacle in front of the snout", "Hindernis vor der Schnauze")));
@@ -307,17 +414,38 @@ void Behavior::changeSpeed(int deltaPercent) {
   Serial.println(F(" %"));
 }
 
+void Behavior::nextTemper() {
+  temper = (temper + 1) % (sizeof(TEMPERS) / sizeof(TEMPERS[0]));
+  speedPct = TEMPERS[temper].speed;
+  Serial.print(F(TXT("Temper: ", "Laune: ")));
+  Serial.println(TEMPERS[temper].name);
+}
+
+const char *Behavior::stateName() { return name(state); }
+const char *Behavior::temperName() { return TEMPERS[temper].name; }
+
 void Behavior::printStatus(Print &out) {
   out.print(F(TXT("State: ", "Zustand: ")));
   out.print(name(state));
   out.print(F(TXT(" | Distance: ", " | Abstand: ")));
   uint16_t d = Sonar::cm();
-  if (d == SONAR_FAR) out.print(F(TXT("clear", "frei")));
+  if (!Sonar::ok()) out.print(F(TXT("NO SENSOR", "KEIN SENSOR")));
+  else if (d == SONAR_FAR) out.print(F(TXT("clear", "frei")));
   else { out.print(d); out.print(F(" cm")); }
   out.print(F(TXT(" | Speed: ", " | Tempo: ")));
   out.print(speedPct);
   out.print(F(TXT(" % | Motors L ", " % | Motoren L ")));
   out.print(Drive::left());
   out.print(F(" R "));
-  out.println(Drive::right());
+  out.print(Drive::right());
+  out.print(F(TXT(" | Eyes ", " | Augen ")));
+  out.print(Eyes::fps(), 0);
+  out.print(F(" fps | OLED "));
+  out.print(Status::found() ? F("ok") : F(TXT("missing", "fehlt")));
+  if (BATTERY_ENABLED) {
+    out.print(F(TXT(" | Battery ", " | Akku ")));
+    out.print(Status::batteryV(), 2);
+    out.print(F(" V"));
+  }
+  out.println();
 }

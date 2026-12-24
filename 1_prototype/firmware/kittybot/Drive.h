@@ -1,8 +1,8 @@
 #pragma once
 #include <Arduino.h>
 
-// Drive: two TT motors on the L293D shield (M3 left, M4 right).
-// Speeds -255 … 255, positive = forward.
+// Drive: two TT motors on the DRV8833.
+// Speeds -255 … 255, positive = forward, limited to ±SPEED_MAX.
 namespace Drive {
 void begin();
 void update(uint32_t now);         // smooth acceleration, every 10 ms
