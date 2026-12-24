@@ -17,7 +17,7 @@ v0.2 wird eine **Cyber-Katze**: weiße Panzerung, ein dunkles Visier mit zwei ru
 | Schnauze | HC-SR04 |
 | Streicheln | TTP223B unter der Kopfoberseite |
 | Status | OLED 0,96" (SSD1306) auf dem Rücken |
-| Bedienung | 3 Knöpfe: Start/Pause, Modus, Stopp |
+| Bedienung | 3 Knöpfe: Start/Pause, Modus, Stopp. Dazu eine Webseite über das WLAN des ESP32 |
 | Licht | WS2812-Stick mit 8 LEDs als Rückgrat |
 | Schwanz | SG90 mit 6–8 gedruckten Gliedern |
 | Strom | AZDelivery 18650 Battery Shield V3 mit einem Hauptschalter |
@@ -32,7 +32,9 @@ Details: [wiring_De.md](wiring_De.md).
 4. **Passt beim ersten Mal.** Nach gemessenen Teilen konstruiert, mit Passtest geprüft (M1, M7, M8).
 5. **Fährt nie blind.** Merkt, wenn der Sensor fehlt oder sie festhängt (F1, F4).
 
-**Nicht in v0.2:** WLAN, Bluetooth, App oder Sound. Der ESP32 lässt dafür später Platz.
+6. **Fernsteuerbar.** Per Handy im WLAN, ohne App. Reißt die Verbindung ab, bleibt sie stehen.
+
+**Nicht in v0.2:** Bluetooth, eigene App, Kamera oder Sound.
 
 ## Entschieden
 
@@ -43,13 +45,14 @@ Details: [wiring_De.md](wiring_De.md).
 | Verbindungen | Lochraster mit Buchsenleisten, Flachbandkabel, JST-XH | Breadboards sind zu groß und wackeln sich beim Fahren los |
 | Strom | 18650-Shield, nicht 2 × AA | 2 AA liefern nur 2,4–3 V |
 | Schwanz | Glieder am SG90, mit einem Stück Filament als Feder | bewegt sich wie eine Welle, ohne weitere Elektronik |
+| Fernsteuerung | Webseite auf dem ESP32, nur im Heimnetz oder im eigenen WLAN der Katze | keine App, keine Cloud, keine weiteren Teile |
 | Look | Weiß und Dunkelgrau mit Türkis | |
 | Auflage hinten | gedruckte Kufe behalten | die Katze fährt auf glattem Boden |
 
 ## Module
 
 1. **Rahmen** (dunkel): Bodenplatte mit Pfosten, Motoren, Akku, Kufe, Pfoten und Schwanz
-2. **Technikträger:** trägt das Mainboard, 4 Schrauben von oben
+2. **Technikträger:** trägt das Mainboard, 4 Schrauben von oben. Um die Antenne des ESP32 kein Metall
 3. **Kopf:** weißer Helm, vorne offen. Das dunkle Visier mit Displays und Sensor wird von vorne aufgeschraubt
 4. **Rumpf:** weiße Panzerung, vorne eingehängt, hinten 2 Schrauben
 5. **Rückenplatte** (dunkel): OLED, Knöpfe und Licht, 4 Schrauben von oben. Zugleich die Wartungsklappe
@@ -86,6 +89,7 @@ Bitte miss die echten Teile mit dem Messschieber und trag die Werte hier ein.
 
 - [x] Lessons Learned, Plan, Verdrahtung
 - [x] Firmware für den ESP32-S3: kompiliert, nicht an Hardware getestet
+- [x] Fernsteuerung im WLAN: am Computer simuliert, nicht an Hardware getestet
 - [x] **1. Look:** 3D-Entwurf freigegeben
 - [ ] **2. Tischtest und Messen:** [Tischtest](firmware/README_De.md#tischtest), Liste oben
 - [ ] **3. Passtest:** Streifen mit allen Ausschnitten und zwei Schwanzgliedern drucken

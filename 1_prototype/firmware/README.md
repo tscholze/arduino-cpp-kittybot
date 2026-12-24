@@ -33,7 +33,27 @@ The board settings are in `kittybot/sketch.yaml`. In the Arduino IDE, choose **E
 
 For German output (serial and OLED), set `KITTYBOT_LANG_DE` in `config.h` to `1`.
 
-Memory: 437 KB flash (13 %), 27 KB RAM (8 %), plus about 115 KB at runtime for the eyes.
+Memory: 437 KB flash (13 %) and 27 KB RAM (8 %), with Wi-Fi 1090 KB (34 %) and 52 KB (15 %). At run time the eyes take about 115 KB more, and Wi-Fi needs some as well.
+
+## Remote control over Wi-Fi
+
+Steer the cat in the browser, no app needed. Set it up once:
+
+```bash
+cp kittybot/secrets.example.h kittybot/secrets.h
+```
+
+Enter your Wi-Fi (2.4 GHz) and a separate password for the web page in `secrets.h`, then upload the sketch again. Git ignores the file. Without it, Wi-Fi stays off.
+
+Then open **http://kittybot.local**. If that doesn't work, use the IP address from the system page of the OLED or from the serial monitor.
+
+- **Driving:** hold an arrow, on a computer also `W` `A` `S` `D` or the arrow keys. Space = stop.
+- **Away from home:** if the cat can't find your Wi-Fi for 20 s, it opens its own network "KittyBot". Its password is the one of the web page, the address is http://192.168.4.1. It returns to the home network after a restart.
+- **Connection lost:** without a drive command for 0.5 s the motors stop. A cat that roams by itself keeps roaming.
+- **Priority:** the stop button, petting and obstacle detection come first. After Stop only "Sit", "Roam", "Sleep" or the start button wakes the cat.
+
+> [!CAUTION]
+> Do **not** open the page to the internet with port forwarding: it is not encrypted (http). To reach it safely from outside, use a VPN into your home network, for example from your router. Only drive the cat while you can see it.
 
 ## Controls
 
@@ -93,10 +113,11 @@ Do this before the CAD work starts. A breadboard is fine for signals, but connec
 2. **ESP32 alone:** upload the sketch. The help appears in the serial monitor. "No sensor" is correct at this point.
 3. **One part at a time**, switched off while plugging in: OLED (`i` shows "OLED ok"), eyes (`e`), HC-SR04 (`u`), buttons and touch sensor (`b`), LEDs (`l`), servo (`t`), motors (`m`).
 4. **Pull out the HC-SR04** while the cat roams: it must stop and flash red.
-5. **Power test (`p`):** measure the 5 V rail meanwhile. It must stay **above 4.7 V**, the ESP32 must not restart, and DRV8833 and battery shield must not get too hot to touch. After a voltage drop the next start prints "brown-out".
-6. **Main switch off:** everything goes dark. Measure the current the battery shield still draws from the cell.
+5. **Power test (`p`), with Wi-Fi on and the web page open:** measure the 5 V rail meanwhile. It must stay **above 4.7 V** and the 3V3 pin at about 3.3 V. The ESP32 must not restart, and DRV8833 and battery shield must not get too hot to touch. After a voltage drop the next start prints "brown-out".
+6. **Remote control:** wheels off the ground, hold an arrow and switch off the phone's Wi-Fi. The wheels must stop within about 0.5 s. Also check that the eyes stay smooth (`i` shows the pictures per second).
+7. **Main switch off:** everything goes dark. Measure the current the battery shield still draws from the cell.
 
-Write down the results, especially 5 and 6. They decide whether the battery shield stays.
+Write down the results, especially 5 and 7. They decide whether the battery shield stays.
 
 ## Code structure
 
@@ -112,6 +133,8 @@ Write down the results, especially 5 and 6. They decide whether the battery shie
 | `Buttons.*`, `Touch.*` | debounced inputs |
 | `Sonar.*` | HC-SR04 by interrupt, detects a missing sensor |
 | `Tail.*` | smooth swinging, servo off at rest |
+| `Web.*`, `WebPage.h` | Wi-Fi, web server (own tasks) and the web page. Commands reach the loop through a queue |
+| `secrets.example.h` | template for `secrets.h` with the Wi-Fi login |
 | `Console.*` | serial commands and tests |
 
 PWM channels: motors 0–3, servo 4, backlight 6. Channels 2n and 2n+1 share a timer, so don't mix different frequencies in one pair.

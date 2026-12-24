@@ -11,6 +11,7 @@ In [`1_prototype/`](1_prototype/README.md). Nothing to build yet.
 - **Cyber cat:** white armour, round displays as eyes, glowing spine, segmented tail. [Plan](1_prototype/README.md) and [lessons learned](1_prototype/lessons_learned.md) from v0.1.
 - **Electronics:** ESP32-S3 instead of the UNO, DRV8833 instead of the L293D, 2× GC9A01, OLED, 3 buttons, touch sensor, LED stick. One main board and two ribbon cables. [Wiring](1_prototype/wiring.md).
 - **Firmware `0.2-dev`:** ported to the ESP32-S3, with new eyes, lights, status display, buttons and petting. Refuses to drive without a sensor and notices when it is stuck. Compiles, not tested on hardware yet.
+- **Remote control:** web page on the ESP32 for driving, stopping, temper and eyes, in the home network or the cat's own Wi-Fi. [Guide](1_prototype/firmware/README.md#remote-control-over-wi-fi). Simulated on a computer, not tested on hardware yet.
 - **Tools:** the scripts for print plates, pictures, drawings and banners are now in the repo.
 
 ## 0.1 – Prototype 0 (2026-12-09)

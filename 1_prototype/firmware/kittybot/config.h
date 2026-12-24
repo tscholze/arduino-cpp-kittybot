@@ -139,6 +139,15 @@ const uint16_t BTN_DEBOUNCE_MS = 25;
 const uint16_t BTN_LONG_MS     = 700;
 const uint16_t TOUCH_HOLD_MS   = 120;  // ignore shorter touches (motor noise)
 
+// ---------- Wi-Fi remote control ----------
+// Network name and passwords are in secrets.h (see secrets.example.h). Without it Wi-Fi is off.
+const char WIFI_HOSTNAME[] = "kittybot";     // http://kittybot.local
+const char WIFI_OWN_NAME[] = "KittyBot";     // the cat's own network, if the home network is out of reach
+const uint32_t WIFI_CONNECT_MS   = 20000;    // try the home network this long
+const bool     WIFI_SAVE_POWER   = false;    // true: draws less current, but reacts more slowly
+const uint32_t WEB_DRIVE_MS      = 500;      // no command for this long: motors stop (the page sends one every ~120 ms)
+const uint32_t WEB_LOGIN_LOCK_MS = 1000;     // pause after a wrong password
+
 // ---------- Battery voltage (optional) ----------
 // Needs a wire from the 18650's + through a 100 k / 100 k divider to PIN_BATTERY.
 const bool  BATTERY_ENABLED = false;

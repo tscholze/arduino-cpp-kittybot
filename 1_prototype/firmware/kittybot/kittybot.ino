@@ -21,6 +21,7 @@
 #include "Status.h"
 #include "Tail.h"
 #include "Touch.h"
+#include "Web.h"
 
 void setup() {
   Drive::begin();  // first, so the motors are off for sure
@@ -33,6 +34,7 @@ void setup() {
   Tail::begin();
   Behavior::begin(millis());
   Status::begin();
+  Web::begin();
 }
 
 void loop() {
@@ -40,6 +42,7 @@ void loop() {
   Buttons::update(now);
   Touch::update(now);
   Console::update();
+  Web::update(now);
   Sonar::update(now);
   Behavior::update(now);
   Drive::update(now);

@@ -9,6 +9,7 @@
 #include "Status.h"
 #include "Tail.h"
 #include "Touch.h"
+#include "Web.h"
 #include <esp_system.h>
 
 namespace {
@@ -25,7 +26,7 @@ bool idle(uint32_t ms) {
     Sonar::update(now);
     Tail::update(now);
     Lights::update(now);
-    if (Buttons::take() == Button::Stop) {
+    if (Buttons::take() == Button::Stop || Web::takeStop()) {
       Drive::halt();
       aborted = true;
       Serial.println(F(TXT("Stopped", "Gestoppt")));
@@ -249,7 +250,7 @@ void handle(char c) {
     case '0': Behavior::sit(); break;
     case 'n': Behavior::nap(); break;
     case 'w': case 'a': case 's': case 'd': case 'q': case ' ':
-      Behavior::manual(c);
+      Behavior::manual(c, MANUAL_MS);
       break;
     case '+': Behavior::changeSpeed(10); break;
     case '-': Behavior::changeSpeed(-10); break;

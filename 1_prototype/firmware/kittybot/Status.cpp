@@ -5,6 +5,7 @@
 #include "Eyes.h"
 #include "Sonar.h"
 #include "Touch.h"
+#include "Web.h"
 #define LGFX_USE_V1
 #include <LovyanGFX.hpp>
 
@@ -76,6 +77,10 @@ void drawSystem() {
   canvas.printf(TXT("Eyes: %.0f fps", "Augen: %.0f fps"), Eyes::fps());
   canvas.setCursor(0, 40);
   canvas.printf(TXT("Free RAM: %u KB", "RAM frei: %u KB"), (unsigned)(ESP.getFreeHeap() / 1024));
+  char ip[16];
+  Web::address(ip, sizeof(ip));
+  canvas.setCursor(0, 52);
+  canvas.printf(TXT("WiFi: %s", "WLAN: %s"), ip);
 }
 
 void task(void *) {

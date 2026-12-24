@@ -8,6 +8,7 @@
 #include "Status.h"
 #include "Tail.h"
 #include "Touch.h"
+#include "Web.h"
 
 namespace {
 enum class State : uint8_t { Wake, Sit, Happy, Roam, Pause, Avoid, Nap, Manual, Petted, Stopped, NoSensor };
@@ -379,22 +380,32 @@ void Behavior::sit() { enter(State::Sit, millis()); }
 void Behavior::roam() { startRoaming(millis()); }
 void Behavior::nap() { enter(State::Nap, millis()); }
 
-void Behavior::manual(char cmd) {
+void Behavior::stop() { enter(State::Stopped, millis()); }
+bool Behavior::stopped() { return state == State::Stopped; }
+bool Behavior::acceptsRemote() { return state != State::Stopped && state != State::Petted; }
+
+// The web page repeats the command several times per second, so nothing here may jerk or flood the console
+void Behavior::manual(char cmd, uint32_t ms) {
   uint32_t now = millis();
+  if (cmd == 'w' && !Sonar::ok()) {
+    if (state != State::NoSensor) enter(State::NoSensor, now);
+    return;
+  }
   if (state != State::Manual) enter(State::Manual, now);
+  if (cmd == 'w' && Sonar::cm() < DIST_AVOID) {
+    Drive::halt();  // an earlier command may still be driving
+    manualUntil = 0;
+    manualForward = false;
+    if (Eyes::mood() != Mood::Surprised) {
+      Eyes::setMood(Mood::Surprised);
+      Serial.println(F(TXT("Obstacle in front of the snout", "Hindernis vor der Schnauze")));
+    }
+    return;
+  }
   Eyes::setMood(Mood::Normal);
   manualForward = false;
   switch (cmd) {
     case 'w':
-      if (!Sonar::ok()) {
-        enter(State::NoSensor, now);
-        return;
-      }
-      if (Sonar::cm() < DIST_AVOID) {
-        Eyes::setMood(Mood::Surprised);
-        Serial.println(F(TXT("Obstacle in front of the snout", "Hindernis vor der Schnauze")));
-        return;
-      }
       drive(SPEED_CRUISE, SPEED_CRUISE);
       Eyes::look(0, 0);
       manualForward = true;
@@ -404,7 +415,7 @@ void Behavior::manual(char cmd) {
     case 'd': turn(-1); Eyes::look(-0.9f, 0); break;
     default:  Drive::stop(); manualUntil = 0; return;
   }
-  manualUntil = now + MANUAL_MS;
+  manualUntil = (now + ms) | 1;  // 0 means "not driving"
 }
 
 void Behavior::changeSpeed(int deltaPercent) {
@@ -413,6 +424,8 @@ void Behavior::changeSpeed(int deltaPercent) {
   Serial.print(speedPct);
   Serial.println(F(" %"));
 }
+
+int Behavior::speed() { return speedPct; }
 
 void Behavior::nextTemper() {
   temper = (temper + 1) % (sizeof(TEMPERS) / sizeof(TEMPERS[0]));
@@ -442,6 +455,10 @@ void Behavior::printStatus(Print &out) {
   out.print(Eyes::fps(), 0);
   out.print(F(" fps | OLED "));
   out.print(Status::found() ? F("ok") : F(TXT("missing", "fehlt")));
+  char ip[16];
+  Web::address(ip, sizeof(ip));
+  out.print(F(TXT(" | Wi-Fi ", " | WLAN ")));
+  out.print(ip);
   if (BATTERY_ENABLED) {
     out.print(F(TXT(" | Battery ", " | Akku ")));
     out.print(Status::batteryV(), 2);

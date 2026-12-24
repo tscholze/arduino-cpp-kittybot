@@ -11,6 +11,7 @@ In [`1_prototype/`](1_prototype/README_De.md). Noch nichts zum Nachbauen.
 - **Cyber-Katze:** weiße Panzerung, runde Displays als Augen, leuchtendes Rückgrat, Gliederschwanz. [Plan](1_prototype/README_De.md) und [Lessons Learned](1_prototype/lessons_learned_De.md) aus v0.1.
 - **Elektronik:** ESP32-S3 statt UNO, DRV8833 statt L293D, 2× GC9A01, OLED, 3 Knöpfe, Touch-Sensor, LED-Stick. Ein Mainboard und zwei Flachbandkabel. [Verdrahtung](1_prototype/wiring_De.md).
 - **Firmware `0.2-dev`:** auf den ESP32-S3 portiert, mit neuen Augen, Lichtern, Statusanzeige, Knöpfen und Streicheln. Fährt nicht ohne Sensor und merkt, wenn sie festhängt. Kompiliert, noch nicht an Hardware getestet.
+- **Fernsteuerung:** Webseite auf dem ESP32 zum Fahren, Stoppen und für Laune und Augen, im Heimnetz oder im eigenen WLAN der Katze. [Anleitung](1_prototype/firmware/README_De.md#fernsteuerung-im-wlan). Am Computer simuliert, noch nicht an Hardware getestet.
 - **Werkzeuge:** Die Skripte für Druckplatten, Bilder, Zeichnungen und Banner liegen jetzt im Repo.
 
 ## 0.1 – Prototyp 0 (09.12.2026)

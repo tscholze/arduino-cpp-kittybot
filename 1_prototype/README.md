@@ -17,7 +17,7 @@ v0.2 is a **cyber cat**: white armour, a dark visor with two round displays as e
 | Snout | HC-SR04 |
 | Petting | TTP223B under the top of the head |
 | Status | 0.96" OLED (SSD1306) on the back |
-| Control | 3 buttons: start/pause, mode, stop |
+| Control | 3 buttons: start/pause, mode, stop. Plus a web page over the ESP32's Wi-Fi |
 | Light | WS2812 stick with 8 LEDs as the spine |
 | Tail | SG90 with 6–8 printed links |
 | Power | AZDelivery 18650 Battery Shield V3 with one main switch |
@@ -32,7 +32,9 @@ Details: [wiring.md](wiring.md).
 4. **Fits the first time.** Modelled from measured parts, checked with a fit test (M1, M7, M8).
 5. **Never drives blind.** Notices a missing sensor and being stuck (F1, F4).
 
-**Not in v0.2:** Wi-Fi, Bluetooth, an app or sound. The ESP32 leaves room for them later.
+6. **Remote control.** From a phone over Wi-Fi, without an app. If the connection drops, the cat stops.
+
+**Not in v0.2:** Bluetooth, an app of its own, a camera or sound.
 
 ## Decided
 
@@ -43,13 +45,14 @@ Details: [wiring.md](wiring.md).
 | Connections | perfboard with sockets, ribbon cables, JST-XH | breadboards are too big and work loose while driving |
 | Power | 18650 shield, not 2 × AA | 2 AA only deliver 2.4–3 V |
 | Tail | links on the SG90, with a piece of filament as the spring | moves like a wave without more electronics |
+| Remote control | web page on the ESP32, only in the home network or the cat's own Wi-Fi | no app, no cloud, no extra parts |
 | Look | white and dark grey with turquoise | |
 | Rear support | keep the printed skid | the cat drives on smooth floors |
 
 ## Modules
 
 1. **Frame** (dark): base plate with posts, motors, battery, skid, paws and tail
-2. **Tray:** carries the main board, 4 screws from above
+2. **Tray:** carries the main board, 4 screws from above. No metal around the ESP32's antenna
 3. **Head:** white helmet, open at the front. The dark visor with displays and sensor is screwed on from the front
 4. **Body:** white armour, hooked in at the front, 2 screws at the back
 5. **Back plate** (dark): OLED, buttons and light, 4 screws from above. Also the service hatch
@@ -86,6 +89,7 @@ Please measure the real parts with calipers and note the values here.
 
 - [x] Lessons learned, plan, wiring
 - [x] Firmware for the ESP32-S3: compiles, not tested on hardware
+- [x] Remote control over Wi-Fi: simulated on a computer, not tested on hardware
 - [x] **1. Look:** 3D concept approved
 - [ ] **2. Bench test and measuring:** [bench test](firmware/README.md#bench-test), list above
 - [ ] **3. Fit test:** print a strip with all cutouts and two tail links

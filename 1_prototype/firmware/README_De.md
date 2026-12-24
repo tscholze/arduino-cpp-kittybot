@@ -33,7 +33,27 @@ Die Board-Einstellungen stehen in `kittybot/sketch.yaml`. In der Arduino-IDE wä
 
 Für deutsche Ausgaben (seriell und OLED) setz `KITTYBOT_LANG_DE` in `config.h` auf `1`.
 
-Speicherbedarf: 437 KB Flash (13 %), 27 KB RAM (8 %), dazu zur Laufzeit etwa 115 KB für die Augen.
+Speicherbedarf: 437 KB Flash (13 %) und 27 KB RAM (8 %), mit WLAN 1090 KB (34 %) und 52 KB (15 %). Dazu kommen zur Laufzeit etwa 115 KB für die Augen und der Speicher fürs WLAN.
+
+## Fernsteuerung im WLAN
+
+Die Katze lässt sich im Browser steuern, ohne App. Einmalig einrichten:
+
+```bash
+cp kittybot/secrets.example.h kittybot/secrets.h
+```
+
+Trag in `secrets.h` dein WLAN (2,4 GHz) und ein eigenes Passwort für die Webseite ein und spiel den Sketch neu auf. Git ignoriert die Datei. Ohne sie bleibt das WLAN aus.
+
+Öffne danach **http://kittybot.local**. Klappt das nicht, nimm die IP-Adresse von der System-Seite des OLED oder aus dem seriellen Monitor.
+
+- **Fahren:** Pfeil gedrückt halten, am Computer auch `W` `A` `S` `D` oder die Pfeiltasten. Leertaste = Stopp.
+- **Unterwegs:** Findet die Katze dein WLAN 20 s lang nicht, macht sie ihr eigenes Netz „KittyBot“ auf. Dessen Passwort ist das der Webseite, die Adresse http://192.168.4.1. Zurück ins Heimnetz geht es nach einem Neustart.
+- **Verbindung weg:** Kommt 0,5 s lang kein Fahrbefehl, stoppen die Motoren. Streunt die Katze von selbst, streunt sie weiter.
+- **Vorrang:** Der Stopp-Knopf, Streicheln und die Hinderniserkennung gehen vor. Nach Stopp wecken nur „Sitzen“, „Streunen“, „Schlafen“ oder der Start-Knopf die Katze.
+
+> [!CAUTION]
+> Gib die Seite **nicht per Portfreigabe** ins Internet frei: Sie ist unverschlüsselt (http). Von außerhalb erreichst du sie sicher über ein VPN in dein Heimnetz, zum Beispiel vom Router. Lass die Katze nur fahren, wenn du sie siehst.
 
 ## Bedienung
 
@@ -93,10 +113,11 @@ Mach ihn, bevor die CAD-Arbeit beginnt. Für Signale reicht ein Breadboard, Moto
 2. **Nur der ESP32:** Sketch aufspielen. Im seriellen Monitor erscheint die Hilfe. „Kein Sonar“ ist hier noch richtig.
 3. **Ein Bauteil nach dem anderen**, beim Stecken immer ausgeschaltet: OLED (`i` zeigt „OLED ok“), Augen (`e`), HC-SR04 (`u`), Knöpfe und Touch-Sensor (`b`), LEDs (`l`), Servo (`t`), Motoren (`m`).
 4. **HC-SR04 abziehen**, während die Katze streunt: Sie muss stehen bleiben und rot blinken.
-5. **Stromtest (`p`):** Dabei die 5-V-Schiene messen. Sie muss **über 4,7 V** bleiben, der ESP32 darf nicht neu starten, und DRV8833 und Akku-Shield dürfen nicht zu heiß zum Anfassen werden. Nach einem Spannungseinbruch meldet der nächste Start „Brown-out“.
-6. **Hauptschalter aus:** Alles wird dunkel. Miss, wie viel Strom das Akku-Shield noch aus der Zelle zieht.
+5. **Stromtest (`p`), mit WLAN an und offener Webseite:** Dabei die 5-V-Schiene messen. Sie muss **über 4,7 V** bleiben, der 3V3-Pin bei etwa 3,3 V. Der ESP32 darf nicht neu starten, und DRV8833 und Akku-Shield dürfen nicht zu heiß zum Anfassen werden. Nach einem Spannungseinbruch meldet der nächste Start „Brown-out“.
+6. **Fernsteuerung:** Räder in der Luft, Pfeil halten und dabei das WLAN am Handy ausschalten. Die Räder müssen in etwa 0,5 s stehen. Prüf auch, ob die Augen flüssig bleiben (`i` zeigt die Bilder pro Sekunde).
+7. **Hauptschalter aus:** Alles wird dunkel. Miss, wie viel Strom das Akku-Shield noch aus der Zelle zieht.
 
-Notier dir die Ergebnisse, vor allem von 5 und 6. Davon hängt ab, ob das Akku-Shield bleibt.
+Notier dir die Ergebnisse, vor allem von 5 und 7. Davon hängt ab, ob das Akku-Shield bleibt.
 
 ## Aufbau des Codes
 
@@ -112,6 +133,8 @@ Notier dir die Ergebnisse, vor allem von 5 und 6. Davon hängt ab, ob das Akku-S
 | `Buttons.*`, `Touch.*` | entprellte Eingänge |
 | `Sonar.*` | HC-SR04 per Interrupt, erkennt einen fehlenden Sensor |
 | `Tail.*` | weiches Schwingen, Servo in Ruhe aus |
+| `Web.*`, `WebPage.h` | WLAN, Webserver (eigene Tasks) und die Webseite. Befehle laufen über eine Warteschlange in die Schleife |
+| `secrets.example.h` | Vorlage für `secrets.h` mit den WLAN-Daten |
 | `Console.*` | serielle Befehle und Tests |
 
 PWM-Kanäle: Motoren 0–3, Servo 4, Hintergrundlicht 6. Die Kanäle 2n und 2n+1 teilen sich einen Timer, also keine verschiedenen Frequenzen in einem Paar mischen.
