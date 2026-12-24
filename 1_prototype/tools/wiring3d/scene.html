@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>KittyBot v0.2 wiring in 3D</title>
+<meta name="claude:search" content="Interactive 3D model of the wiring of KittyBot v0.2, a 3D-printed robot cat. Shows battery, switch, main board with ESP32-S3 and DRV8833, motors, tail servo, displays, sensors, buttons and light with coloured cables. Turn it, zoom in, jump to a group and read which wire goes to which GPIO. English and German.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Template: wiring3d.py fills in the pins from the firmware's config.h. SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<style>
+:root{--bg:#e4f3f0;--ink:#14222b;--mute:#4b5d66;--card:#ffffff;--acc:#007f78}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Avenir Next",Avenir,"Segoe UI",Helvetica,Arial,sans-serif;overflow:hidden}
+#stage,#stage canvas,#lines{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage canvas{touch-action:none;cursor:grab}#lines,#labels{pointer-events:none}
+#labels{position:absolute;inset:0;overflow:hidden}
+h1{position:absolute;left:32px;top:24px;margin:0;font-size:34px;line-height:1.1;font-weight:700;pointer-events:none}
+h1 small{display:block;font-size:17px;font-weight:500;color:var(--mute);margin-top:6px}
+.l{position:absolute;transform:translate(-50%,-50%);background:var(--card);border-radius:8px;padding:5px 11px 6px;font-weight:650;font-size:16px;line-height:1.2;white-space:nowrap;box-shadow:0 2px 8px #14222b22}
+.l i{display:block;font-style:normal;font-weight:500;font-size:13.5px;color:var(--mute)}
+#panel{position:absolute;right:28px;top:50%;transform:translateY(-50%);background:var(--card);border-radius:14px;padding:16px 20px 14px;box-shadow:0 6px 24px #14222b22;max-height:calc(100% - 40px);overflow:auto}
+#panel h2{margin:0 0 8px;font-size:19px;line-height:1.2}
+#panel table{border-collapse:collapse;font-size:15.5px;line-height:1.25}
+#panel td,#panel th{padding:3.5px 14px 3.5px 0;text-align:left;white-space:nowrap}#panel th{font-size:13.5px;color:var(--mute);font-weight:500}
+#panel td:last-child,#panel th:last-child{padding-right:0}
+#panel p{margin:10px 0 0;font-size:14px;color:var(--mute);max-width:300px}
+.d{display:inline-block;width:22px;height:8px;border-radius:4px;vertical-align:middle}
+#key{position:absolute;left:32px;bottom:24px;display:flex;gap:18px;font-size:15px;pointer-events:none;flex-wrap:wrap}#key .d{margin-right:7px}
+#nav{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:4px;background:var(--card);padding:5px;border-radius:14px;box-shadow:0 4px 18px #14222b2b}
+#nav button{font:inherit;font-weight:600;border:0;background:none;color:var(--ink);padding:0 15px;height:44px;border-radius:10px;cursor:pointer}
+#nav button[aria-pressed=true]{background:var(--acc);color:#fff}#nav button:focus-visible{outline:3px solid var(--ink)}
+.close h1,.close #key,.head #key{background:var(--card);padding:10px 18px 12px;border-radius:14px;box-shadow:0 4px 18px #14222b22;margin:-8px 0 0 -8px}
+.shot #nav{display:none}body:not(.shot) #key{bottom:88px}
+@media(max-width:1300px){.l{font-size:14px;padding:4px 8px}.l i{display:none}#panel{padding:12px 16px}#panel table{font-size:14px}#panel p{max-width:230px;font-size:13px}}
+@media(max-width:900px){h1{font-size:23px;left:16px;top:14px}h1 small{font-size:14px}.l{font-size:12px;padding:3px 7px}.l i{display:none}#panel{right:12px;left:12px;top:auto;bottom:80px;transform:none;max-height:34%;padding:10px 14px}#panel p{max-width:none}#key{display:none}#nav button{padding:0 9px;font-size:14px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<div id="stage"></div><svg id="lines"></svg><div id="labels"></div>
+<h1 id="title">KittyBot v0.2</h1><div id="panel" hidden></div><div id="key"></div><div id="nav"></div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const PIN = /*PINS*/{}/*END*/;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const TAU = Math.PI * 2;
+const $ = id => document.getElementById(id);
+
+// ---------- language and view, from the address: #main-de, or #shot-main-de for a clean picture ----------
+const VIEWS = ['all', 'main', 'head', 'back'];
+let lang = (navigator.language || 'en').startsWith('de') ? 'de' : 'en', view = 'all', shot = false;
+function readHash() {
+  const h = location.hash.slice(1).split('-');
+  shot = h.includes('shot');
+  if (h.includes('de')) lang = 'de';
+  if (h.includes('en')) lang = 'en';
+  view = VIEWS.find(v => h.includes(v)) || view;
+}
+readHash();
+const T = (en, de) => () => lang === 'de' ? de : en;
+
+// ---------- nets: colour of every wire ----------
+const C = {
+  V5: '#e0252b', GND: '#23282c', V33: '#ff8a00',
+  SCK: '#1668dc', MOSI: '#0fa8e0', DC: '#7a3fd0', CSL: '#12a150', CSR: '#7ac943', RST: '#8a5a2b', BL: '#f4f4ee',
+  TOUCH: '#ff4fa3', TRIG: '#f2c200', ECHO: '#00a896',
+  SDA: '#1668dc', SCL: '#12a150', LED: '#ff4fa3', START: '#7a3fd0', MODE: '#0fa8e0', STOP: '#00a896',
+  IN1: '#1668dc', IN2: '#0fa8e0', IN3: '#12a150', IN4: '#7ac943', EEP: '#7a3fd0', TAIL: '#f2c200',
+  ML1: '#a0522d', ML2: '#8f9aa1', MR1: '#a0522d', MR2: '#8f9aa1',
+};
+// Ribbon cables: net and GPIO of wire 1, 2, 3 …
+const HEAD = [['V5'], ['GND'], ['V33'], ['GND'], ['SCK', PIN.PIN_TFT_SCK], ['GND'], ['MOSI', PIN.PIN_TFT_MOSI], ['DC', PIN.PIN_TFT_DC],
+  ['CSL', PIN.PIN_TFT_CS[0]], ['CSR', PIN.PIN_TFT_CS[1]], ['RST', PIN.PIN_TFT_RST], ['BL', PIN.PIN_TFT_BL],
+  ['TOUCH', PIN.PIN_TOUCH], ['TRIG', PIN.PIN_TRIG], ['GND'], ['ECHO', PIN.PIN_ECHO]];
+const BACK = [['V5'], ['GND'], ['V33'], ['GND'], ['SDA', PIN.PIN_SDA], ['SCL', PIN.PIN_SCL], ['LED', PIN.PIN_LIGHTS],
+  ['START', PIN.PIN_BTN_START], ['MODE', PIN.PIN_BTN_MODE], ['STOP', PIN.PIN_BTN_STOP]];
+const NAME = {V5: '5V', V33: '3V3', CSL: 'CS L', CSR: 'CS R'};
+
+// ---------- scene ----------
+const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.NeutralToneMapping;
+$('stage').append(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .03).texture;
+scene.environmentIntensity = .62;
+const sun = new THREE.DirectionalLight('#fff', 2.1);
+sun.position.set(-130, 330, 120); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096); sun.shadow.radius = 5; sun.shadow.bias = -.0004; sun.shadow.normalBias = .25;
+Object.assign(sun.shadow.camera, {left: -300, right: 300, top: 220, bottom: -220, near: 50, far: 700});
+sun.target.position.set(33, 0, -10); scene.add(sun, sun.target);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShadowMaterial({opacity: .2}));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const camera = new THREE.PerspectiveCamera(26, 1, 10, 4000);
+
+// ---------- building blocks (mm, y up, z towards the viewer) ----------
+const mats = {};
+const mat = (c, o = {}) => mats[c + JSON.stringify(o)] ??= new THREE.MeshStandardMaterial({color: c, roughness: .5, metalness: 0, ...o});
+const metal = c => mat(c, {metalness: .9, roughness: .3});
+const GOLD = metal('#e2b34a'), SILVER = metal('#cfd4d8'), BLACK = mat('#1b1e21'), DARK = mat('#2c3338');
+const GROUP = {}; let G = scene;                              // parts are collected in groups, a view can hide some
+const group = n => { G = GROUP[n] ??= new THREE.Group(); scene.add(G); };
+function add(geo, m, x, y, z, parent = G) {
+  const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o;
+}
+const box = (w, h, d, m, x, y, z, r = .6, p) => add(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.01, h / 2.01, d / 2.01)), m, x, y + h / 2, z, p);
+const cyl = (r, h, m, x, y, z, p, r2 = r) => add(new THREE.CylinderGeometry(r2, r, h, 48), m, x, y + h / 2, z, p);
+function rod(a, b, r, m, p) {
+  const o = cyl(r, a.distanceTo(b), m, 0, 0, 0, p); o.position.copy(a).lerp(b, .5);
+  o.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize()); return o;
+}
+function decal(w, d, x, y, z, draw, o = {}) {  // drawn picture lying on top of a part
+  const k = o.k || 16, c = document.createElement('canvas'); c.width = w * k; c.height = d * k;
+  const g = c.getContext('2d'); g.scale(k, k); draw(g, w, d);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
+  const m = o.glow ? new THREE.MeshBasicMaterial({map: t, toneMapped: false}) : new THREE.MeshStandardMaterial({map: t, transparent: true, roughness: .7});
+  const q = add(new THREE.PlaneGeometry(w, d), m, x, y, z, o.p); q.rotation.x = -Math.PI / 2; q.rotation.z = o.rot || 0; q.castShadow = false; return q;
+}
+function txt(g, s, x, y, size, col = '#fff', align = 'center', weight = 700) {
+  g.fillStyle = col; g.font = `${weight} ${size}px Avenir Next,Helvetica,Arial`; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(s, x, y);
+}
+const PORT = {};                                              // 'part.pin' → place where a wire is soldered
+const port = (n, x, y, z) => PORT[n] = V(x, y, z);
+const P = n => { if (!PORT[n]) throw Error('no port ' + n); return PORT[n]; };
+const SEG = [];                                               // wires on the boards, for the check
+const USED = [];                                              // [net, from, to]: every connection that was drawn
+const T0 = 3;                                                 // top of the circuit boards
+function board(w, d, x, z, col, perf) {
+  box(w, 1.6, d, mat(col, {roughness: .6}), x, T0 - 1.6, z, .7);
+  if (perf) decal(w - 3, d - 3, x, T0 + .02, z, (g, W, D) => {
+    for (let i = 1.27; i < W; i += 2.54) for (let j = 1.27; j < D; j += 2.54) {
+      g.fillStyle = '#d9a860'; g.beginPath(); g.arc(i, j, .82, 0, 7); g.fill(); g.fillStyle = '#6b4a22'; g.beginPath(); g.arc(i, j, .42, 0, 7); g.fill();
+    }
+  }, {k: 12});
+  for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) cyl(1.5, .5, SILVER, x + a * (w / 2 - 3), T0 - .3, z + b * (d / 2 - 3));
+}
+function strip(part, names, x, z, dx, dz, top = T0) {          // row of solder pins
+  names.forEach((n, i) => {
+    const a = x + dx * 2.54 * i, b = z + dz * 2.54 * i;
+    cyl(.95, .35, GOLD, a, top, b); cyl(.36, 2.6, GOLD, a, top, b);
+    port(`${part}.${n}`, a, top + 1.1, b);
+  });
+}
+const ball = (p, r, m) => add(new THREE.SphereGeometry(r, 16, 12), m, p.x, p.y, p.z);
+const wireMat = n => mat(C[n], {roughness: .38});
+function tube(pts, r, net) {
+  const c = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  return add(new THREE.TubeGeometry(c, Math.max(48, Math.round(c.getLength() / 1.6)), r, 14), wireMat(net), 0, 0, 0);
+}
+// Loose cable: leaves both ends in a given direction and lies on the table in between
+function cable(net, a, b, da, db, via = [], r = .75) {
+  USED.push([net, a, b]);
+  const p = P(a), q = P(b), up = V(0, 2.2, 0);
+  tube([p, p.clone().addScaledVector(da, 4).add(up), ...(via.length ? [p.clone().addScaledVector(da, 11).setY(1.6)] : []), ...via,
+    ...(via.length ? [q.clone().addScaledVector(db, 11).setY(1.6)] : []), q.clone().addScaledVector(db, 4).add(up), q], r, net);
+  ball(p, r * 1.15, SILVER); ball(q, r * 1.15, SILVER);
+}
+// Wire on a circuit board: along x on the upper level, along z in its own lane on the lower level.
+// ja, jb: sideways step at the ends, to pass between other pins
+function trace(net, a, lane, b, {ja = 0, jb = 0, r = .29} = {}) {
+  USED.push([net, a, b]);
+  const p = P(a), q = P(b), lo = T0 + .45, hi = T0 + 1.35, m = wireMat(net);
+  const pts = [V(p.x, lo, p.z), V(p.x, lo, p.z + ja), V(p.x, hi, p.z + ja), V(lane, hi, p.z + ja), V(lane, lo, p.z + ja), V(lane, lo, q.z + jb), V(lane, hi, q.z + jb), V(q.x, hi, q.z + jb), V(q.x, lo, q.z + jb), V(q.x, lo, q.z)];
+  pts.forEach((v, i) => { if (i) SEG.push([net, r, pts[i - 1].toArray(), v.toArray()]); ball(v, r, m); if (i && v.distanceTo(pts[i - 1]) > .01) rod(pts[i - 1], v, r, m); });
+}
+function resistor(x0, x1, y, z, bands) {                      // lies along x, returns nothing: its ends are ports
+  rod(V(x0, y, z), V(x1, y, z), .32, SILVER); rod(V(x0, T0, z), V(x0, y, z), .32, SILVER); rod(V(x1, T0, z), V(x1, y, z), .32, SILVER);
+  const m = (x0 + x1) / 2; rod(V(m - 3, y, z), V(m + 3, y, z), 1.2, mat('#8fc6d6'));
+  bands.forEach((c, i) => rod(V(m - 2 + i * 1.1, y, z), V(m - 1.5 + i * 1.1, y, z), 1.27, mat(c)));
+}
+function idc(part, n, x, z) {                                 // box header with ribbon plug, long side along z
+  const L = n / 2 * 2.54 + 7.5;
+  box(8.8, 6, L, mat('#25292d'), x, T0, z, .5); box(6.2, 4.5, L - 3, mat('#4a5258'), x, T0 + 5, z, .8);
+  add(new THREE.ConeGeometry(1.1, 2, 3), mat('#fff'), x - 5.6, T0 + .3, z - n / 4 * 2.54 + 1.27).rotation.set(0, Math.PI / 2, 0);
+  for (let i = 0; i < n; i++) port(`${part}.${i + 1}`, x + (i % 2 ? 1.27 : -1.27), T0 + 1, z + (Math.floor(i / 2) - n / 4 + .5) * 2.54);
+}
+function ribbon(rows, a, b, xa, za, xb, zb) {
+  rows.forEach(([net], i) => {
+    USED.push([net, `${a}.${i + 1}`, `${b}.${i + 1}`]);
+    const o = (i - (rows.length - 1) / 2) * 1.27, y = T0 + 8.2, m = (xa + xb) / 2;
+    tube([V(xa, y, za + o), V(xa + 7, y, za + o), V(xa + 15, y + 1.5, za + o), V(m, y + 3, (za + zb) / 2 + o), V(xb - 15, y + 1.5, zb + o), V(xb - 7, y, zb + o), V(xb, y, zb + o)], .62, net);
+  });
+}
+function jst(part, names, x, z) {                             // white plug at the left edge of the main board
+  const L = names.length * 2.5 + 2.6;
+  box(7, 7, L, mat('#f3f1ea'), x, T0, z, .6); box(4, 1, L - 2, mat('#d9d5c8'), x - .5, T0 + 6.6, z, .3);
+  names.forEach((n, i) => { const c = z + (i - (names.length - 1) / 2) * 2.5; port(`${part}.${n}`, x + 3, T0 + 1.1, c); port(`${part}>${n}`, x - 3.4, T0 + 3.6, c); });
+}
+
+// ---------- battery and switch ----------
+group('main');
+{ const x = -140, z = -88;
+  board(99, 32, x, z, '#1f7a4d'); box(77, 5, 23, BLACK, x + 4, T0, z, 1);
+  rod(V(x - 28, T0 + 10.5, z), V(x + 35, T0 + 10.5, z), 9.2, mat('#3d6fd6', {roughness: .3})); rod(V(x + 35, T0 + 10.5, z), V(x + 37.5, T0 + 10.5, z), 4, SILVER);
+  for (const s of [-1, 1]) box(4, 13, 21, BLACK, x + 4 + s * 36.5, T0, z, 1);
+  decal(44, 9, x + 3, T0 + 19.75, z, (g, w, h) => { txt(g, '18650  Li-Ion', w / 2, h / 2, 5.2); }, {k: 20});
+  box(8, 3, 6, SILVER, x - 44, T0, z + 12, .6); box(9, 4, 5, DARK, x - 40, T0, z - 11, .5);
+  strip('bat', ['V5', 'GND'], x + 46.6, z - 2, 0, 1);
+  decal(9, 7, x + 46, T0 + .03, z + 6.6, (g, w) => { txt(g, '5V GND', w / 2, 2.4, 2.1); });
+}
+{ const x = -70, z = -62;                                      // rocker switch
+  box(21, 9, 15, BLACK, x, 0, z, 1.2); box(17, 3, 11, DARK, x, 8, z, 1).rotation.z = .16; box(5, .5, 1.4, mat('#fff'), x - 4, 10.45, z, .2).rotation.z = .16;
+  for (const [n, s] of [['in', -1], ['out', 1]]) { box(4, 1, 4, SILVER, x + s * 11.5, 3, z, .3); port('sw.' + n, x + s * 13, 4, z); }
+}
+// ---------- main board ----------
+const EX = -2, J1x = EX - 12.7, J3x = EX + 12.7, ez = i => (i - 10.5) * 2.54;
+{ board(106, 72, 0, 0, '#1c5a45', true);
+  // ESP32-S3-DevKitC-1, antenna at the back, USB in front
+  const J1 = ['3V3', '3V3b', 'RST', 4, 5, 6, 7, 15, 16, 17, 18, 8, 3, 46, 9, 10, 11, 12, 13, 14, '5V', 'GND'];
+  const J3 = ['GNDb', 'TX', 'RX', 1, 2, 42, 41, 40, 39, 38, 37, 36, 35, 0, 45, 48, 47, 21, 20, 19, 'GNDc', 'GNDd'];
+  const y = T0 + 9.5;
+  for (const [X, J] of [[J1x, J1], [J3x, J3]]) {
+    box(2.5, 8.5, 56, BLACK, X, T0, 0, .3);
+    J.forEach((n, i) => { port('esp.' + n, X, T0 + 1, ez(i)); cyl(.36, 1.6, GOLD, X, y + 1.2, ez(i)); cyl(.85, .15, GOLD, X, y + 1.6, ez(i)); });
+  }
+  box(29, 1.6, 66, mat('#17191d'), EX, y, 1, .8);
+  box(16.4, 3, 18, SILVER, EX, y + 1.6, -17.5, .5); box(16.4, .9, 6.5, mat('#101215'), EX, y + 1.6, -30, .2);
+  for (const s of [-1, 1]) { box(8.6, 3.2, 7.4, SILVER, EX + s * 5.2, y + 1.6, 32.4, 1.4); box(3.4, 1.4, 4.4, SILVER, EX + s * 5.4, y + 1.6, 21, .4); box(2, .5, 2.4, BLACK, EX + s * 5.4, y + 3, 21, .2); }
+  box(4.6, 1.2, 4.6, BLACK, EX, y + 1.6, 9.5, .2); box(3.2, 1.4, 3.2, mat('#fff'), EX, y + 1.6, 1, .3);
+  decal(16, 14, EX, y + 4.65, -17, (g, w) => { txt(g, 'ESP32-S3', w / 2, 4, 3, '#30363b'); txt(g, 'N16R8', w / 2, 8.4, 2.4, '#30363b'); }, {k: 30});
+  decal(29, 66, EX, y + 1.63, 1, (g, w) => {
+    const L = v => String(v).replace(/[b-d]$/, '');
+    J1.forEach((n, i) => txt(g, L(n), 2.9, ez(i) + 32, 1.6, '#fff', 'left')); J3.forEach((n, i) => txt(g, L(n), w - 2.9, ez(i) + 32, 1.6, '#fff', 'right'));
+  }, {k: 34});
+  // DRV8833
+  const dx = -31, dz = -12.7, top = T0 + 4.1;
+  box(17.5, 1.6, 20, mat('#7b1fa2'), dx, T0 + 2.5, dz, .5); box(5, 1.1, 6.5, BLACK, dx, top, dz + 1, .2);
+  const left = ['OUT1', 'OUT2', 'OUT3', 'OUT4', 'VM', 'GND'], right = ['IN1', 'IN2', 'IN3', 'IN4', 'EEP', 'ULT'];
+  for (const [X, J] of [[dx - 7, left], [dx + 7, right]]) { box(2.4, 2.5, 15.2, BLACK, X, T0, dz, .2); J.forEach((n, i) => { const c = ez(3 + i); cyl(.9, .15, GOLD, X, top, c); cyl(.36, 1.2, GOLD, X, top, c); port('drv.' + n, X, T0 + 1, c); }); }
+  decal(17.5, 20, dx, top + .03, dz, (g, w, h) => { left.forEach((n, i) => txt(g, n, 3.2, ez(3 + i) - dz + h / 2, 1.35, '#fff', 'left')); right.forEach((n, i) => txt(g, n, w - 3.2, ez(3 + i) - dz + h / 2, 1.35, '#fff', 'right')); txt(g, 'DRV8833', w / 2, 1.6, 2); }, {k: 40});
+  // plugs
+  jst('jbat', ['V5', 'GND'], -48.5, -29); jst('jml', ['1', '2'], -48.5, -17.8); jst('jmr', ['1', '2'], -48.5, -8); jst('jtail', ['SIG', 'V5', 'GND'], -48.5, 28);
+  idc('mh', 16, 40, -14.605); idc('mb', 10, 40, 18.415);
+  // capacitor
+  cyl(5, 1, BLACK, -34, T0, -29.5); cyl(5, 17, mat('#27408b', {roughness: .35}), -34, T0 + 1, -29.5); cyl(4.6, .3, SILVER, -34, T0 + 18, -29.5);
+  for (let a = -.35; a < .4; a += .1) box(.6, 16, .6, mat('#cfd8ea'), -34 + 4.78 * Math.sin(a + 1.1), T0 + 1.4, -29.5 + 4.78 * Math.cos(a + 1.1), .1);
+  port('cap.plus', -36.5, T0 + 1, -29.5); port('cap.minus', -31.5, T0 + 1, -29.5);
+  // diode, ring towards the ESP32
+  port('dio.in', -27.5, T0 + 1, ez(20)); port('dio.out', -17.6, T0 + 1, ez(20));
+  rod(V(-27.5, T0 + 2, ez(20)), V(-17.6, T0 + 2, ez(20)), .35, SILVER); rod(V(-25, T0 + 2, ez(20)), V(-20, T0 + 2, ez(20)), 1.45, BLACK); rod(V(-21.6, T0 + 2, ez(20)), V(-20.8, T0 + 2, ez(20)), 1.52, mat('#e9edf0'));
+  // 74AHCT125, notch on the left, pin 1 in front on the left
+  const ax = -33, az = 14; box(19.4, 3.6, 6.4, BLACK, ax, T0 + 1, az, .4); cyl(1, .1, mat('#555c61'), ax - 9.2, T0 + 4.56, az);
+  decal(15, 3, ax + .8, T0 + 4.63, az, (g, w, h) => txt(g, '74AHCT125', w / 2, h / 2, 2.2, '#dfe5e8'), {k: 40});
+  for (let i = 0; i < 7; i++) for (const s of [1, -1]) { const X = ax + (i - 3) * 2.54; box(1.1, 2.4, .5, SILVER, X, T0, az + s * 3.7, .1); port('ic.' + (s > 0 ? i + 1 : 14 - i), X, T0 + 1, az + s * 3.8); }
+  // 330 ohms in the LED wire
+  port('r330.a', -36.5, T0 + 1, 21.4); port('r330.b', -25.5, T0 + 1, 21.4); resistor(-36.5, -25.5, T0 + 2.6, 21.4, ['#e07a00', '#e07a00', '#7a4a1e', '#d4a72c']);
+}
+// wires on the main board. Lanes: x position of the part that runs from back to front
+{ const lane = {}; ['V5', 'GND', 'V33', ...HEAD.concat(BACK).filter(r => r[1] !== undefined).map(r => r[0])].forEach((n, i) => lane[n] = 14.2 + i * 1.08);
+  for (const [rows, plug] of [[HEAD, 'mh'], [BACK, 'mb']]) rows.forEach(([net, gpio], i) => {
+    const to = `${plug}.${i + 1}`, jb = i % 2 ? 1.27 : 0;
+    if (net === 'LED') return;
+    if (net === 'V5') trace(net, 'dio.in', lane.V5, to, {ja: 5.08, r: .4});
+    else if (net === 'GND') trace(net, 'esp.GNDc', lane.GND, to, {jb});
+    else if (net === 'V33') trace(net, 'esp.3V3', lane.V33, to, {ja: 1.27});
+    else trace(net, 'esp.' + gpio, lane[net], to, {ja: P('esp.' + gpio).x < 0 ? 1.27 : 0, jb});
+  });
+  trace('LED', 'esp.' + PIN.PIN_LIGHTS, -19.2, 'ic.2', {jb: 1.27}); trace('LED', 'ic.3', -35.46, 'r330.a'); trace('LED', 'r330.b', lane.LED, 'mb.7', {ja: 20.955 - 21.4});
+  [PIN.PIN_MOTOR_L[0], PIN.PIN_MOTOR_L[1], PIN.PIN_MOTOR_R[0], PIN.PIN_MOTOR_R[1], PIN.PIN_MOTOR_SLEEP].forEach((g, i) => { const n = ['IN1', 'IN2', 'IN3', 'IN4', 'EEP'][i]; trace(n, 'esp.' + g, -19, 'drv.' + n); });
+  trace('ML1', 'drv.OUT1', -42, 'jml.1'); trace('ML2', 'drv.OUT2', -43, 'jml.2'); trace('MR1', 'drv.OUT3', -42.4, 'jmr.1'); trace('MR2', 'drv.OUT4', -43.4, 'jmr.2');
+  trace('TAIL', 'esp.' + PIN.PIN_TAIL, -16.3, 'jtail.SIG');
+  const w = {r: .5};
+  trace('V5', 'jbat.V5', -40.5, 'cap.plus', w); trace('V5', 'cap.plus', -40.5, 'drv.VM', w); trace('V5', 'drv.VM', -40.5, 'ic.14', w);
+  trace('V5', 'ic.14', -42.5, 'jtail.V5', w); trace('V5', 'jtail.V5', -29, 'dio.in', w); trace('V5', 'dio.out', J1x, 'esp.5V', w);
+  trace('GND', 'jbat.GND', -31.5, 'cap.minus', w); trace('GND', 'cap.minus', -21, 'drv.GND', {...w, jb: 1.27}); trace('GND', 'drv.GND', -21, 'ic.7', {...w, ja: 1.27});
+  trace('GND', 'ic.7', -21, 'jtail.GND', w); trace('GND', 'jtail.GND', -21, 'esp.GND', w); trace('GND', 'ic.1', -43.8, 'jtail.GND');
+  trace('GND', 'esp.GND', 3, 'esp.GNDc', {ja: 1.27, jb: 1.27});
+}
+// ---------- motors, tail ----------
+function motor(part, x, z) {
+  const Y = mat('#f6c21c'); box(37, 18.8, 22.5, Y, x, 0, z, 1.6); box(22, 18.4, 21, Y, x + 28, .2, z, 4);
+  rod(V(x + 39, 9.5, z), V(x + 46, 9.5, z), 9, mat('#e8e8e4')); rod(V(x + 46, 9.5, z), V(x + 48, 9.5, z), 3, SILVER); box(3, 19.4, 23.2, mat('#fbfbf8', {roughness: .3}), x + 40, -.1, z, .8);
+  for (const [n, s] of [['1', -1], ['2', 1]]) { box(2.2, 4, 1, GOLD, x + 47.2, 7.5, z + s * 6, .2); port(`${part}.${n}`, x + 48, 10, z + s * 6); }
+  const wx = x - 8; cyl(3, 6, mat('#fff'), wx, 18.8, z);        // wheel lies on top, axle upwards
+  const ring = new THREE.Shape().absarc(0, 0, 29.9, 0, TAU); ring.holes.push(new THREE.Path().absarc(0, 0, 24, 0, TAU, true));
+  const t = add(new THREE.ExtrudeGeometry(ring, {depth: 21, bevelEnabled: true, bevelSize: 1, bevelThickness: 1.4, curveSegments: 64}), mat('#24282b', {roughness: .85}), wx, 21.5, z); t.rotation.x = -Math.PI / 2;
+  const hub = new THREE.Shape().absarc(0, 0, 24.6, 0, TAU);
+  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; hub.holes.push(new THREE.Path().absarc(15.5 * Math.cos(a), 15.5 * Math.sin(a), 5.2, 0, TAU, true)); }
+  const h = add(new THREE.ExtrudeGeometry(hub, {depth: 4, bevelEnabled: false, curveSegments: 48}), mat('#f7f7f4'), wx, 35, z); h.rotation.x = -Math.PI / 2;
+  cyl(6, 2, mat('#11b3a6'), wx, 39, z);
+}
+motor('ml', -166, -22); motor('mr', -166, 48);
+{ const x = -72, z = 84, B = mat('#2f6fe0', {roughness: .3});   // SG90 with the first links of the tail
+  box(22.8, 22.7, 12.2, B, x, 0, z, .8); box(32.2, 2.5, 12.2, B, x, 15.9, z, .5); cyl(5.9, 4, B, x - 5.3, 22.7, z); cyl(2.6, 3, B, x + 2, 22.7, z); cyl(2.4, 3, mat('#fff'), x - 5.3, 26.7, z);
+  const W = mat('#f7f8f8'); let a = .1, p = V(x - 5.3, 31, z);
+  for (let i = 0; i < 7; i++) { const s = 7.2 - i * .55, n = p.clone().add(V(-Math.cos(a) * 9.4, 0, Math.sin(a) * 9.4)); rod(p, n.clone().lerp(p, .2), s * .8, i === 6 ? mat('#11b3a6') : W); ball(n, s * .62, i === 6 ? mat('#11b3a6') : mat('#d5dadd')); p = n; a += .2; }
+  decal(16, 6, x + .5, 15.2, z + 6.16, (g, w, h) => txt(g, 'SG90', w / 2, h / 2, 4), {k: 30}).rotation.x = 0;
+  ['GND', 'V5', 'SIG'].forEach((n, i) => port('tail.' + n, x + 11.6, 4, z + (1 - i) * 1.6));
+}
+const R = V(1, 0, 0), L = V(-1, 0, 0), F = V(0, 0, 1), B = V(0, 0, -1);
+cable('V5', 'bat.V5', 'sw.in', V(.5, 0, 1.4), L, [], 1.05);
+cable('V5', 'sw.out', 'jbat>V5', R, L, [], 1.05);
+cable('GND', 'bat.GND', 'jbat>GND', R, L, [V(-78, 1.6, -84), V(-60, 1.6, -76), V(-56, 1.6, -50), V(-62, 2, -36)], 1.05);
+[['ml', 'jml', 'ML'], ['mr', 'jmr', 'MR']].forEach(([m, j, n], k) => ['1', '2'].forEach((i, q) => { const o = q * 2.4; cable(n + i, `${m}.${i}`, `${j}>${i}`, R, L, k ? [V(-92 + o, 1.2, 26 + o), V(-78 + o, 1.2, 4 + o)] : [V(-88, 1.2, -20 + o)], .95); }));
+[['GND', 2], ['V5', 1], ['SIG', 0]].forEach(([n, i]) => cable(n === 'SIG' ? 'TAIL' : n, 'tail.' + n, 'jtail>' + n, R, L, [V(-48 + i * 1.8, 1.1, 78 + i * 1.8), V(-50 + i * 1.8, 1.1, 58), V(-66 + i * -1.8, 1.1, 42 + i * 1.8)], .85));
+
+// ---------- head ----------
+group('head');
+const EYE = ['V33', 'GND', 'SCK', 'MOSI', 'DC', 'CS', 'RST', 'BL'];
+{ board(46, 74, 120, -56, '#1c5a45', true); idc('hh', 16, 104, -60);
+  strip('hTouch', ['V33', 'TOUCH', 'GND'], 139, -88.575, 0, 1); strip('hR', EYE, 139, -78.415, 0, 1); strip('hL', EYE, 139, -55.555, 0, 1); strip('hSon', ['V5', 'TRIG', 'ECHO5', 'GND'], 139, -32.695, 0, 1);
+  const lane = {}; ['ECHO', 'V5', 'TRIG', 'TOUCH', 'BL', 'RST', 'CSR', 'CSL', 'DC', 'MOSI', 'SCK', 'V33', 'GND'].forEach((n, i) => lane[n] = 111.5 + i * 1.9);
+  const eye = (s, n) => n === 'CS' ? 'CS' + s : n, first = {};
+  const odd = i => i % 2 ? 0 : 1.27, end = n => ({ja: odd(HEAD.findIndex(r => r[0] === n))});
+  HEAD.forEach(([net], i) => { first[net] ??= `hh.${i + 1}`; if (net === 'GND') trace(net, `hh.${i + 1}`, lane.GND, 'hTouch.GND', {ja: odd(i)}); });
+  for (const s of ['R', 'L']) for (const n of EYE) trace(eye(s, n), first[eye(s, n)], lane[eye(s, n)], `h${s}.${n}`, end(eye(s, n)));
+  trace('V33', first.V33, lane.V33, 'hTouch.V33', end('V33')); trace('TOUCH', first.TOUCH, lane.TOUCH, 'hTouch.TOUCH', end('TOUCH'));
+  trace('V5', first.V5, lane.V5, 'hSon.V5', {...end('V5'), r: .4}); trace('TRIG', first.TRIG, lane.TRIG, 'hSon.TRIG', end('TRIG')); trace('GND', first.GND, lane.GND, 'hSon.GND', end('GND'));
+  // ECHO: 1 k in the line, 2 k to GND
+  const z1 = P('hSon.ECHO5').z + 1.3, z2 = -22.4;
+  port('r1k.b', 131.5, T0 + 1, z1); port('r1k.a', 118, T0 + 1, z1); port('r2k.a', 118, T0 + 1, z2); port('r2k.b', 131.5, T0 + 1, z2);
+  resistor(118, 131.5, T0 + 3.4, z1, ['#7a4a1e', '#111', '#c1272d', '#d4a72c']); resistor(118, 131.5, T0 + 3.4, z2, ['#c1272d', '#111', '#c1272d', '#d4a72c']);
+  trace('ECHO', 'hSon.ECHO5', 136.5, 'r1k.b'); trace('ECHO', first.ECHO, lane.ECHO, 'r1k.a', end('ECHO')); trace('ECHO', 'r1k.a', 118, 'r2k.a'); trace('GND', 'r2k.b', lane.GND, 'hSon.GND');
+}
+function eyeDisplay(part, x, z, look) {
+  box(38, 1.6, 45, mat('#15181c'), x, T0 - 1.6, z, 3); cyl(18.6, 2.6, mat('#0a0c0e', {roughness: .15}), x, T0, z - 2);
+  const q = decal(33, 33, x, T0 + 2.65, z - 2, (g, w) => {
+    const c = w / 2; g.fillStyle = '#04090b'; g.fillRect(0, 0, w, w); const gr = g.createRadialGradient(c, c, 4, c, c, 14.5); gr.addColorStop(0, '#b8fff4'); gr.addColorStop(.45, '#19d8c6'); gr.addColorStop(1, '#046a66');
+    g.fillStyle = gr; g.beginPath(); g.arc(c, c, 14, 0, 7); g.fill(); g.strokeStyle = '#04090b'; g.lineWidth = .7; for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12; g.beginPath(); g.moveTo(c + 9.5 * Math.cos(a), c + 9.5 * Math.sin(a)); g.lineTo(c + 12 * Math.cos(a), c + 12 * Math.sin(a)); g.stroke(); }
+    g.beginPath(); g.arc(c, c, 9.2, 0, 7); g.stroke(); g.fillStyle = '#04090b'; g.beginPath(); g.ellipse(c + look, c, 3.6, 7.6, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(c + 4.6, c - 5, 2.5, 0, 7); g.fill();
+  }, {k: 30, glow: true}); q.geometry = new THREE.CircleGeometry(16.4, 96);
+  strip(part, EYE, x - 3.5 * 2.54, z + 20.4, 1, 0);
+  decal(22, 2.6, x, T0 + .03, z + 17.9, (g, w) => ['VCC', 'GND', 'SCL', 'SDA', 'DC', 'CS', 'RST', 'BL'].forEach((n, i) => txt(g, n, w / 2 + (i - 3.5) * 2.54, 1.3, 1.15)), {k: 50});
+}
+const XR = 190, XL = 244, ZE = -104;
+eyeDisplay('eR', XR, ZE, .8); eyeDisplay('eL', XL, ZE, -.8);
+EYE.forEach((n, i) => {
+  cable(n === 'CS' ? 'CSR' : n, 'hR.' + n, 'eR.' + n, R, F, [V(160, 1.2, -78 + i * 1.75)], .72);
+  cable(n === 'CS' ? 'CSL' : n, 'hL.' + n, 'eL.' + n, R, F, [V(166, 1.2, -58 + i * 1.75), V(212, 1.2, -58 + i * 1.75)], .72);
+});
+{ const x = 217, z = -146; box(24, 1.6, 15, mat('#c4232b'), x, T0 - 1.6, z, 1.2);                                 // touch sensor
+  decal(15, 13, x + 4, T0 + .03, z, (g, w, h) => { g.strokeStyle = '#ffd9d9'; g.lineWidth = .5; g.beginPath(); g.arc(w / 2, h / 2, 5.4, 0, 7); g.stroke(); txt(g, 'TOUCH', w / 2, h / 2, 2.8); }, {k: 40});
+  strip('touch', ['V33', 'TOUCH', 'GND'], x - 10.2, z - 2.54, 0, 1);
+  ['V33', 'TOUCH', 'GND'].forEach((n, i) => cable(n, 'hTouch.' + n, 'touch.' + n, R, L, [V(156 + i * 1.8, 1.2, -100 + i), V(166 + i * 1.8, 1.2, -138 + i * 1.8), V(182, 1.2, -147.5 + i * 1.9)], .72));
+}
+{ const x = 217, z = -26; box(45, 1.6, 20, mat('#1756a9'), x, T0 - 1.6, z, .8);                                    // HC-SR04
+  for (const s of [-1, 1]) { cyl(8, 12, SILVER, x + s * 13, T0, z - 1); cyl(6.7, .2, mat('#30363b', {roughness: .9}), x + s * 13, T0 + 11.95, z - 1); cyl(2, .3, metal('#9aa3a9'), x + s * 13, T0 + 12.1, z - 1); }
+  box(8, 3, 3.6, SILVER, x, T0, z - 7, 1.4); decal(10, 3, x, T0 + .04, z + 1, (g, w, h) => txt(g, 'HC-SR04', w / 2, h / 2, 2.1), {k: 40});
+  strip('son', ['V5', 'TRIG', 'ECHO5', 'GND'], x - 1.5 * 2.54, z + 8.4, 1, 0);
+  ['V5', 'TRIG', 'ECHO5', 'GND'].forEach((n, i) => cable(n === 'ECHO5' ? 'ECHO' : n, 'hSon.' + n, 'son.' + n, R, F, [V(168, 1.2, -20 + i * 1.9), V(192, 1.2, -8 + i * 1.9)], .75));
+}
+ribbon(HEAD, 'mh', 'hh', 40, -14.605, 104, -60);
+
+// ---------- back ----------
+group('back');
+{ board(40, 50, 117, 52, '#1c5a45', true); idc('bb', 10, 104, 52);
+  strip('bOled', ['GND', 'V33', 'SCL', 'SDA'], 133.5, 32.315, 0, 1); strip('bLed', ['V5', 'LED', 'GND'], 133.5, 46.285, 0, 1); strip('bBtn', ['START', 'MODE', 'STOP', 'GND'], 133.5, 58.985, 0, 1);
+  const lane = {}; ['V5', 'GND', 'V33', 'SDA', 'SCL', 'LED', 'START', 'MODE', 'STOP'].forEach((n, i) => lane[n] = 111.5 + i * 2.1);
+  const first = {}; BACK.forEach(([net], i) => first[net] ??= [`bb.${i + 1}`, i % 2 ? 0 : 1.27]);
+  for (const [net, to] of [['GND', 'bOled.GND'], ['V33', 'bOled.V33'], ['SCL', 'bOled.SCL'], ['SDA', 'bOled.SDA'], ['V5', 'bLed.V5'], ['LED', 'bLed.LED'], ['GND', 'bLed.GND'], ['START', 'bBtn.START'], ['MODE', 'bBtn.MODE'], ['STOP', 'bBtn.STOP'], ['GND', 'bBtn.GND']])
+    trace(net, first[net][0], lane[net], to, {ja: first[net][1], r: net === 'V5' ? .4 : .29});
+  trace('GND', 'bb.4', lane.GND, 'bOled.GND');
+}
+{ const x = 186, z = 34; box(27, 1.6, 27, mat('#1756a9'), x, T0 - 1.6, z, 1); box(26, 1.6, 17, mat('#0b0d10', {roughness: .15}), x, T0, z + 2, .3);   // OLED
+  window.oled = l => decal(23, 11.6, x, T0 + 1.65, z + 1, (g, w, h) => { g.fillStyle = '#05080a'; g.fillRect(0, 0, w, h); txt(g, l === 'de' ? 'Streunen' : 'Roaming', 1.2, 3.2, 3.9, '#7df3ff', 'left'); txt(g, l === 'de' ? 'Laune: normal' : 'Temper: normal', 1.2, 7, 2, '#7df3ff', 'left', 500); txt(g, l === 'de' ? 'Abstand: 42 cm' : 'Distance: 42 cm', 1.2, 9.7, 2, '#7df3ff', 'left', 500); }, {k: 40, glow: true});
+  strip('oled', ['GND', 'V33', 'SCL', 'SDA'], x - 1.5 * 2.54, z - 11.6, 1, 0);
+  ['GND', 'V33', 'SCL', 'SDA'].forEach((n, i) => cable(n, 'bOled.' + n, 'oled.' + n, R, B, [V(158, 1.2, 13.5 + i * 1.7)], .72));
+}
+{ const x = 196, z = 64; box(53, 1.6, 10.4, mat('#f4f6f6'), x, T0 - 1.6, z, .6);                                     // LED stick
+  for (let i = 0; i < 8; i++) { const X = x - 22 + i * 6.55; box(5, 1.5, 5, mat('#fafafa'), X, T0, z, .3); add(new THREE.CylinderGeometry(1.9, 1.9, .2, 32), new THREE.MeshBasicMaterial({color: new THREE.Color().setHSL(.47 + i * .055, .95, .58), toneMapped: false}), X, T0 + 1.55, z); }
+  strip('led', ['V5', 'LED', 'GND'], x - 25.6, z - 2.54, 0, 1);
+  ['V5', 'LED', 'GND'].forEach((n, i) => cable(n, 'bLed.' + n, 'led.' + n, R, L, [V(152, 1.2, 55 + i * 1.8)], .75));
+}
+[['START', '#12b886'], ['MODE', '#f2c200'], ['STOP', '#e0252b']].forEach(([n, col], i) => {                         // buttons
+  const x = 178 + i * 22, z = 96; box(12, 4, 12, BLACK, x, 0, z, .6); box(11, .5, 11, SILVER, x, 4, z, .2); cyl(4.6, 5, mat(col, {roughness: .3}), x, 4.4, z);
+  port(`btn${n}.a`, x - 3, 2, z - 6.6); port(`btn${n}.g`, x + 3, 2, z - 6.6); port(`btn${n}.g2`, x + 3, 2, z + 6.6);
+  cable(n, 'bBtn.' + n, `btn${n}.a`, R, B, [V(152, 1.2, 77 + i * 1.9 + (2 - i) * 0), ...(i ? [V(162 + i * 22 - 12, 1.2, 77.5 + i * 1.9)] : [])], .75);
+});
+cable('GND', 'bBtn.GND', 'btnSTART.g2', R, F, [V(150, 1.2, 86), V(158, 1.2, 106)], .75); cable('GND', 'btnSTART.g2', 'btnMODE.g2', F, F, [], .75); cable('GND', 'btnMODE.g2', 'btnSTOP.g2', F, F, [], .75);
+ribbon(BACK, 'mb', 'bb', 40, 18.415, 104, 52);
+const NET = {};                                               // every solder point may belong to one net only
+for (const [n, ...ends] of USED) for (const e of ends) { if ((NET[e] ??= n) !== n) throw Error(`${e}: ${NET[e]} and ${n}`); }
+if (shot) document.body.dataset.wires = JSON.stringify([USED, SEG]);
+
+// ---------- words ----------
+const gp = p => 'GPIO ' + p;
+const LABEL = {   // anchor, offset on screen in 1/1000 of the width, text, second line
+  all: [
+    [V(-140, 22, -92), -30, -56, T('18650 battery shield', '18650-Akku-Shield'), T('5V and GND pins', 'Stifte 5V und GND')],
+    [V(-70, 10, -64), 34, -62, T('Main switch', 'Hauptschalter')],
+    [V(-174, 41, -22), -58, -52, T('Left motor', 'Motor links')], [V(-174, 41, 48), -58, 72, T('Right motor', 'Motor rechts')],
+    [V(-66, 20, 90), 34, 40, T('Tail servo', 'Schwanz-Servo'), 'SG90'],
+    [V(-2, 4, 36), 14, 56, T('Main board', 'Mainboard'), T('ESP32-S3 and DRV8833', 'ESP32-S3 und DRV8833')],
+    [V(70, 14, -36), -34, -72, T('Head cable', 'Kopfkabel'), T('16 wires', '16 Adern')], [V(72, 14, 36), -4, 70, T('Back cable', 'Rückenkabel'), T('10 wires', '10 Adern')],
+    [V(228, 4, -146), 66, -8, T('Touch sensor', 'Touch-Sensor'), 'TTP223B'],
+    [V(262, 4, -104), 46, -2, T('Eyes', 'Augen'), '2 × GC9A01'],
+    [V(238, 6, -26), 62, 6, T('Snout', 'Schnauze'), 'HC-SR04'],
+    [V(199, 5, 34), 82, -6, T('Status display', 'Statusanzeige'), 'OLED 0.96"'], [V(222, 5, 64), 56, 0, T('Spine', 'Rückgrat'), '8 × WS2812'], [V(228, 6, 96), 60, 8, T('Buttons', 'Knöpfe'), T('start, mode, stop', 'Start, Modus, Stopp')]],
+  main: [
+    [V(-2, 17, -26), 72, -138, 'ESP32-S3-DevKitC-1', T('USB-C in front', 'USB-C nach vorne')], [V(-23.5, 8, -21), 8, -146, 'DRV8833', T('motor driver', 'Motortreiber')],
+    [V(-34, 21, -30), -36, -96, '1000 µF', T('cushions the 5 V', 'puffert die 5 V')],
+    [V(-52, 9, -29), -118, -8, T('Battery', 'Akku'), T('5 V via the switch', '5 V über den Schalter')], [V(-52, 9, -13), -118, 14, T('Motors', 'Motoren'), T('left, right', 'links, rechts')], [V(-52, 9, 28), -104, 30, T('Tail servo', 'Schwanz-Servo')],
+    [V(-41, 7, 14), -146, 18, '74AHCT125', T('LED signal to 5 V', 'LED-Signal auf 5 V')], [V(-31, 7, 21.4), -72, 112, '330 Ω'], [V(-22, 6, ez(20)), -6, 118, T('Schottky diode', 'Schottky-Diode'), T('ring towards the ESP32', 'Ring zum ESP32')],
+    [V(44, 11, -24), 34, -92, T('Head cable', 'Kopfkabel'), T('16-pin', '16-polig')], [V(44, 11, 24), 46, 92, T('Back cable', 'Rückenkabel'), T('10-pin', '10-polig')]],
+  head: [
+    [V(XR, 5, ZE - 10), -30, -92, T('Right eye', 'Rechtes Auge'), T("from the cat's view", 'aus Sicht der Katze')], [V(XL + 17, 5, ZE - 4), 66, 2, T('Left eye', 'Linkes Auge'), T("from the cat's view", 'aus Sicht der Katze')],
+    [V(217, 4, -146), 78, -22, T('Touch sensor', 'Touch-Sensor'), 'TTP223B'], [V(230, 14, -26), 66, 40, 'HC-SR04', T('snout', 'Schnauze')],
+    [V(122, 7, -26), 8, 82, T('Divider for ECHO', 'Spannungsteiler für ECHO'), T('1 kΩ in the line, 2 kΩ to GND', '1 kΩ in der Leitung, 2 kΩ an GND')],
+    [V(112, 5, -88), -34, -74, T('Head board', 'Kopfplatine')], [V(82, 14, -46), -30, 66, T('Head cable', 'Kopfkabel'), T('red edge = wire 1', 'rote Kante = Ader 1')]],
+  back: [
+    [V(192, 5, 30), 70, -56, 'OLED 0.96"', T('status display', 'Statusanzeige')], [V(214, 5, 62), 58, -30, T('LED stick', 'LED-Stick'), '8 × WS2812'],
+    [V(178, 10, 96), -44, 92, 'Start'], [V(200, 10, 96), 0, 92, T('Mode', 'Modus')], [V(222, 10, 96), 44, 92, T('Stop', 'Stopp')],
+    [V(117, 5, 30), 0, -84, T('Back board', 'Rückenplatine')], [V(78, 14, 40), -30, 84, T('Back cable', 'Rückenkabel'), T('red edge = wire 1', 'rote Kante = Ader 1')]],
+};
+const TITLE = {
+  all: [T('KittyBot v0.2 wiring', 'KittyBot v0.2: Verdrahtung'), T('One main board, two ribbon cables', 'Ein Mainboard, zwei Flachbandkabel')],
+  main: [T('Main board', 'Mainboard'), T('Everything comes together here', 'Hier läuft alles zusammen')],
+  head: [T('Head', 'Kopf'), T('Eyes, snout and petting', 'Augen, Schnauze und Streicheln')],
+  back: [T('Back', 'Rücken'), T('Status, light and buttons', 'Status, Licht und Knöpfe')],
+};
+const TAB = {all: T('Overview', 'Übersicht'), main: T('Main board', 'Mainboard'), head: T('Head', 'Kopf'), back: T('Back', 'Rücken')};
+const PANEL = {
+  main: () => [T('On the main board', 'Auf dem Mainboard')(), ['', T('Pin', 'Anschluss')(), 'ESP32'], [['IN1', PIN.PIN_MOTOR_L[0]], ['IN2', PIN.PIN_MOTOR_L[1]], ['IN3', PIN.PIN_MOTOR_R[0]], ['IN4', PIN.PIN_MOTOR_R[1]], ['EEP', PIN.PIN_MOTOR_SLEEP, 'EEP / SLP'], ['TAIL', PIN.PIN_TAIL, T('Tail servo', 'Schwanz-Servo')()], ['LED', PIN.PIN_LIGHTS, T('74AHCT125, 1A', '74AHCT125, 1A')()]].map(([n, p, l]) => [n, l || n, gp(p)]),
+    T('The pin order on DRV8833 modules varies: go by the printed names.', 'Die Pin-Reihenfolge der DRV8833-Module ist verschieden: Es gilt die Beschriftung.')()],
+  head: () => [T('Head cable', 'Kopfkabel')(), [T('Wire', 'Ader')(), 'Signal', 'ESP32'], HEAD.map(([n, p], i) => [n, `${i + 1}`, NAME[n] || n, p === undefined ? '' : gp(p)]), T('On the displays, SCK is often labelled SCL, and MOSI is labelled SDA.', 'Auf den Displays heißt SCK oft SCL und MOSI heißt SDA.')()],
+  back: () => [T('Back cable', 'Rückenkabel')(), [T('Wire', 'Ader')(), 'Signal', 'ESP32'], BACK.map(([n, p], i) => [n, `${i + 1}`, NAME[n] || n, p === undefined ? '' : gp(p)]), T('Each button connects its wire to GND.', 'Jeder Knopf verbindet seine Ader mit GND.')()],
+};
+const CAM = {   // target, distance, height angle, turn, share of the width kept free on the right
+  all: [V(36, 0, -20), 750, 57, 0, 0], main: [V(-1, 4, 1), 345, 58, 0, .16], head: [V(170, 0, -80), 520, 60, 0, .16], back: [V(152, 0, 53), 395, 58, 0, .17],
+};
+
+// ---------- view ----------
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = !shot; controls.maxPolarAngle = 1.5; controls.minDistance = 60; controls.maxDistance = 1800;
+let screenOf = null, flight = null;
+function pose(v) {
+  const [t, d, el, az, free] = CAM[v], wide = innerWidth > 900, a = innerWidth / innerHeight;
+  const dist = d * Math.max(1, 1.72 / a * (wide ? 1 : .92)), e = el * Math.PI / 180, z = az * Math.PI / 180;
+  return {t: t.clone(), p: t.clone().add(V(Math.sin(z) * Math.cos(e), Math.sin(e), Math.cos(z) * Math.cos(e)).multiplyScalar(dist)), free: wide ? free : 0};
+}
+let free = 0;
+function size() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 3)); renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight; offset(); draw();
+}
+function offset() { camera.setViewOffset(innerWidth, innerHeight, innerWidth * free / 2, innerWidth <= 900 && PANEL[view] ? innerHeight * .15 : 0, innerWidth, innerHeight); camera.updateProjectionMatrix(); }
+function draw() {
+  renderer.render(scene, camera);
+  const k = innerWidth / 1000 * (innerWidth > 900 ? 1 : 1.35); let s = '';
+  [...$('labels').children].forEach((el, i) => {
+    const [v, dx, dy] = LABEL[view][i], q = v.clone().project(camera), x = (q.x + 1) / 2 * innerWidth, y = (1 - q.y) / 2 * innerHeight;
+    const X = Math.max(el.offsetWidth / 2 + 8, Math.min(innerWidth - el.offsetWidth / 2 - 8, x + dx * k)), Y = y + dy * k;
+    el.style.left = X + 'px'; el.style.top = Y + 'px';
+    s += `<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="#14222b" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="3.4" fill="#fff" stroke="#14222b" stroke-width="1.6"/>`;
+  });
+  $('lines').innerHTML = s;
+}
+const val = x => typeof x === 'function' ? x() : x;
+let oledNow;
+function words() {
+  document.documentElement.lang = lang; document.body.classList.toggle('shot', shot);
+  if (oledNow) GROUP.back.remove(oledNow); group('back'); oledNow = window.oled(lang);
+  GROUP.head.visible = view !== 'back'; GROUP.back.visible = view !== 'head';
+  document.body.classList.toggle('close', view === 'main'); document.body.classList.toggle('head', view === 'head');
+  $('title').innerHTML = `${val(TITLE[view][0])}<small>${val(TITLE[view][1])}</small>`;
+  $('labels').innerHTML = LABEL[view].map(l => `<div class="l">${val(l[3])}${l[4] ? `<i>${val(l[4])}</i>` : ''}</div>`).join('');
+  const p = PANEL[view]?.(); $('panel').hidden = !p;
+  if (p) $('panel').innerHTML = `<h2>${p[0]}</h2><table><tr><th></th>${p[1].filter((h, i) => i || h).map(h => `<th>${h}</th>`).join('')}</tr>${p[2].map(r => `<tr><td><span class="d" style="background:${C[r[0]]};${r[0] === 'BL' ? 'box-shadow:inset 0 0 0 1px #9aa' : ''}"></span></td>${r.slice(1).map((c, i) => `<td>${i ? c : `<b>${c}</b>`}</td>`).join('')}</tr>`).join('')}</table><p>${p[3]}</p>`;
+  $('key').innerHTML = [['V5', '5 V'], ['GND', 'GND'], ['V33', '3.3 V']].map(([n, t]) => `<span><span class="d" style="background:${C[n]}"></span>${lang === 'de' ? t.replace('.', ',') : t}</span>`).join('') + `<span>${T('other colours: signals', 'andere Farben: Signale')()}</span>`;
+  $('nav').innerHTML = VIEWS.map(v => `<button id="v-${v}" aria-pressed="${v === view}">${val(TAB[v])}</button>`).join('') + `<button id="lang" aria-label="${T('Deutsch', 'English')()}">${lang === 'de' ? 'EN' : 'DE'}</button>`;
+  VIEWS.forEach(v => $('v-' + v).onclick = () => { view = v; words(); fly(); }); $('lang').onclick = () => { lang = lang === 'de' ? 'en' : 'de'; words(); draw(); };
+}
+function fly(now) {
+  const g = pose(view), a = {t: controls.target.clone(), p: camera.position.clone(), free};
+  const set = k => { controls.target.lerpVectors(a.t, g.t, k); camera.position.lerpVectors(a.p, g.p, k); free = a.free + (g.free - a.free) * k; offset(); controls.update(); draw(); };
+  cancelAnimationFrame(flight); if (now || matchMedia('(prefers-reduced-motion: reduce)').matches) return set(1);
+  const t0 = performance.now(), step = t => { const k = Math.min(1, (t - t0) / 900); set(k * k * (3 - 2 * k)); if (k < 1) flight = requestAnimationFrame(step); }; flight = requestAnimationFrame(step);
+}
+words(); size(); fly(true);
+addEventListener('resize', () => { size(); fly(true); });
+addEventListener('hashchange', () => { readHash(); words(); fly(true); });
+controls.addEventListener('change', draw);
+if (!shot) (function loop() { controls.update(); requestAnimationFrame(loop); })();
+document.body.dataset.ready = USED.length;
+</script></body></html>
