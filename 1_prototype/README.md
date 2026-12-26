@@ -62,13 +62,37 @@ Details: [wiring.md](wiring.md).
 
 Check what you already have:
 
-- [ ] Perfboard 7 × 9 cm, plus 2 small ones
-- [ ] Female headers for the ESP32 (2 × 22) and the DRV8833
-- [ ] Box headers, ribbon connectors and cable: 2 × 8 and 2 × 5
-- [ ] JST-XH set with ready-made cables (2, 3 pins)
+- [ ] Perfboard 7 × 9 cm, plus 2 small ones (5 × 7 and 4 × 6 cm), e.g. this [set of 7](https://www.roboter-bausatz.de/p/7x-doppelseitige-lochrasterplatinen)
+- [ ] Cables and connectors: see the table below
 - [ ] 74AHCT125, Schottky diode ≥ 1 A, 1000 µF / 10 V
 - [ ] Resistors: 330 Ω, 1 kΩ, 2 kΩ (optional 2 × 100 kΩ)
 - [ ] Rocker switch ≥ 3 A, 3 push buttons
+
+### Cables and connectors
+
+Prices per piece without shipping, checked on 2026-12-26. Quantities include a few spares.
+
+| Qty | Part | For | Shop | Price |
+|---|---|---|---|---|
+| 1 | [Ribbon cable set, 16 pins](https://www.reichelt.com/de/en/shop/product/awg28_set_1m_cable_plugs_16-pol-208108) | head cable: 1 m cable, 2 box headers, 2 ribbon connectors | Reichelt | €7.10 |
+| 1 | [Ribbon cable set, 10 pins](https://www.reichelt.com/de/en/shop/product/awg28_set_1m_cable_plugs_10-pol-208106) | back cable: same contents | Reichelt | €6.25 |
+| 3 | [JST-XH header, 2 pins](https://www.reichelt.com/de/en/shop/product/jst_pin_header_straight_1x2-pin_xh-185073) | main board: motors | Reichelt | €0.17 |
+| 2 | [JST-XH header, 3 pins](https://www.reichelt.com/de/en/shop/product/jst_pin_header_straight_1x3-pin_xh-185074) | main board: tail | Reichelt | €0.21 |
+| 2 | [JST-XH header, 4 pins](https://www.reichelt.com/de/en/shop/product/jst_pin_header_straight_1x4-pin_xh-185075) | main board: battery | Reichelt | €0.20 |
+| 3 | [JST-XH plug with 20 cm cable, 2 pins](https://www.berrybase.de/en/cable-with-jst-xh-2.54mm-connector-awg26-20cm) | motors | BerryBase | €0.35 |
+| 2 | [JST-XH plug with 20 cm cable, 3 pins](https://www.berrybase.de/en/cable-with-jst-xh-2.54mm-connector-awg26-20cm/number-of-pins-3-pins) | tail | BerryBase | €0.40 |
+| 2 | [JST-XH plug with 20 cm cable, 4 pins](https://www.berrybase.de/en/cable-with-jst-xh-2.54mm-connector-awg26-20cm/number-of-pins-4-pins) | battery, 2 wires each for 5 V and GND | BerryBase | €0.45 |
+| 3 | [Female header, 40 pins](https://www.roboter-bausatz.de/p/40-pin-2.54-mm-buchsenleiste-einreihig) | cut to 2 × 22 for the ESP32 and to size for the DRV8833 | Roboter-Bausatz | €0.65 |
+| 1 | [Wire 22 AWG red, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-rot) | 5 V: switch and main board | Roboter-Bausatz | €3.45 |
+| 1 | [Wire 22 AWG black, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-schwarz) | GND | Roboter-Bausatz | €3.45 |
+| 1 | [Wire 0.14 mm², 10 colours, 10 m each](https://www.reichelt.com/de/en/shop/product/insulated_stranded_copper_wire_10_m_10x_0_14_mm_multicolored-410615) | signals on the boards, displays and sensors | Reichelt | €11.50 |
+| 1 | [Optional: 10 ribbon connectors, 16 pins](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-16-polig-2x8p-2.54mm) | spares in case one breaks while pressing | Roboter-Bausatz | €1.09 |
+| 1 | [Optional: 10 ribbon connectors, 10 pins](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-10-polig-2x5p-2.54mm) | spares | Roboter-Bausatz | €1.47 |
+
+- **Ribbon cable:** cut it to length first (head at most 15 cm), then press the connectors on evenly in a vice. The red edge goes to wire 1.
+- **Female headers:** cutting destroys one contact, so cut through the 23rd.
+- **The battery has 4 pins on purpose:** two wires share the current, and the plug does not fit a motor header.
+- **JST-XH:** do not trust the wire colours. Check with a multimeter which wire goes to which pin before connecting the battery.
 
 ## Measure first
 

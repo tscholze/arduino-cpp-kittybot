@@ -62,13 +62,37 @@ Details: [wiring_De.md](wiring_De.md).
 
 Schau, was du schon hast:
 
-- [ ] Lochrasterplatine 7 × 9 cm, dazu 2 kleine
-- [ ] Buchsenleisten für ESP32 (2 × 22) und DRV8833
-- [ ] Wannenstecker, Pfostenbuchsen und Flachbandkabel: 2 × 8 und 2 × 5
-- [ ] JST-XH-Set mit fertigen Kabeln (2- und 3-polig)
+- [ ] Lochrasterplatine 7 × 9 cm, dazu 2 kleine (5 × 7 und 4 × 6 cm), z. B. dieses [7er-Set](https://www.roboter-bausatz.de/p/7x-doppelseitige-lochrasterplatinen)
+- [ ] Kabel und Verbinder: siehe Tabelle unten
 - [ ] 74AHCT125, Schottky-Diode ≥ 1 A, 1000 µF / 10 V
 - [ ] Widerstände: 330 Ω, 1 kΩ, 2 kΩ (optional 2 × 100 kΩ)
 - [ ] Wippschalter ≥ 3 A, 3 Taster
+
+### Kabel und Verbinder
+
+Stückpreise ohne Versand, Stand 26.12.2026. In den Mengen ist etwas Reserve.
+
+| Menge | Teil | Wofür | Shop | Preis |
+|---|---|---|---|---|
+| 1 | [Flachbandkabel-Set, 16-polig](https://www.reichelt.de/de/de/shop/produkt/awg_28-set_1m_kabel_stecker_16-pol_grau-208108) | Kopfkabel: 1 m Kabel, 2 Wannenstecker, 2 Pfostenbuchsen | Reichelt | 7,10 € |
+| 1 | [Flachbandkabel-Set, 10-polig](https://www.reichelt.de/de/de/shop/produkt/awg_28-set_1m_kabel_stecker_10-pol_grau-208106) | Rückenkabel: gleicher Inhalt | Reichelt | 6,25 € |
+| 3 | [JST-XH-Stiftleiste, 2-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_stiftleiste_gerade_1x2-polig_-_xh-185073) | Mainboard: Motoren | Reichelt | 0,17 € |
+| 2 | [JST-XH-Stiftleiste, 3-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_stiftleiste_gerade_1x3-polig_-_xh-185074) | Mainboard: Schwanz | Reichelt | 0,21 € |
+| 2 | [JST-XH-Stiftleiste, 4-polig](https://www.reichelt.de/de/de/shop/produkt/jst_-_stiftleiste_gerade_1x4-polig_-_xh-185075) | Mainboard: Akku | Reichelt | 0,20 € |
+| 3 | [JST-XH-Stecker mit 20 cm Kabel, 2-polig](https://www.berrybase.de/kabel-mit-jst-xh-2.54mm-steckverbinder-awg26-20cm) | Motoren | BerryBase | 0,35 € |
+| 2 | [JST-XH-Stecker mit 20 cm Kabel, 3-polig](https://www.berrybase.de/kabel-mit-jst-xh-2.54mm-steckverbinder-awg26-20cm/pinanzahl-3-pin) | Schwanz | BerryBase | 0,40 € |
+| 2 | [JST-XH-Stecker mit 20 cm Kabel, 4-polig](https://www.berrybase.de/kabel-mit-jst-xh-2.54mm-steckverbinder-awg26-20cm/pinanzahl-4-pin) | Akku, je 2 Adern für 5 V und GND | BerryBase | 0,45 € |
+| 3 | [Buchsenleiste, 40-polig](https://www.roboter-bausatz.de/p/40-pin-2.54-mm-buchsenleiste-einreihig) | zuschneiden: 2 × 22 für den ESP32, passend für den DRV8833 | Roboter-Bausatz | 0,65 € |
+| 1 | [Litze 22 AWG rot, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-rot) | 5 V: Schalter und Mainboard | Roboter-Bausatz | 3,45 € |
+| 1 | [Litze 22 AWG schwarz, 10 m](https://www.roboter-bausatz.de/p/22awg-silikonkabel-10m-rolle-schwarz) | GND | Roboter-Bausatz | 3,45 € |
+| 1 | [Litze 0,14 mm², 10 Farben zu je 10 m](https://www.reichelt.de/de/de/shop/produkt/kupferlitze_isoliert_10_m_10x_0_14_mm_mehrfarbig-410615) | Signale auf den Platinen, Displays und Sensoren | Reichelt | 11,50 € |
+| 1 | [Optional: 10 Pfostenbuchsen, 16-polig](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-16-polig-2x8p-2.54mm) | Reserve, falls beim Pressen eine bricht | Roboter-Bausatz | 1,09 € |
+| 1 | [Optional: 10 Pfostenbuchsen, 10-polig](https://www.roboter-bausatz.de/p/10-stueck-idc-buchse-10-polig-2x5p-2.54mm) | Reserve | Roboter-Bausatz | 1,47 € |
+
+- **Flachbandkabel:** erst auf Länge schneiden (Kopf höchstens 15 cm), dann die Pfostenbuchsen im Schraubstock gleichmäßig aufpressen. Die rote Kante kommt an Ader 1.
+- **Buchsenleisten:** Beim Schneiden geht ein Kontakt verloren, also durch den 23. schneiden.
+- **Der Akku ist absichtlich 4-polig:** Zwei Adern teilen sich den Strom, und der Stecker passt nicht in einen Motoranschluss.
+- **JST-XH:** Verlass dich nicht auf die Aderfarben. Miss mit dem Multimeter nach, welche Ader an welchem Pin liegt, bevor du den Akku anschließt.
 
 ## Zuerst messen
 

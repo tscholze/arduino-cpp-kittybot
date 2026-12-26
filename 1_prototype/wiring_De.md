@@ -13,7 +13,7 @@ Die Pins stehen in [`config.h`](firmware/kittybot/config.h). Das Bild wird darau
 
 | Von | Nach | Hinweis |
 |---|---|---|
-| Akku-Shield **5V**-Stift | **Hauptschalter** (≥ 3 A) → 5-V-Schiene | nicht USB-A |
+| Akku-Shield **5V**-Stift | **Hauptschalter** (≥ 3 A) → 5-V-Schiene | nicht USB-A. Stecker: JST-XH 4-polig, 2 Pins für 5 V und 2 für GND |
 | Akku-Shield **GND**-Stift | GND des Mainboards | |
 | 5-V-Schiene | 1000 µF gegen GND | puffert das Anfahren der Motoren. Auf die Polung achten |
 | 5-V-Schiene | DRV8833 **VM**, SG90, 74AHCT125, Kopf- und Rückenkabel | |

@@ -13,7 +13,7 @@ The pins are set in [`config.h`](firmware/kittybot/config.h). The diagram is gen
 
 | From | To | Note |
 |---|---|---|
-| Battery shield **5V** pin | **main switch** (≥ 3 A) → 5 V rail | not USB-A |
+| Battery shield **5V** pin | **main switch** (≥ 3 A) → 5 V rail | not USB-A. Plug: JST-XH with 4 pins, 2 for 5 V and 2 for GND |
 | Battery shield **GND** pin | GND of the main board | |
 | 5 V rail | 1000 µF to GND | cushions the motors starting. Mind the polarity |
 | 5 V rail | DRV8833 **VM**, SG90, 74AHCT125, head and back cable | |
